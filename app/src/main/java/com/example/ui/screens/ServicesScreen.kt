@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import com.example.model.ServiceItem
 import com.example.ui.SulhUiState
 import com.example.ui.theme.SallihBackground
+import com.example.ui.theme.SallihGreenAccent
 import com.example.ui.theme.SallihSlate100
 import com.example.ui.theme.SallihSlate200
 import com.example.ui.theme.SallihSlate400
@@ -68,6 +69,7 @@ fun ServicesScreen(
   onToggleService: (String) -> Unit,
   onAddNewService: (String, String, Double, Int, String) -> Unit,
   onUpgradePlanClick: () -> Unit,
+  onNavigateToWaqarPurchase: () -> Unit = {},
   modifier: Modifier = Modifier
 ) {
   var showAddDialog by remember { mutableStateOf(false) }
@@ -82,6 +84,49 @@ fun ServicesScreen(
       .fillMaxSize()
       .background(SallihBackground)
   ) {
+    // Waqar Sector Service Purchase Banner
+    Card(
+      shape = RoundedCornerShape(12.dp),
+      colors = CardDefaults.cardColors(containerColor = SallihTealDark),
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 14.dp, vertical = 8.dp)
+        .clickable { onNavigateToWaqarPurchase() }
+        .testTag("banner_waqar_services_tab")
+    ) {
+      Row(
+        modifier = Modifier.padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = "شراء خدمة من وقار في قطاعك الجغرافي",
+            color = Color.White,
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.Bold
+          )
+          Text(
+            text = "مطابقة أقرب مركز معتمد في قطاعك وحساب المسافة والوقت فورياً",
+            color = Color.White.copy(alpha = 0.8f),
+            fontSize = 10.sp
+          )
+        }
+        Surface(
+          color = SallihGreenAccent,
+          shape = RoundedCornerShape(8.dp)
+        ) {
+          Text(
+            text = "طلب فوري",
+            color = Color.White,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+          )
+        }
+      }
+    }
+
     // Top Plan Quota Notice
     Card(
       shape = RoundedCornerShape(0.dp),

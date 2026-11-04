@@ -13,6 +13,10 @@ import com.example.model.SupportTicket
 import com.example.model.TechnicianStatus
 import com.example.model.VerificationDoc
 import com.example.model.VerificationStatus
+import com.example.model.WaqarCenter
+import com.example.model.WaqarPurchaseOrder
+import com.example.model.WaqarSector
+import com.example.model.WaqarServicePackage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -220,6 +224,326 @@ data class SulhUiState(
       ChatMessage("st1", "سارة - الدعم الفني لصلح", false, "مرحباً بك كابتن عبدالله، نعتذر عن أي لبس، يتم إيداع مدفوعات مدى وأبل باي تلقائياً في حسابك المسجل خلال 24 ساعة بدون أي عمولة إضافية لباقة نمو.", "04:36 م")
     )
   ),
+
+  // Waqar Geographic Sectors & Matching State (قطاعات وقار)
+  val selectedWaqarSectorId: String = "SECTOR_NORTH",
+  val waqarSectors: List<WaqarSector> = listOf(
+    WaqarSector(
+      id = "SECTOR_NORTH",
+      nameAr = "قطاع الشمال (الرياض)",
+      shortName = "قطاع الشمال",
+      description = "يشمل أحياء: النرجس، الصحافة، الملقا، الياسمين، العارض، حطين",
+      districts = listOf("النرجس", "الصحافة", "الملقا", "الياسمين", "العارض", "حطين"),
+      activeCentersCount = 4,
+      coverageStatus = "تغطية فورية نشطة",
+      isUserCurrentSector = true
+    ),
+    WaqarSector(
+      id = "SECTOR_CENTER",
+      nameAr = "قطاع الوسط (الرياض)",
+      shortName = "قطاع الوسط",
+      description = "يشمل أحياء: العليا، السليمانية، المعذر، المربع، الملز",
+      districts = listOf("العليا", "السليمانية", "المعذر", "المربع", "الملز"),
+      activeCentersCount = 3,
+      coverageStatus = "تغطية فورية نشطة",
+      isUserCurrentSector = false
+    ),
+    WaqarSector(
+      id = "SECTOR_EAST",
+      nameAr = "قطاع الشرق (الرياض)",
+      shortName = "قطاع الشرق",
+      description = "يشمل أحياء: الروضة، الحمراء، اليرموك، قرطبة، القدس، غرناطة",
+      districts = listOf("الروضة", "الحمراء", "اليرموك", "قرطبة", "القدس", "غرناطة"),
+      activeCentersCount = 3,
+      coverageStatus = "تغطية فورية نشطة",
+      isUserCurrentSector = false
+    ),
+    WaqarSector(
+      id = "SECTOR_WEST",
+      nameAr = "قطاع الغرب (الرياض)",
+      shortName = "قطاع الغرب",
+      description = "يشمل أحياء: ظهرة لبن، السويدي، العريجاء، البديعة، طويق",
+      districts = listOf("ظهرة لبن", "السويدي", "العريجاء", "البديعة", "طويق"),
+      activeCentersCount = 2,
+      coverageStatus = "تغطية فورية نشطة",
+      isUserCurrentSector = false
+    ),
+    WaqarSector(
+      id = "SECTOR_SOUTH",
+      nameAr = "قطاع الجنوب (الرياض)",
+      shortName = "قطاع الجنوب",
+      description = "يشمل أحياء: الشفا، العزيزية، نمار، الحزم، الدار البيضاء",
+      districts = listOf("الشفا", "العزيزية", "نمار", "الحزم", "الدار البيضاء"),
+      activeCentersCount = 2,
+      coverageStatus = "تغطية مجدولة وفورية",
+      isUserCurrentSector = false
+    )
+  ),
+
+  val waqarCenters: List<WaqarCenter> = listOf(
+    WaqarCenter(
+      id = "center_north_1",
+      nameAr = "مركز وقار النرجس المعتمد",
+      sectorId = "SECTOR_NORTH",
+      district = "حي النرجس",
+      address = "طريق عثمان بن عفان، تقاطع أنس بن مالك",
+      distanceKm = 1.2,
+      etaMinutes = 6,
+      rating = 4.95f,
+      reviewsCount = 312,
+      isOnline = true,
+      licenseNo = "WQR-LIC-1092",
+      supervisorName = "د. طارق السبيعي (استشاري رعاية)",
+      phone = "0112349901",
+      availableSpecialistsCount = 6
+    ),
+    WaqarCenter(
+      id = "center_north_2",
+      nameAr = "مركز وقار الملقا وحطين",
+      sectorId = "SECTOR_NORTH",
+      district = "حي الملقا",
+      address = "طريق الملك فهد، مخرج 4",
+      distanceKm = 3.4,
+      etaMinutes = 11,
+      rating = 4.88f,
+      reviewsCount = 189,
+      isOnline = true,
+      licenseNo = "WQR-LIC-1088",
+      supervisorName = "أ. هند العريفي (أخصائية تمريض)",
+      phone = "0112349902",
+      availableSpecialistsCount = 4
+    ),
+    WaqarCenter(
+      id = "center_center_1",
+      nameAr = "مركز وقار العليا التخصصي",
+      sectorId = "SECTOR_CENTER",
+      district = "حي العليا",
+      address = "طريق الملك فهد، برج وقار الصحي",
+      distanceKm = 2.1,
+      etaMinutes = 8,
+      rating = 4.92f,
+      reviewsCount = 420,
+      isOnline = true,
+      licenseNo = "WQR-LIC-2001",
+      supervisorName = "د. عبدالعزيز المقرن (مشرف قطاع الوسط)",
+      phone = "0114561122",
+      availableSpecialistsCount = 8
+    ),
+    WaqarCenter(
+      id = "center_east_1",
+      nameAr = "مركز وقار قرطبة والشرق",
+      sectorId = "SECTOR_EAST",
+      district = "حي قرطبة",
+      address = "طريق الثمامة، مجمع النخبة",
+      distanceKm = 2.8,
+      etaMinutes = 10,
+      rating = 4.87f,
+      reviewsCount = 215,
+      isOnline = true,
+      licenseNo = "WQR-LIC-3015",
+      supervisorName = "أ. فهد الدوسري (أخصائي تأهيل)",
+      phone = "0117893344",
+      availableSpecialistsCount = 5
+    ),
+    WaqarCenter(
+      id = "center_west_1",
+      nameAr = "مركز وقار السويدي والغرب",
+      sectorId = "SECTOR_WEST",
+      district = "حي السويدي",
+      address = "شارع حمزة بن عبدالمطلب",
+      distanceKm = 3.2,
+      etaMinutes = 12,
+      rating = 4.81f,
+      reviewsCount = 160,
+      isOnline = true,
+      licenseNo = "WQR-LIC-4022",
+      supervisorName = "أ. ماجد العتيبي (أخصائي رعاية)",
+      phone = "0118905566",
+      availableSpecialistsCount = 3
+    ),
+    WaqarCenter(
+      id = "center_south_1",
+      nameAr = "مركز وقار الشفا والجنوب",
+      sectorId = "SECTOR_SOUTH",
+      district = "حي الشفا",
+      address = "طريق ديراب تقاطع المشتل",
+      distanceKm = 3.9,
+      etaMinutes = 14,
+      rating = 4.79f,
+      reviewsCount = 142,
+      isOnline = true,
+      licenseNo = "WQR-LIC-5009",
+      supervisorName = "أ. صالح المطيري (مشرف ميداني)",
+      phone = "0119017788",
+      availableSpecialistsCount = 3
+    )
+  ),
+
+  val waqarPackages: List<WaqarServicePackage> = listOf(
+    WaqarServicePackage(
+      id = "wp_north_1",
+      sectorId = "SECTOR_NORTH",
+      titleAr = "باقة وقار للرعاية والمرافقة الشخصية المعتمدة",
+      categoryAr = "رعاية ومرافقة",
+      badge = "الأقرب إليك بالقطاع",
+      priceSar = 160.0,
+      originalPriceSar = 220.0,
+      durationMinutes = 60,
+      description = "زيارة منزلية متخصصة تشمل فحص العلامات الحيوية، تنظيم الأدوية، مرافقة واعية، ودعم حركي ونفسي مع تقرير رقمي فوري لولي الأمر.",
+      features = listOf(
+        "فحص الضغط، السكر، ونبضات القلب بجهاز معتمد",
+        "مرافقة واعية ومساندة حركية آمنة داخل المنزل",
+        "تنظيم ومراجعة جدول الأدوية والمواعيد",
+        "تقرير رقمي فوري يرسل لأفراد الأسرة على التطبيق"
+      ),
+      providerCenterId = "center_north_1",
+      providerName = "مركز وقار النرجس المعتمد",
+      distanceKm = 1.2,
+      etaMinutes = 6,
+      warranty = "ضمان وقار للجودة والموثوقية 100%",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_north_2",
+      sectorId = "SECTOR_NORTH",
+      titleAr = "باقة وقار للتأهيل الحركي والتمارين الوقائية",
+      categoryAr = "علاج طبيعي وتأهيل",
+      badge = "تأهيل منزلي",
+      priceSar = 210.0,
+      originalPriceSar = 280.0,
+      durationMinutes = 75,
+      description = "جلسة علاج طبيعي وتمارين مرونة وتوازن مخصصة للوقاية من السقوط وتعزيز الاعتماد على النفس لكبار السن بإشراف معالج مرخص.",
+      features = listOf(
+        "تقييم دقيق لمستوى التوازن والتنقل المنزلي",
+        "تمارين إطالة وتقوية العضلات بمعدات مخصصة",
+        "إرشادات لتعديل البيئة المنزلية للحد من التعثر",
+        "خطة تمارين منزلية مرافقة للمستفيد"
+      ),
+      providerCenterId = "center_north_2",
+      providerName = "مركز وقار الملقا وحطين",
+      distanceKm = 3.4,
+      etaMinutes = 11,
+      warranty = "إشراف أخصائي علاج طبيعي مرخص",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_north_3",
+      sectorId = "SECTOR_NORTH",
+      titleAr = "باقة وقار للسلامة والمساندة المنزلية",
+      categoryAr = "أمان وسلامة مساكن",
+      badge = "سلامة المرافق",
+      priceSar = 140.0,
+      originalPriceSar = 180.0,
+      durationMinutes = 50,
+      description = "فحص شامل لسلامة المنزل وتسهيل حركة المستفيد وتركيب مساند وموانع انزلاق وتفقد التمديدات ومخارج الطوارئ لضمان أقصى درجات الأمان.",
+      features = listOf(
+        "فحص دورات المياه وتركيب المقابض الداعمة",
+        "فحص إضاءة الممرات ومسارات الحركة الآمنة",
+        "معالجة التسريبات ومصادر الانزلاق المحتملة",
+        "تركيب أزرار الاستغاثة الصوتية الذكية"
+      ),
+      providerCenterId = "center_north_1",
+      providerName = "مركز وقار النرجس المعتمد",
+      distanceKm = 1.2,
+      etaMinutes = 6,
+      warranty = "ضمان تركيب وقار لمدة سنة كاملة",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_center_1",
+      sectorId = "SECTOR_CENTER",
+      titleAr = "باقة وقار التخصصية للرعاية والمرافقة (قطاع الوسط)",
+      categoryAr = "رعاية ومرافقة",
+      badge = "أقرب خدمة بوسط الرياض",
+      priceSar = 170.0,
+      originalPriceSar = 230.0,
+      durationMinutes = 60,
+      description = "خدمة رعاية ومرافقة وقورة للمستفيدين بوسط الرياض تشمل القياسات الحيوية وتسهيل المواعيد الخارجية وزيارة المستشفيات.",
+      features = listOf(
+        "مرافقة خارجية للمواعيد والزيارات الخاصة",
+        "طاقم تمريضي سعودي معتمد",
+        "تنسيق سيارات مجهزة للكراسي المتحركة",
+        "متابعة دورية وتوثيق رقمي للحالة"
+      ),
+      providerCenterId = "center_center_1",
+      providerName = "مركز وقار العليا التخصصي",
+      distanceKm = 2.1,
+      etaMinutes = 8,
+      warranty = "اعتماد طبي ورعاية VIP",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_east_1",
+      sectorId = "SECTOR_EAST",
+      titleAr = "باقة وقار للرعاية المنزلية المساندة (قطاع الشرق)",
+      categoryAr = "رعاية ومرافقة",
+      badge = "أقرب خدمة بشرق الرياض",
+      priceSar = 160.0,
+      originalPriceSar = 210.0,
+      durationMinutes = 60,
+      description = "خدمة رعاية ومرافقة شاملة لكبار السن والمستفيدين في شرق الرياض مع فحص العلامات الحيوية وإعداد التقارير اليومية.",
+      features = listOf(
+        "فحص ومتابعة المؤشرات الحيوية اليومية",
+        "مساعدة في التغذية والتمارين الخفيفة",
+        "تواصل مستمر مع الأبناء عبر المنصة",
+        "خدمة عملاء وخط استجابة مخصص"
+      ),
+      providerCenterId = "center_east_1",
+      providerName = "مركز وقار قرطبة والشرق",
+      distanceKm = 2.8,
+      etaMinutes = 10,
+      warranty = "ضمان وقار المعتمد للجودة",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_west_1",
+      sectorId = "SECTOR_WEST",
+      titleAr = "باقة وقار للرعاية والاطمئنان (قطاع الغرب)",
+      categoryAr = "رعاية ومرافقة",
+      badge = "أقرب خدمة بغرب الرياض",
+      priceSar = 150.0,
+      originalPriceSar = 200.0,
+      durationMinutes = 60,
+      description = "زيارة تفقدية وتمريضية للمستفيد في قطاع الغرب، تشمل الرعاية الشخصية وفحص الأدوية وتهيئة راحة المستفيد.",
+      features = listOf(
+        "فحص السكر والضغط وتدوين السجل الصحي",
+        "مساعدة وتأهيل حركي منزلي مريح",
+        "جلسة ترفيه ومجالسة وقورة",
+        "تقرير رقمي بالزيارة والتوصيات"
+      ),
+      providerCenterId = "center_west_1",
+      providerName = "مركز وقار السويدي والغرب",
+      distanceKm = 3.2,
+      etaMinutes = 12,
+      warranty = "كوادر مؤهلة ومرخصة",
+      isInstantAvailable = true
+    ),
+    WaqarServicePackage(
+      id = "wp_south_1",
+      sectorId = "SECTOR_SOUTH",
+      titleAr = "باقة وقار للرعاية والمرافقة (قطاع الجنوب)",
+      categoryAr = "رعاية ومرافقة",
+      badge = "أقرب خدمة بجنوب الرياض",
+      priceSar = 150.0,
+      originalPriceSar = 195.0,
+      durationMinutes = 60,
+      description = "رعاية واعية ومرافقة شخصية للمستفيد في جنوب الرياض مع تأمين كافة احتياجات الرعاية والتأهيل المنزلي بأعلى معايير وقار.",
+      features = listOf(
+        "فحص دوري للمؤشرات الحيوية",
+        "دعم ومساندة الحركة والراحة المنزلية",
+        "تحديث فوري للعائلة بعد الزيارة",
+        "إمكانية الجدولة المسبقة أو الطلب الفوري"
+      ),
+      providerCenterId = "center_south_1",
+      providerName = "مركز وقار الشفا والجنوب",
+      distanceKm = 3.9,
+      etaMinutes = 14,
+      warranty = "ضمان وقار الشامل",
+      isInstantAvailable = true
+    )
+  ),
+
+  val waqarPurchases: List<WaqarPurchaseOrder> = emptyList(),
 
   // Notification Banner
   val bannerNotification: String? = null,
@@ -626,6 +950,76 @@ class SulhViewModel : ViewModel() {
       it.copy(
         services = it.services + newService,
         bannerNotification = "تمت إضافة الخدمة بنجاح إلى ملفك المهني"
+      )
+    }
+  }
+
+  // --- Waqar Sector Discovery & Purchase Operations ---
+  fun selectWaqarSector(sectorId: String) {
+    _uiState.update { state ->
+      val sector = state.waqarSectors.find { it.id == sectorId } ?: state.waqarSectors.first()
+      val nearestCenter = state.waqarCenters.filter { it.sectorId == sectorId }.minByOrNull { it.distanceKm }
+      val centerDesc = nearestCenter?.let { " • أقرب مركز: ${it.nameAr} (${it.distanceKm} كم)" } ?: ""
+      state.copy(
+        selectedWaqarSectorId = sectorId,
+        bannerNotification = "تم تحديث القطاع: ${sector.nameAr}$centerDesc"
+      )
+    }
+  }
+
+  fun confirmWaqarPurchase(
+    packageItem: WaqarServicePackage,
+    center: WaqarCenter,
+    clientName: String,
+    clientPhone: String,
+    clientDistrict: String
+  ) {
+    val newOrderId = "WQR-${(100000..999999).random()}"
+    val currentSector = _uiState.value.waqarSectors.find { it.id == packageItem.sectorId }
+      ?: _uiState.value.waqarSectors.first()
+    
+    val purchaseRecord = WaqarPurchaseOrder(
+      orderId = newOrderId,
+      packageTitle = packageItem.titleAr,
+      sectorName = currentSector.nameAr,
+      centerName = center.nameAr,
+      priceSar = packageItem.priceSar,
+      customerName = clientName,
+      customerPhone = clientPhone,
+      district = clientDistrict,
+      scheduledTime = "فوري - خلال ${center.etaMinutes} دقائق",
+      status = "تم الشراء وتعيين أخصائي وقار",
+      paymentMethod = "مدى / Apple Pay",
+      isConfirmed = true,
+      trackingCode = newOrderId,
+      specialistName = center.supervisorName
+    )
+
+    // Also add to active orders so it appears in live tracking, orders list, and execution map
+    val newOrderItem = OrderItem(
+      id = newOrderId,
+      customerName = clientName,
+      customerPhone = clientPhone,
+      district = clientDistrict,
+      addressDetail = "${currentSector.nameAr}، $clientDistrict",
+      serviceTitle = "[وقار] ${packageItem.titleAr}",
+      category = "خدمات وقار",
+      requestedDate = "اليوم",
+      timeSlot = "فوري (وصول متوقع خلال ${center.etaMinutes} دقائق)",
+      clientAppointmentDetail = "تم شراء الخدمة مباشرة من أقرب مركز وقار بالقطاع (${center.nameAr})",
+      basePriceSar = packageItem.priceSar,
+      status = OrderStatus.ACCEPTED,
+      distanceKm = center.distanceKm,
+      etaMinutes = center.etaMinutes,
+      isPaid = true
+    )
+
+    _uiState.update { state ->
+      state.copy(
+        waqarPurchases = listOf(purchaseRecord) + state.waqarPurchases,
+        orders = listOf(newOrderItem) + state.orders,
+        currentExecutingOrderId = newOrderId,
+        bannerNotification = "تهانينا! تم شراء باقة وقار وتعيين ${center.supervisorName} (${center.distanceKm} كم)"
       )
     }
   }

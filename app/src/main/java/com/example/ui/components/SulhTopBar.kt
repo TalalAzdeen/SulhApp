@@ -80,7 +80,7 @@ fun SulhTopBar(
             contentAlignment = Alignment.Center
           ) {
             Text(
-              text = "ص",
+              text = "و",
               color = Color.White,
               fontWeight = FontWeight.Bold,
               fontSize = 18.sp

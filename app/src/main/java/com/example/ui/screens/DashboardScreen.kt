@@ -28,8 +28,10 @@ import androidx.compose.material.icons.filled.CheckCircleOutline
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.NearMe
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Upgrade
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -84,6 +86,10 @@ fun DashboardScreen(
 ) {
   val activeOrder = state.orders.find { it.id == state.currentExecutingOrderId } ?: state.orders.firstOrNull()
 
+  val currentSector = state.waqarSectors.find { it.id == state.selectedWaqarSectorId } ?: state.waqarSectors.first()
+  val nearestCenter = state.waqarCenters.filter { it.sectorId == currentSector.id }.minByOrNull { it.distanceKm } ?: state.waqarCenters.first()
+  val nearestPackage = state.waqarPackages.filter { it.sectorId == currentSector.id }.firstOrNull() ?: state.waqarPackages.first()
+
   LazyColumn(
     modifier = modifier
       .fillMaxSize()
@@ -91,6 +97,161 @@ fun DashboardScreen(
     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp)
   ) {
+    // 0. Hero: شراء الوقار وأقرب خدمة في قطاعك
+    item {
+      Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = SallihTealDark),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag("card_buy_waqar_hero")
+      ) {
+        Column(modifier = Modifier.padding(15.dp)) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = Color.White.copy(alpha = 0.18f)
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Icon(
+                  imageVector = Icons.Default.VolunteerActivism,
+                  contentDescription = null,
+                  tint = SallihTealContainer,
+                  modifier = Modifier.size(13.dp)
+                )
+                Spacer(modifier = Modifier.width(5.dp))
+                Text(
+                  text = "منظومة وقار الذكية",
+                  color = Color.White,
+                  fontSize = 10.5.sp,
+                  fontWeight = FontWeight.Bold
+                )
+              }
+            }
+
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = SallihGreenAccent.copy(alpha = 0.25f)
+            ) {
+              Text(
+                text = "${nearestCenter.distanceKm} كم عنك • وصول ${nearestCenter.etaMinutes} د",
+                color = SallihGreenAccent,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+              )
+            }
+          }
+
+          Spacer(modifier = Modifier.height(10.dp))
+
+          Text(
+            text = "شراء الوقار — أقرب خدمة معتمدة في قطاعك",
+            color = Color.White,
+            fontSize = 14.5.sp,
+            fontWeight = FontWeight.Bold
+          )
+
+          Spacer(modifier = Modifier.height(4.dp))
+
+          Text(
+            text = "القطاع المكتشف: ${currentSector.nameAr} • ${nearestCenter.nameAr}",
+            color = Color.White.copy(alpha = 0.85f),
+            fontSize = 11.sp
+          )
+
+          Spacer(modifier = Modifier.height(10.dp))
+
+          Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = Color.White.copy(alpha = 0.12f),
+            modifier = Modifier.fillMaxWidth()
+          ) {
+            Row(
+              modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = nearestPackage.titleAr,
+                  color = Color.White,
+                  fontSize = 11.5.sp,
+                  fontWeight = FontWeight.Medium
+                )
+                Text(
+                  text = "بإشراف ${nearestCenter.supervisorName}",
+                  color = Color.White.copy(alpha = 0.75f),
+                  fontSize = 9.5.sp
+                )
+              }
+              Text(
+                text = "${nearestPackage.priceSar.toInt()} ر.س",
+                color = Color.White,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+              )
+            }
+          }
+
+          Spacer(modifier = Modifier.height(12.dp))
+
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+          ) {
+            Button(
+              onClick = { onNavigateToScreen("S_WAQAR_PURCHASE") },
+              colors = ButtonDefaults.buttonColors(containerColor = SallihTealPrimary),
+              shape = RoundedCornerShape(10.dp),
+              modifier = Modifier
+                .weight(1f)
+                .height(42.dp)
+                .testTag("btn_buy_waqar_dashboard")
+            ) {
+              Icon(
+                imageVector = Icons.Default.ShoppingCart,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(15.dp)
+              )
+              Spacer(modifier = Modifier.width(6.dp))
+              Text(
+                text = "شراء الوقار الآن",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+              )
+            }
+
+            OutlinedButton(
+              onClick = { onNavigateToScreen("S_WAQAR_PURCHASE") },
+              colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+              border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.5f)),
+              shape = RoundedCornerShape(10.dp),
+              modifier = Modifier
+                .height(42.dp)
+                .testTag("btn_browse_waqar_sector")
+            ) {
+              Text(
+                text = "استعراض القطاع",
+                fontSize = 11.sp,
+                color = Color.White
+              )
+            }
+          }
+        }
+      }
+    }
+
     // 1. Status & Quota Summary Header
     item {
       Card(

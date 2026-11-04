@@ -59,6 +59,7 @@ import com.example.ui.screens.OrdersScreen
 import com.example.ui.screens.PlansScreen
 import com.example.ui.screens.ProfileAndVerificationScreen
 import com.example.ui.screens.ServicesScreen
+import com.example.ui.screens.WaqarPurchaseScreen
 import com.example.ui.theme.SallihGreenAccent
 import com.example.ui.theme.SallihSlate900
 import com.example.ui.theme.SallihTealDark
@@ -132,6 +133,20 @@ fun SulhMainApp(viewModel: SulhViewModel = viewModel()) {
     ) {
       // Main Body content routing
       when {
+        state.activeScreenId == "S_WAQAR_PURCHASE" -> {
+          WaqarPurchaseScreen(
+            selectedSectorId = state.selectedWaqarSectorId,
+            sectors = state.waqarSectors,
+            centers = state.waqarCenters,
+            packages = state.waqarPackages,
+            onSelectSector = { sectorId -> viewModel.selectWaqarSector(sectorId) },
+            onConfirmPurchase = { pkg, center, name, phone, district ->
+              viewModel.confirmWaqarPurchase(pkg, center, name, phone, district)
+            },
+            onBack = { viewModel.setScreen("S26_DASHBOARD") }
+          )
+        }
+
         state.activeScreenId.startsWith("C0") -> {
           ClientSimulationScreen(
             state = state,
@@ -205,7 +220,8 @@ fun SulhMainApp(viewModel: SulhViewModel = viewModel()) {
             onAddNewService = { name, cat, price, dur, desc ->
               viewModel.addNewService(name, cat, price, dur, desc)
             },
-            onUpgradePlanClick = { viewModel.setScreen("S16_PLANS_COMPARE") }
+            onUpgradePlanClick = { viewModel.setScreen("S16_PLANS_COMPARE") },
+            onNavigateToWaqarPurchase = { viewModel.setScreen("S_WAQAR_PURCHASE") }
           )
         }
 
@@ -242,7 +258,8 @@ fun SulhMainApp(viewModel: SulhViewModel = viewModel()) {
               onAddNewService = { name, cat, price, dur, desc ->
                 viewModel.addNewService(name, cat, price, dur, desc)
               },
-              onUpgradePlanClick = { viewModel.setScreen("S16_PLANS_COMPARE") }
+              onUpgradePlanClick = { viewModel.setScreen("S16_PLANS_COMPARE") },
+              onNavigateToWaqarPurchase = { viewModel.setScreen("S_WAQAR_PURCHASE") }
             )
 
             3, 4 -> ProfileAndVerificationScreen(
