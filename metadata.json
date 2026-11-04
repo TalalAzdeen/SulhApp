@@ -1,0 +1,6 @@
+{
+  "name": "صلح للفني",
+  "description": "تطبيق صلح للفني لإدارة خدمات الصيانة والطلبات والمواعيد والاشتراكات والتحصيل ومحاكاة رسائل العملاء والتحقق",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
