@@ -43,8 +43,8 @@
       "id": "req-services"
     }
   ],
-  "revision": 281,
+  "revision": 341,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.150222+00:00",
+  "updatedAt": "2026-12-02T08:24:32.109030+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-catalog"
 }

@@ -5,15 +5,20 @@
     ],
     "objective": "فهارس الاستعلام والاحتفاظ والاستعادة"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/009_retention.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-perf",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تجربة نسخ واستعادة مستقلة، وفحص فهرس قائمتي العميل والمؤسسة وحذف نقطة منتهية مع حفظ مرجع الجلسة.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "فهارس الاستعلام والاحتفاظ والاستعادة"
   },
   "relationships": {
@@ -35,6 +40,7 @@
       "urn:ontolink:project:sulhapp/req-production-readiness"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-perf",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -49,8 +55,15 @@
       "id": "req-production-readiness"
     }
   ],
-  "revision": 281,
+  "revision": 329,
+  "testResults": [
+    {
+      "name": "test_backup_restore_order_and_events",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.163159+00:00",
+  "updatedAt": "2026-12-02T08:24:31.310172+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-perf"
 }

@@ -6,15 +6,20 @@
     ],
     "objective": "جداول الحسابات والمؤسسات والعضويات"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/001_identity.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-identity",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "تحققت المفاتيح من تفرّد هوية المزود وفصل عضويتين للحساب نفسه وإبطال عضوية دون الأخرى.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "جداول الحسابات والمؤسسات والعضويات"
   },
   "relationships": {
@@ -34,6 +39,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-identity",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -49,8 +55,15 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 281,
+  "revision": 305,
+  "testResults": [
+    {
+      "name": "test_identity_memberships_isolate_organization_and_role",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.161448+00:00",
+  "updatedAt": "2026-12-02T08:24:29.825996+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-identity"
 }

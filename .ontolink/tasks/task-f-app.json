@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-f-app",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تهيأ مشروع Flutter مع قفل الاعتماديات وGradle Wrapper. نجح تحليل Dart وبناء Web، ويظل اختبار إقلاع Android معلقًا لغياب جهاز اختبار.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "BLOCKED",
     "title": "تهيئة مشروع Flutter وإصداراته"
   },
   "relationships": {
@@ -30,6 +30,7 @@
       "urn:ontolink:project:sulhapp/req-flutter"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-flutter-preview",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -41,8 +42,20 @@
       "id": "req-build"
     }
   ],
-  "revision": 281,
+  "revision": 347,
+  "testResults": [
+    {
+      "name": "Flutter widget suite and Web build",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "Android device smoke and accessibility",
+      "outcome": "BLOCKED",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.165276+00:00",
+  "updatedAt": "2026-12-02T08:24:32.607563+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-app"
 }

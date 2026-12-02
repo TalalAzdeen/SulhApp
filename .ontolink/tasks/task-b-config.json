@@ -5,15 +5,20 @@
     ],
     "objective": "ضبط إعدادات البيئة وإدارة الأسرار"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/config.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-b-config",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يفشل الإقلاع للإعدادات الناقصة وتُحجب بيانات الاعتماد في تمثيل الإعدادات.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "ضبط إعدادات البيئة وإدارة الأسرار"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-release"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-b-config",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-release"
     }
   ],
-  "revision": 281,
+  "revision": 290,
+  "testResults": [
+    {
+      "name": "test_configuration_fails_fast_and_hides_credentials",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.154856+00:00",
+  "updatedAt": "2026-12-02T08:24:28.864492+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-config"
 }

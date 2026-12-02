@@ -8,7 +8,7 @@
   },
   "formatVersion": 4,
   "id": "task-f-shell",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "اجتازت معاينة الأدوار الثلاثة وتبديل المؤسستين بالبيانات الاصطناعية اختبارات الواجهة، وتبقى تبعيات Flutter والربط الفعلي قيد التحقق.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -37,6 +37,7 @@
       "urn:ontolink:project:sulhapp/req-role-tech"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-flutter-preview",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -58,8 +59,20 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 281,
+  "revision": 347,
+  "testResults": [
+    {
+      "name": "Flutter widget suite and Web build",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "Android device smoke and accessibility",
+      "outcome": "BLOCKED",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.168202+00:00",
+  "updatedAt": "2026-12-02T08:24:32.609933+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }

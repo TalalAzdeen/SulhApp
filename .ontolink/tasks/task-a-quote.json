@@ -43,8 +43,8 @@
       "id": "req-service-request"
     }
   ],
-  "revision": 281,
+  "revision": 341,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.152536+00:00",
+  "updatedAt": "2026-12-02T08:24:32.110516+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-quote"
 }

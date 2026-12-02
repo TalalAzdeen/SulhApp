@@ -1,0 +1,33 @@
+{
+  "realm": "field-service-test",
+  "enabled": true,
+  "verifyEmail": true,
+  "resetPasswordAllowed": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 120,
+  "actionTokenGeneratedByAdminLifespan": 60,
+  "clients": [
+    {
+      "clientId": "field-service-preview",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:8765/oidc-callback"],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "defaultClientScopes": ["profile", "email", "basic"],
+      "protocolMappers": [
+        {
+          "name": "field service API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "field-service-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

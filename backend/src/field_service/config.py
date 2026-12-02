@@ -1,0 +1,69 @@
+import os
+from dataclasses import dataclass, field
+from typing import Mapping
+from urllib.parse import urlsplit
+
+from psycopg import ProgrammingError
+from psycopg.conninfo import conninfo_to_dict
+
+
+@dataclass(frozen=True)
+class Settings:
+    environment: str
+    database_url: str = field(repr=False)
+    body_limit_bytes: int = 1_048_576
+    requests_per_minute: int = 120
+    oidc_issuer: str | None = None
+    oidc_audience: str | None = None
+
+    @classmethod
+    def load(cls, environ: Mapping[str, str] | None = None) -> "Settings":
+        env = os.environ if environ is None else environ
+        environment = env.get("APP_ENV", "")
+        if environment not in {"local", "test", "staging", "production"}:
+            raise ValueError("APP_ENV must be local, test, staging, or production")
+        database_url = env.get("DATABASE_URL", "")
+        try:
+            connection = conninfo_to_dict(database_url)
+        except (ProgrammingError, ValueError):
+            raise ValueError("DATABASE_URL must be a valid PostgreSQL URL") from None
+        if (
+            not database_url.startswith(("postgres://", "postgresql://"))
+            or not connection.get("dbname")
+            or not (connection.get("host") or connection.get("hostaddr"))
+        ):
+            raise ValueError("DATABASE_URL must identify a PostgreSQL host and database")
+        issuer = env.get("OIDC_ISSUER") or None
+        audience = env.get("OIDC_AUDIENCE") or None
+        if bool(issuer) != bool(audience):
+            raise ValueError("OIDC_ISSUER and OIDC_AUDIENCE must be configured together")
+        if issuer:
+            try:
+                parsed = urlsplit(issuer)
+                allowed = parsed.scheme == "https" or (
+                    parsed.scheme == "http" and environment in {"local", "test"}
+                    and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+                )
+            except ValueError:
+                allowed = False
+            if (
+                not allowed or not parsed.hostname or parsed.username or parsed.password
+                or parsed.query or parsed.fragment or issuer.endswith("/")
+            ):
+                raise ValueError("OIDC_ISSUER must be a trusted HTTPS issuer URL")
+        return cls(
+            environment, database_url,
+            _integer(env, "BODY_LIMIT_BYTES", 1_048_576, 256, 16 * 1024 * 1024),
+            _integer(env, "REQUESTS_PER_MINUTE", 120, 1, 100_000),
+            issuer, audience,
+        )
+
+
+def _integer(env: Mapping[str, str], key: str, default: int, minimum: int, maximum: int) -> int:
+    try:
+        value = int(env.get(key, str(default)))
+    except ValueError:
+        raise ValueError(f"{key} must be an integer") from None
+    if not minimum <= value <= maximum:
+        raise ValueError(f"{key} outside supported range")
+    return value

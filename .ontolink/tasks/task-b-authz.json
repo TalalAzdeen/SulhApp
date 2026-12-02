@@ -14,7 +14,7 @@
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "وسيط تحقق الجلسة والتفويض"
   },
   "relationships": {
@@ -51,8 +51,8 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 281,
+  "revision": 341,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.154421+00:00",
+  "updatedAt": "2026-12-02T08:24:32.111420+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-authz"
 }

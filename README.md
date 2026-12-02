@@ -1,5 +1,14 @@
 # SulhApp
 
+## منصة الخدمات الميدانية
+
+- [تشغيل Backend وPostgreSQL](backend/README.md)
+- [تشغيل Flutter واختبارات الواجهة](flutter_app/README.md)
+- [أدلة التحقق من الدفعة الأولى](docs/ontolink/implementation-batch-01-evidence.txt)
+
+دليل APK أدناه يخص تطبيق Android الأصلي الموجود في `app/`. مشروع Flutter
+له مسار بناء مستقل داخل `flutter_app/`.
+
 ## إنشاء ملف APK
 
 لا يوجد في المستودع حاليًا ملف APK منشور للتنزيل. يمكنك بناء نسخة تجريبية وتثبيتها على جهاز Android باتباع الخطوات أدناه.

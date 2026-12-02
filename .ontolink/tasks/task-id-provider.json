@@ -5,15 +5,20 @@
     ],
     "objective": "اختيار مزود الهوية وتحقق البريد"
   },
+  "files": [
+    {
+      "path": "backend/identity/realm-test.json"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-provider",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أُثبت تحقق البريد وانتهاء الرابط واستعادة كلمة المرور مع Keycloak وSMTP محليين في بيئة معزولة.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "اختيار مزود الهوية وتحقق البريد"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-identity"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-id-provider",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-account-lifecycle"
     }
   ],
-  "revision": 281,
+  "revision": 338,
+  "testResults": [
+    {
+      "name": "test_email_verification_reset_and_local_session",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.171731+00:00",
+  "updatedAt": "2026-12-02T08:24:31.909112+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-provider"
 }

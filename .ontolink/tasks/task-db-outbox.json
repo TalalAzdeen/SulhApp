@@ -5,15 +5,20 @@
     ],
     "objective": "جداول Outbox ومفاتيح تكرار الطلب"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/007_outbox.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-outbox",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تدوين الحدث في المعاملة نفسها، وفُحص تفرد مفتاح العملية حسب الحساب ونوعها.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "جداول Outbox ومفاتيح تكرار الطلب"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-outbox",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 281,
+  "revision": 323,
+  "testResults": [
+    {
+      "name": "test_events_and_outbox_atomic_with_rollback",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.162727+00:00",
+  "updatedAt": "2026-12-02T08:24:30.906569+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-outbox"
 }

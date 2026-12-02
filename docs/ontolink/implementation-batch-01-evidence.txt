@@ -1,0 +1,34 @@
+Implementation batch 01, local isolated verification
+PostgreSQL 16.2, Keycloak 26.6.3 (local TLS test realm), Flutter 3.50.1 / Dart 3.14.0.
+Backend checks: python -m field_service.migrate; python -m field_service.seed backend/db/demo_seed.sql; python -m field_service; curl /health/live /health/ready /v1/version; python -m unittest discover -s backend/tests -v (isolated PostgreSQL and Keycloak).
+Live HTTP smoke: health/live status ok, health/ready status ready, API version 1.
+
+test_assignments_concurrent_and_membership_scope (test_database.DatabaseTests.test_assignments_concurrent_and_membership_scope) ... ok
+test_backup_restore_order_and_events (test_database.DatabaseTests.test_backup_restore_order_and_events) ... ok
+test_catalog_rejects_cross_org_and_lists_availability (test_database.DatabaseTests.test_catalog_rejects_cross_org_and_lists_availability) ... ok
+test_empty_upgrade_repeat_and_modified_version (test_database.DatabaseTests.test_empty_upgrade_repeat_and_modified_version) ... ok
+test_events_and_outbox_atomic_with_rollback (test_database.DatabaseTests.test_events_and_outbox_atomic_with_rollback) ... ok
+test_idempotency_scope_and_worker_retry_dead_replay (test_database.DatabaseTests.test_idempotency_scope_and_worker_retry_dead_replay) ... ok
+test_identity_memberships_isolate_organization_and_role (test_database.DatabaseTests.test_identity_memberships_isolate_organization_and_role) ... ok
+test_live_database_readiness (test_database.DatabaseTests.test_live_database_readiness) ... ok
+test_order_snapshot_and_one_active_provider (test_database.DatabaseTests.test_order_snapshot_and_one_active_provider) ... ok
+test_retention_and_query_plans (test_database.DatabaseTests.test_retention_and_query_plans) ... ok
+test_tracking_accepts_increasing_points_and_stops_after_end (test_database.DatabaseTests.test_tracking_accepts_increasing_points_and_stops_after_end) ... ok
+test_vault_enforces_attachment_engagement_and_payment_environment (test_database.DatabaseTests.test_vault_enforces_attachment_engagement_and_payment_environment) ... ok
+test_body_limits_and_rate_limits_isolate_clients (test_http.HTTPTests.test_body_limits_and_rate_limits_isolate_clients) ... ok
+test_configuration_fails_fast_and_hides_credentials (test_http.HTTPTests.test_configuration_fails_fast_and_hides_credentials) ... ok
+test_error_correlation_and_route_based_logging (test_http.HTTPTests.test_error_correlation_and_route_based_logging) ... ok
+test_live_and_unavailable_are_distinct (test_http.HTTPTests.test_live_and_unavailable_are_distinct) ... ok
+test_validation_omits_phone_location_and_request_data (test_http.HTTPTests.test_validation_omits_phone_location_and_request_data) ... ok
+test_version_and_locked_openapi_contract (test_http.HTTPTests.test_version_and_locked_openapi_contract) ... ok
+test_email_verification_reset_and_local_session (test_identity_provider.IdentityProviderTests.test_email_verification_reset_and_local_session) ... ok
+
+Ran 19 backend integration and HTTP tests. Result: OK.
+Docker Compose configuration is supplied. Smoke verification used native PostgreSQL.
+
+Flutter commands: flutter pub get; flutter analyze --no-pub; flutter test --no-pub; flutter build web --no-pub; flutter build apk --debug --no-pub.
+Analysis: no issues. Three host widget tests passed. Web built successfully.
+Initial Android build could not resolve org.gradle.kotlin.kotlin-dsl:6.5.7.
+The proxy-configured retry resolved the Gradle plugin but stopped on NDK 28.2.13676358 installation and its SDK license.
+No Android target was attached; SDK integration and TalkBack were not run on a device.
+Flutter data and roles are preview data, separate from backend authentication.

@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: field_local
+      POSTGRES_PASSWORD: local_only
+      POSTGRES_DB: field_local
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - local-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U field_local -d field_local"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  postgres-test:
+    image: postgres:16
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: field_test
+      POSTGRES_PASSWORD: test_only
+      POSTGRES_DB: field_test
+    ports:
+      - "127.0.0.1:55433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U field_test -d field_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+volumes:
+  local-data:

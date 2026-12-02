@@ -5,15 +5,20 @@
     ],
     "objective": "تاريخ انتقالات الطلب وسجل التدقيق"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/005_order_events.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-events",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "حُفظ الانتقال بدليله وإصداره ومعرّف الفاعل، وزال تغيير الحالة والحدث مع التراجع.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تاريخ انتقالات الطلب وسجل التدقيق"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-events",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 281,
+  "revision": 317,
+  "testResults": [
+    {
+      "name": "test_events_and_outbox_atomic_with_rollback",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.161010+00:00",
+  "updatedAt": "2026-12-02T08:24:30.552321+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-events"
 }

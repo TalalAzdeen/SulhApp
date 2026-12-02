@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-f-rtl",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "اجتازت الواجهة اختبارات RTL وخطأ الحقل والعنوان المختلط وعرض الريال محليًا. قراءة TalkBack على Android بانتظار جهاز اختبار.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -28,6 +28,7 @@
       "urn:ontolink:project:sulhapp/req-rtl"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-flutter-preview",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -36,8 +37,20 @@
       "id": "req-rtl"
     }
   ],
-  "revision": 281,
+  "revision": 347,
+  "testResults": [
+    {
+      "name": "Flutter widget suite and Web build",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "Android device smoke and accessibility",
+      "outcome": "BLOCKED",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.167342+00:00",
+  "updatedAt": "2026-12-02T08:24:32.609224+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-rtl"
 }

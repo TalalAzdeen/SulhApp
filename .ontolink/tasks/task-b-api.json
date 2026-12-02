@@ -5,15 +5,20 @@
     ],
     "objective": "تعريف عقد OpenAPI والإصدارات والأخطاء"
   },
+  "files": [
+    {
+      "path": "backend/openapi/v1.json"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-b-api",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "ثُبّت عقد OpenAPI للإصدار الأول وفُحص تطابقه مع الخدمة الفعلية.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تعريف عقد OpenAPI والإصدارات والأخطاء"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-testing"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-b-api",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-testing"
     }
   ],
-  "revision": 281,
+  "revision": 287,
+  "testResults": [
+    {
+      "name": "test_version_and_locked_openapi_contract",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.154016+00:00",
+  "updatedAt": "2026-12-02T08:24:28.676392+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-api"
 }

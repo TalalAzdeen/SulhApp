@@ -5,15 +5,20 @@
     ],
     "objective": "جداول الخدمات والمهارات والتغطية والتوفر"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/002_catalog.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-catalog",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "رُفضت تغطية عابرة للمؤسسات، ونجح استعلام توفر حسب نطاق مؤسسة وخدمة ووقت.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "جداول الخدمات والمهارات والتغطية والتوفر"
   },
   "relationships": {
@@ -33,6 +38,7 @@
       "urn:ontolink:project:sulhapp/req-settings"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-catalog",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -47,8 +53,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 281,
+  "revision": 308,
+  "testResults": [
+    {
+      "name": "test_catalog_rejects_cross_org_and_lists_availability",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.160520+00:00",
+  "updatedAt": "2026-12-02T08:24:30.019547+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-catalog"
 }

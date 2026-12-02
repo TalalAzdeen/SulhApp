@@ -5,15 +5,20 @@
     ],
     "objective": "ترحيلات PostgreSQL وفحص انتقال SQLite"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/migrate.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-migrate",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "نُفذت الترحيلات العشرة من قاعدة جديدة ومن النسخة الأولى مع بقاء البيانات ورفض تعديل ترحيل مطبق.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "ترحيلات PostgreSQL وفحص انتقال SQLite"
   },
   "relationships": {
@@ -33,6 +38,7 @@
       "urn:ontolink:project:sulhapp/req-storage-migrations"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-migrate",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -47,8 +53,15 @@
       "id": "req-storage-migrations"
     }
   ],
-  "revision": 281,
+  "revision": 302,
+  "testResults": [
+    {
+      "name": "test_empty_upgrade_repeat_and_modified_version",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.161915+00:00",
+  "updatedAt": "2026-12-02T08:24:29.639057+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-migrate"
 }

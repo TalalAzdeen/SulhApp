@@ -6,15 +6,20 @@
     ],
     "objective": "جداول العنوان والطلب وحالة الطلب"
   },
+  "files": [
+    {
+      "path": "backend/db/migrations/003_orders.sql"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-db-orders",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "ثبت معرّف الطلب ولقطة العنوان والسعر، وفرضت القاعدة التزام مؤسسة واحدة في اللحظة نفسها.",
   "properties": {
     "kind": "database",
     "owner": "database",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "جداول العنوان والطلب وحالة الطلب"
   },
   "relationships": {
@@ -35,6 +40,7 @@
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-db-orders",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -50,8 +56,15 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 281,
+  "revision": 311,
+  "testResults": [
+    {
+      "name": "test_order_snapshot_and_one_active_provider",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.162325+00:00",
+  "updatedAt": "2026-12-02T08:24:30.201296+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-orders"
 }

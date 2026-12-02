@@ -5,15 +5,20 @@
     ],
     "objective": "مقاييس وارتباط سجل الخادم والعامل"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/http_support.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-b-observe",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يفصل السجل قالب المسار عن مدخلات المستخدم ويحمل معرّف ترابط. احتفظ عامل الأحداث بالمعرّف في اختبار الإعادة.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "مقاييس وارتباط سجل الخادم والعامل"
   },
   "relationships": {
@@ -32,6 +37,7 @@
       "urn:ontolink:project:sulhapp/req-production-readiness"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch01-b-observe",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +49,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 281,
+  "revision": 299,
+  "testResults": [
+    {
+      "name": "test_error_correlation_and_route_based_logging",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:02:03.156971+00:00",
+  "updatedAt": "2026-12-02T08:24:29.420419+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-observe"
 }

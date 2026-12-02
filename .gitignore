@@ -16,3 +16,8 @@
 local.properties
 .env
 debug.keystore
+__pycache__/
+*.egg-info/
+.venv/
+.env.local
+.env.test
