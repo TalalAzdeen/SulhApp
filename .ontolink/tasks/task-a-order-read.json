@@ -49,15 +49,20 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 392,
+  "revision": 439,
   "testResults": [
     {
       "name": "test_cancellation_race_and_account_order_pagination",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/dispatcher-membership-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:26.533921+00:00",
+  "updatedAt": "2026-12-02T17:40:25.427026+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-read"
 }

@@ -1,0 +1,19 @@
+SulhApp dispatcher onboarding and assignment verification
+
+Command: python -m unittest discover -s backend/tests -v
+Environment: isolated PostgreSQL and Keycloak on loopback, with generated test identities.
+Result: 27 tests passed, including the published OpenAPI compatibility check.
+
+The dispatch test invited a technician, accepted and approved the profile,
+assigned the technician's skill, supplied availability, created a quoted order,
+sent the visit offer, and confirmed the technician's acceptance. The response
+reported the same order ID in the assigned state.
+
+The same test verified that a dispatcher cannot invite outside the current
+organization, grant operations or finance access, or revoke memberships.
+The second organization could not revoke the first organization's membership.
+Revoking the technician's membership disabled order access and reassignment.
+Revoking the dispatcher's membership invalidated that dispatcher's pending invitation.
+
+The application path for organization approval, owner onboarding and
+customer sessions is covered by the same suite and the service delivery guide.

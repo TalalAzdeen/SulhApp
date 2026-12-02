@@ -42,8 +42,8 @@
       "id": "req-client"
     }
   ],
-  "revision": 392,
+  "revision": 439,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:26.542255+00:00",
+  "updatedAt": "2026-12-02T17:40:25.441752+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-chat"
 }

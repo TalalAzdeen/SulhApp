@@ -128,7 +128,8 @@ def account_router(settings):
     @router.post("/organizations/{organization}/invitations", status_code=201)
     def invite(organization: UUID, payload: Invitation, response: Response, auth=context):
         db, actor, _ = auth
-        require_role(db, actor, organization, ("owner",), lock=True)
+        allowed = ("owner", "operations") if payload.role == "technician" else ("owner",)
+        require_role(db, actor, organization, allowed, lock=True)
         if not db.execute("SELECT 1 FROM users WHERE id=%s AND disabled_at IS NULL", (payload.user_id,)).fetchone():
             raise HTTPException(404)
         token = secrets.token_urlsafe(32)
@@ -148,6 +149,13 @@ def account_router(settings):
             FROM organizations o WHERE i.organization_id=o.id AND o.state='active'
                 AND i.token_hash=%s AND i.intended_user_id=%s AND accepted_at IS NULL
                 AND expires_at>statement_timestamp()
+                AND EXISTS (
+                    SELECT 1 FROM memberships m
+                    WHERE m.organization_id=i.organization_id AND m.user_id=i.invited_by
+                        AND m.state='active'
+                        AND (m.role_key='owner' OR (i.role_key='technician' AND m.role_key='operations'))
+                    FOR SHARE OF m
+                )
             RETURNING i.organization_id,i.role_key
         """, (_session_digest(payload.token), user)).fetchone()
         if not invitation:

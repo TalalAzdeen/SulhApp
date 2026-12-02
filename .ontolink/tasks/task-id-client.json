@@ -48,15 +48,20 @@
       "id": "req-geo"
     }
   ],
-  "revision": 365,
+  "revision": 433,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/dispatcher-membership-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:24.443211+00:00",
+  "updatedAt": "2026-12-02T17:40:25.034196+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-client"
 }

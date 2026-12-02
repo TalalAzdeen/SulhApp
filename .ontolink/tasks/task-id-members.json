@@ -48,15 +48,20 @@
       "id": "req-dispatch"
     }
   ],
-  "revision": 371,
+  "revision": 437,
   "testResults": [
     {
       "name": "test_memberships_reviews_shops_and_account_disable",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/dispatcher-membership-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:24.837009+00:00",
+  "updatedAt": "2026-12-02T17:40:25.300914+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-members"
 }

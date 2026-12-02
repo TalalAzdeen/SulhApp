@@ -157,6 +157,52 @@ class ServiceDeliveryTests(unittest.TestCase):
                      (_session_digest(invite["token"]),))
         self.call("POST","/v1/membership-invitations/accept",invitee,404,{"token":invite["token"]})
 
+    def test_dispatcher_invites_and_assigns_technician_within_own_organization(self):
+        organization, owner, service, area = self.organization("dispatch")
+        other, other_owner, other_service, other_area = self.organization("unrelated")
+        self.technician(other, other_owner, other_service, other_area, 24.72)
+        dispatcher = self.actor("Dispatcher")
+        technician = self.actor("Technician invitee")
+        dispatcher_membership = self.member(organization, owner, dispatcher, "operations")
+        invitations = f"/v1/organizations/{organization}/invitations"
+        payload = {"user_id": str(technician[0]), "role": "technician"}
+        self.call("POST", f"/v1/organizations/{other}/invitations", dispatcher, 404, payload)
+        for unauthorized_role in ("operations", "finance"):
+            self.call("POST", invitations, dispatcher, 404, {**payload, "role": unauthorized_role})
+
+        invite = self.call("POST", invitations, dispatcher, 201, payload)
+        member = self.call("POST", "/v1/membership-invitations/accept", technician, 201,
+                           {"token": invite["token"]})["id"]
+        self.call("POST", "/v1/technician-profile", technician, 201)
+        self.call("POST", f"/v1/review/technicians/{technician[0]}/approve", self.reviewer, 200)
+        self.call("PUT", f"/v1/organizations/{organization}/technicians/{member}/skills/{service}", dispatcher, 200)
+        preferences = f"/v1/organizations/{organization}/technician-preferences"
+        self.call("PUT", preferences, technician, 200, {
+            "available": True, "service_id": str(service), "area_id": str(area),
+            "starts_at": (self.when - timedelta(hours=1)).isoformat(),
+            "ends_at": (self.when + timedelta(hours=2)).isoformat(),
+            "latitude": 24.71, "longitude": 46.7,
+        })
+        order = self.make_order("dispatch-test", self.make_quote(organization, service)["id"])
+        unrelated = self.make_order("dispatch-unrelated", self.make_quote(other, other_service)["id"])
+        offers = f"/v1/orders/{order['id']}/technician-offers"
+        self.call("POST", f"/v1/orders/{unrelated['id']}/technician-offers", dispatcher, 404,
+                  {"membership_id": member})
+        offer = self.call("POST", offers, dispatcher, 201, {"membership_id": member})
+        assignment = self.call("POST", f"/v1/technician-offers/{offer['id']}/accept", technician, 200)
+        self.assertEqual((assignment["id"], assignment["status"]), (order["id"], "assigned"))
+
+        membership = f"/v1/organizations/{organization}/memberships/{member}"
+        self.call("DELETE", membership, dispatcher, 404)
+        self.call("DELETE", membership, other_owner, 404)
+        self.call("DELETE", membership, owner, 204)
+        self.call("GET", f"/v1/orders/{order['id']}", technician, 404)
+        self.call("POST", offers, dispatcher, 409, {"membership_id": member})
+
+        pending = self.call("POST", invitations, dispatcher, 201, payload)
+        self.call("DELETE", f"/v1/organizations/{organization}/memberships/{dispatcher_membership}", owner, 204)
+        self.call("POST", "/v1/membership-invitations/accept", technician, 404, {"token": pending["token"]})
+
     def test_customer_quote_expiry_snapshot_idempotency_and_reopened_session(self):
         org, owner, service, area = self.organization("central")
         self.technician(org,owner,service,area,24.8)

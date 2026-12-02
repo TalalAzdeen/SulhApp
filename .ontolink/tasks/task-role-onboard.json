@@ -11,12 +11,12 @@
   },
   "formatVersion": 4,
   "id": "task-role-onboard",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "تحققت دعوة الموزع لفني داخل مؤسسته، واعتماد الأهلية وإسناد طلب ناجح. ثبت رفض صلاحيات المالك للموزع، والإسناد خارج النطاق، وقبول الدعوة بعد إبطال عضوية الموزع.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "تسجيل العميل والفني والمؤسسة وإدارة العضويات"
   },
   "relationships": {
@@ -42,7 +42,8 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
-      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan",
+      "urn:ontolink:project:sulhapp/workspace-dispatcher-onboarding"
     ]
   },
   "requirements": [
@@ -56,13 +57,20 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 377,
+  "revision": 450,
   "risks": [
     {
       "id": "gap-organization"
     }
   ],
+  "testResults": [
+    {
+      "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:25.328032+00:00",
+  "updatedAt": "2026-12-02T17:40:26.233670+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

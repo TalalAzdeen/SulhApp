@@ -10,9 +10,11 @@ The earlier contract remains a regression check for the API foundation.
   new local session and revokes the account's previous local sessions.
 - The membership list carries institution identity and roles. An active owner
   issues account-specific invitations, manages members and can delegate
-  operations or finance. Application approvals use the separate platform
-  reviewer role. A database administrator provisions that role in the target
-  environment. New organizations and technicians start pending.
+  operations or finance. An active dispatcher can invite technicians to the
+  dispatcher's own organization. The inviter must still hold the corresponding
+  permission when the invite is accepted. Application approvals use the
+  separate platform reviewer role. A database administrator provisions that
+  role in the target environment. New organizations and technicians start pending.
 - Obtain a quote for an eligible service before booking directly with an
   organization. A request for marketplace distribution starts without an
   engagement. Supply `Idempotency-Key` when creating either order.

@@ -55,15 +55,20 @@
       "id": "req-geo"
     }
   ],
-  "revision": 395,
+  "revision": 441,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/dispatcher-membership-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:26.746243+00:00",
+  "updatedAt": "2026-12-02T17:40:25.584171+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
 }
