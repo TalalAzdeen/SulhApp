@@ -5,15 +5,20 @@
     ],
     "objective": "دعوات الفنيين وإبطال العضوية"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-members",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "دعوات سرية مقيدة بالحساب والمؤسسة والدور والوقت. الإبطال ينهي وصول العضو ويعيد الزيارة المفتوحة للتوزيع.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "دعوات الفنيين وإبطال العضوية"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-role-org"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-members",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-dispatch"
     }
   ],
-  "revision": 347,
+  "revision": 371,
+  "testResults": [
+    {
+      "name": "test_memberships_reviews_shops_and_account_disable",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.611521+00:00",
+  "updatedAt": "2026-12-02T08:34:24.837009+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-members"
 }

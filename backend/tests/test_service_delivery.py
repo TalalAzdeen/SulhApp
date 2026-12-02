@@ -1,0 +1,333 @@
+import json
+import secrets
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from threading import Barrier
+
+import psycopg
+from fastapi.testclient import TestClient
+from psycopg.rows import dict_row
+
+from field_service.config import Settings
+from field_service.identity import _session_digest
+from field_service.migrate import migrate, migration_directory
+from field_service.service_app import create_service_app
+from test_database import DATABASE, isolated_schema
+
+
+@unittest.skipUnless(DATABASE, "isolated PostgreSQL required")
+class ServiceDeliveryTests(unittest.TestCase):
+    def setUp(self):
+        scope = isolated_schema()
+        self.url = scope.__enter__()
+        self.addCleanup(scope.__exit__, None, None, None)
+        migrate(self.url, migration_directory())
+        self.app = create_service_app(Settings("test",self.url,requests_per_minute=10_000))
+        self.client = self.enterContext(TestClient(self.app))
+        self.when = datetime.now(timezone.utc) + timedelta(hours=3)
+        self.reviewer = self.actor("Platform reviewer")
+        self.execute("INSERT INTO platform_reviewers VALUES (%s)", (self.reviewer[0],))
+        self.customer = self.actor("Customer")
+        self.type = self.execute("INSERT INTO service_types (code,label_ar) VALUES ('repair','صيانة') RETURNING id")["id"]
+        self.address = self.call("POST","/v1/addresses",self.customer,201,self.address_fields())["id"]
+
+    def execute(self, query, args=()):
+        with psycopg.connect(self.url,row_factory=dict_row) as db:
+            cursor = db.execute(query,args)
+            return cursor.fetchone() if cursor.description else None
+
+    def actor(self, name, user=None):
+        if user is None:
+            user = self.execute("INSERT INTO users (display_name) VALUES (%s) RETURNING id", (name,))["id"]
+        token = secrets.token_urlsafe(32)
+        self.execute("""
+            INSERT INTO app_sessions (token_hash,user_id,issuer,provider_token_id,expires_at)
+            VALUES (%s,%s,'test-fixture',%s,now()+interval '20 minutes')
+        """, (_session_digest(token),user,secrets.token_hex(12)))
+        return user,token
+
+    def call(self, method, path, actor, status, data=None, **headers):
+        response = self.client.request(method,path,headers={"Authorization":f"Bearer {actor[1]}",**headers},json=data)
+        self.assertEqual(response.status_code,status,f"{method} {path}: {response.text[:400]}")
+        if response.headers.get("content-type","").startswith("application/json"):
+            return response.json()
+        return response.text
+
+    def address_fields(self, street="Test street"):
+        return {"label":"المنزل","district_code":"north","street":street,"latitude":24.7,"longitude":46.7}
+
+    def organization(self, code, approve=True):
+        owner = self.actor(code)
+        result = self.call("POST","/v1/organizations",owner,201,{"slug":code,"display_name":code})
+        org = result["id"]
+        if not approve:
+            return org,owner,None,None
+        self.call("POST",f"/v1/review/organizations/{org}/approve",self.reviewer,200)
+        self.call("POST",f"/v1/review/organizations/{org}/approve",self.reviewer,409)
+        service = self.execute("""
+            INSERT INTO organization_services (organization_id,service_type_id,amount_minor,currency,duration_minutes)
+            VALUES (%s,%s,9000,'SAR',45) RETURNING id
+        """, (org,self.type))["id"]
+        area = self.execute("INSERT INTO service_areas (organization_id,code,label_ar) VALUES (%s,'north','شمال') RETURNING id",
+                            (org,))["id"]
+        self.execute("INSERT INTO service_coverage VALUES (%s,%s,%s)", (org,service,area))
+        return org,owner,service,area
+
+    def member(self, organization, owner, actor, role):
+        invitation = self.call("POST",f"/v1/organizations/{organization}/invitations",owner,201,
+                               {"user_id":str(actor[0]),"role":role})
+        return self.call("POST","/v1/membership-invitations/accept",actor,201,{"token":invitation["token"]})["id"]
+
+    def technician(self, organization, owner, service, area, location, approve=True, actor=None):
+        actor = actor or self.actor("Technician")
+        member = self.member(organization,owner,actor,"technician")
+        self.call("POST","/v1/technician-profile",actor,201)
+        if approve:
+            self.call("POST",f"/v1/review/technicians/{actor[0]}/approve",self.reviewer,200)
+        self.call("PUT",f"/v1/organizations/{organization}/technicians/{member}/skills/{service}",owner,200)
+        self.call("PUT",f"/v1/organizations/{organization}/technician-preferences",actor,200 if approve else 403,{
+            "available":True,"service_id":str(service),"area_id":str(area),
+            "starts_at":(self.when-timedelta(hours=1)).isoformat(),
+            "ends_at":(self.when+timedelta(hours=2)).isoformat(),"latitude":location,"longitude":46.7,
+        })
+        return actor,member
+
+    def make_quote(self, org, service):
+        return self.call("POST","/v1/quotes",self.customer,201,{
+            "organization_id":org,"service_id":str(service),"district_code":"north","scheduled_at":self.when.isoformat(),
+        })
+
+    def order_payload(self, quote=None):
+        return {"service_type_id":str(self.type),"address_id":self.address,"scheduled_at":self.when.isoformat(),
+                "quote_id":quote}
+
+    def make_order(self, key, quote=None):
+        return self.call("POST","/v1/orders",self.customer,201,self.order_payload(quote),**{"Idempotency-Key":key})
+
+    def offer(self, order, owner, member):
+        return self.call("POST",f"/v1/orders/{order}/technician-offers",owner,201,{"membership_id":member})["id"]
+
+    def competing_posts(self, requests):
+        barrier = Barrier(len(requests))
+        def submit(item):
+            route, actor = item
+            with TestClient(self.app) as client:
+                barrier.wait(timeout=10)
+                return client.post(route, headers={"Authorization":f"Bearer {actor[1]}"}).status_code
+        with ThreadPoolExecutor(max_workers=len(requests)) as pool:
+            return sorted(pool.map(submit,requests))
+
+    def test_live_contract_snapshot(self):
+        response = self.client.get("/openapi.json")
+        snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"
+        self.assertEqual(response.json(),json.loads(snapshot.read_text(encoding="utf-8")))
+
+    def test_memberships_reviews_shops_and_account_disable(self):
+        org, owner, svc, area = self.organization("first")
+        other, other_owner, _, _ = self.organization("second")
+        pending, pending_owner, _, _ = self.organization("pending",approve=False)
+        self.call("POST",f"/v1/review/organizations/{pending}/approve",pending_owner,403)
+        self.call("GET",f"/v1/organizations/{pending}/provider-offers",pending_owner,404)
+        ops, fin = self.actor("operations"), self.actor("finance")
+        ops_id = self.member(org,owner,ops,"operations")
+        self.member(other,other_owner,ops,"operations")
+        self.member(org,owner,fin,"finance")
+        pending_tech, pending_id = self.technician(org,owner,svc,area,24.8,approve=False)
+        self.call("POST",f"/v1/review/technicians/{pending_tech[0]}/approve",owner,403)
+        self.call("POST",f"/v1/organizations/{org}/shops",pending_tech,404,{"display_name":"shop"})
+        self.call("POST",f"/v1/organizations/{org}/shops",fin,404,{"display_name":"shop"})
+        self.call("POST",f"/v1/organizations/{org}/shops",ops,201,{"display_name":"shop"})
+        self.call("GET",f"/v1/organizations/{org}/finance",fin,200)
+        self.call("GET",f"/v1/organizations/{org}/finance",ops,404)
+        self.call("GET",f"/v1/organizations/{org}/orders/export",fin,404)
+        self.call("GET",f"/v1/organizations/{org}/orders/export",ops,200)
+        self.call("DELETE",f"/v1/organizations/{org}/memberships/{ops_id}",owner,204)
+        self.call("GET",f"/v1/organizations/{org}/orders/export",ops,404)
+        self.call("GET",f"/v1/organizations/{other}/orders/export",ops,200)
+        self.call("DELETE","/v1/account",ops,204)
+        self.call("GET","/v1/me",ops,401)
+        self.call("GET",f"/v1/organizations/{other}/orders/export",ops,401)
+        invitee = self.actor("invitee")
+        invite = self.call("POST",f"/v1/organizations/{org}/invitations",owner,201,
+                           {"user_id":str(invitee[0]),"role":"operations"})
+        self.call("POST","/v1/membership-invitations/accept",fin,404,{"token":invite["token"]})
+        self.execute("UPDATE membership_invitations SET expires_at=now()-interval '1 second' WHERE token_hash=%s",
+                     (_session_digest(invite["token"]),))
+        self.call("POST","/v1/membership-invitations/accept",invitee,404,{"token":invite["token"]})
+
+    def test_customer_quote_expiry_snapshot_idempotency_and_reopened_session(self):
+        org, owner, service, area = self.organization("central")
+        self.technician(org,owner,service,area,24.8)
+        closed, _, _, _ = self.organization("closed",approve=False)
+        self.assertEqual(self.call("GET",f"/v1/organizations/{closed}/catalog?district=north&scheduled_at={self.when.isoformat().replace('+','%2B')}",self.customer,200)["status"],"organization_unavailable")
+        self.assertEqual(self.call("GET",f"/v1/organizations/{org}/catalog?district=south&scheduled_at={self.when.isoformat().replace('+','%2B')}",self.customer,200)["status"],"district_not_covered")
+        payload = self.make_quote(org,service)
+        self.execute("UPDATE organization_services SET amount_minor=10000 WHERE id=%s", (service,))
+        self.call("POST","/v1/orders",self.customer,409,self.order_payload(payload["id"]),**{"Idempotency-Key":"changed"})
+        payload = self.make_quote(org,service)
+        self.execute("UPDATE service_quotes SET expires_at=now()-interval '1 minute' WHERE id=%s", (payload["id"],))
+        self.call("POST","/v1/orders",self.customer,409,self.order_payload(payload["id"]),**{"Idempotency-Key":"expired"})
+        payload = self.make_quote(org,service)
+        first = self.make_order("committed",payload["id"])
+        self.assertEqual(first,self.make_order("committed",payload["id"]))
+        self.call("POST","/v1/orders",self.customer,409,self.order_payload(),**{"Idempotency-Key":"committed"})
+        self.call("PUT","/v1/profile",self.customer,200,{"display_name":"تحديث اسم العميل"})
+        self.call("PUT",f"/v1/addresses/{self.address}",self.customer,200,self.address_fields("Changed"))
+        self.assertEqual(self.execute("SELECT address_snapshot FROM service_orders WHERE id=%s",(first["id"],))["address_snapshot"]["street"],"Test street")
+        self.assertEqual(first["amount_minor"],10000)
+        self.assertEqual(first["organization_id"],org)
+        self.call("DELETE","/v1/auth/session",self.customer,204)
+        self.call("GET",f"/v1/orders/{first['id']}",self.customer,401)
+        renewed = self.actor("again",user=self.customer[0])
+        self.assertEqual(self.call("GET",f"/v1/orders/{first['id']}",renewed,200),first)
+        intruder = self.actor("outside")
+        self.call("GET",f"/v1/orders/{first['id']}",intruder,404)
+        self.call("PUT",f"/v1/addresses/{self.address}",intruder,404,self.address_fields())
+        self.call("POST",f"/v1/orders/{first['id']}/transitions",intruder,404,{"expected_version":1,"status":"cancelled"})
+
+    def test_concurrent_provider_and_technician_acceptance(self):
+        first, first_owner, svc1, area1 = self.organization("first")
+        second, second_owner, svc2, area2 = self.organization("second")
+        teams = {}
+        for org,owner,svc,area in [(first,first_owner,svc1,area1),(second,second_owner,svc2,area2)]:
+            teams[org] = (owner,[self.technician(org,owner,svc,area,24.71),self.technician(org,owner,svc,area,24.72)])
+        order = self.make_order("open")["id"]
+        provider_requests = []
+        for org,owner,svc in [(first,first_owner,svc1),(second,second_owner,svc2)]:
+            offer = self.call("POST",f"/v1/organizations/{org}/orders/{order}/provider-offers",self.customer,201,
+                              {"service_id":str(svc)})["id"]
+            queue = self.call("GET",f"/v1/organizations/{org}/provider-offers",owner,200)
+            self.assertNotIn("street",queue[0])
+            self.assertNotIn("latitude",queue[0])
+            self.call("GET",f"/v1/orders/{order}",owner,404)
+            provider_requests.append((f"/v1/organizations/{org}/provider-offers/{offer}/accept",owner))
+        self.assertEqual(self.competing_posts(provider_requests),[200,409])
+        org = self.call("GET",f"/v1/orders/{order}",self.customer,200)["organization_id"]
+        owner, team = teams[org]
+        requests = [(f"/v1/technician-offers/{self.offer(order,owner,member)}/accept",actor) for actor,member in team]
+        self.assertEqual(self.competing_posts(requests),[200,409])
+        self.assertEqual(self.execute("""
+            SELECT count(*) FROM technician_assignments a JOIN visits v ON v.id=a.visit_id
+            WHERE v.order_id=%s AND a.ended_at IS NULL
+        """, (order,))["count"],1)
+
+    def test_candidates_decline_expiry_and_provider_transfer(self):
+        first, owner, svc, area = self.organization("near")
+        other, other_owner, other_svc, other_area = self.organization("far")
+        closest, near_id = self.technician(first,owner,svc,area,24.701)
+        second, next_id = self.technician(first,owner,svc,area,24.702)
+        third, third_id = self.technician(first,owner,svc,area,24.704)
+        _, stale = self.technician(first,owner,svc,area,24.7001)
+        self.technician(other,other_owner,other_svc,other_area,24.72)
+        self.execute("UPDATE technician_preferences SET location_at=now()-interval '1 hour' WHERE membership_id=%s",(stale,))
+        order = self.make_order("transfer",self.make_quote(first,svc)["id"])
+        order_id = order["id"]
+        self.assertEqual([i["membership_id"] for i in self.call("GET",f"/v1/orders/{order_id}/candidates",owner,200)],
+                         [near_id,next_id,third_id])
+        offer = self.offer(order_id,owner,near_id)
+        self.call("POST",f"/v1/technician-offers/{offer}/decline",closest,200)
+        expired = self.offer(order_id,owner,next_id)
+        self.execute("UPDATE technician_offers SET created_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' WHERE id=%s",(expired,))
+        self.call("POST",f"/v1/technician-offers/{expired}/accept",second,409)
+        self.assertEqual([i["membership_id"] for i in self.call("GET",f"/v1/orders/{order_id}/candidates",owner,200)], [third_id])
+        accepted = self.offer(order_id,owner,third_id)
+        self.assertEqual(self.call("GET",f"/v1/organizations/{first}/technician-preferences",self.actor("Renew",user=third[0]),200)["available"],True)
+        assigned=self.call("POST",f"/v1/technician-offers/{accepted}/accept",third,200)
+        moving=self.call("POST",f"/v1/orders/{order_id}/transitions",third,200,
+                         {"expected_version":assigned["version"],"status":"en_route"})
+        session=self.execute("""
+            INSERT INTO tracking_sessions (organization_id,assignment_id,expires_at)
+            SELECT organization_id,id,now()+interval '1 hour' FROM technician_assignments WHERE offer_id=%s RETURNING id
+        """,(accepted,))["id"]
+        proposal = self.call("POST",f"/v1/organizations/{other}/orders/{order_id}/provider-offers",self.customer,201,
+                             {"service_id":str(other_svc)})["id"]
+        self.call("POST",f"/v1/orders/{order_id}/reassign",self.customer,409,{
+            "reason":"transfer","expected_version":moving["version"],"provider_offer_id":proposal})
+        self.call("POST",f"/v1/organizations/{other}/provider-offers/{proposal}/authorize-transfer",other_owner,200)
+        transferred=self.call("POST",f"/v1/orders/{order_id}/reassign",self.customer,200,{
+            "reason":"transfer","expected_version":moving["version"],"provider_offer_id":proposal})
+        self.assertEqual(transferred["reference"],order["reference"])
+        self.assertEqual(transferred["organization_id"],other)
+        self.assertFalse(self.execute("SELECT save_latest_location(%s,2,now(),24.7,46.7,10) AS written",(session,))["written"])
+        self.call("GET",f"/v1/orders/{order_id}/events",third,404)
+        self.call("GET",f"/v1/orders/{order_id}",owner,404)
+        self.assertEqual(self.execute("""
+            SELECT count(*) FROM order_events WHERE order_id=%s AND reason='transfer'
+        """,(order_id,))["count"],1)
+
+    def test_cancellation_race_and_account_order_pagination(self):
+        org, owner, service, area = self.organization("race")
+        tech, member = self.technician(org,owner,service,area,24.71)
+        first = self.make_order("first",self.make_quote(org,service)["id"])
+        second = self.make_order("second",self.make_quote(org,service)["id"])
+        page = self.call("GET","/v1/orders?limit=1",self.customer,200)
+        following = self.call("GET",f"/v1/orders?limit=1&after={page['after']}",self.customer,200)
+        self.assertEqual({page["items"][0]["id"],following["items"][0]["id"]},{first["id"],second["id"]})
+        self.assertEqual(len(self.call("GET","/v1/orders",owner,200)["items"]),2)
+        self.assertEqual(self.call("GET","/v1/orders",tech,200)["items"],[])
+        offer = self.offer(first["id"],owner,member)
+        barrier = Barrier(2)
+        def submit(item):
+            path, actor, body = item
+            with TestClient(self.app) as client:
+                barrier.wait(timeout=10)
+                return client.post(path,headers={"Authorization":f"Bearer {actor[1]}"},json=body).status_code
+        requests = [
+            (f"/v1/technician-offers/{offer}/accept",tech,None),
+            (f"/v1/orders/{first['id']}/transitions",self.customer,
+             {"status":"cancelled","expected_version":first["version"]}),
+        ]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(submit,requests)),[200,409])
+        order = self.call("GET",f"/v1/orders/{first['id']}",self.customer,200)
+        self.assertIn(order["status"],{"assigned","cancelled"})
+        self.assertEqual(order["version"],first["version"]+1)
+        self.call("DELETE",f"/v1/organizations/{org}/technicians/{member}/skills/{service}",owner,204)
+        self.assertEqual(self.call("GET",f"/v1/orders/{second['id']}/candidates",owner,200),[])
+
+    def test_state_extras_resources_and_revoked_membership(self):
+        org,owner,svc,area=self.organization("test-scope")
+        foreign,foreign_owner,_,_=self.organization("outside")
+        tech,member=self.technician(org,owner,svc,area,24.71)
+        denied,denied_id=self.technician(org,owner,svc,area,24.711,approve=False)
+        order=self.make_order("states",self.make_quote(org,svc)["id"])["id"]
+        self.call("POST",f"/v1/orders/{order}/technician-offers",owner,409,{"membership_id":denied_id})
+        invitation=self.offer(order,owner,member)
+        assigned=self.call("POST",f"/v1/technician-offers/{invitation}/accept",tech,200)
+        self.call("GET",f"/v1/orders/{order}/events",foreign_owner,404)
+        self.call("GET",f"/v1/organizations/{org}/orders/export",foreign_owner,404)
+        attachment=self.execute("""
+            INSERT INTO attachments (owner_id,organization_id,order_id,engagement_id,object_key,purpose)
+            SELECT %s,organization_id,order_id,id,'test-evidence','visit_evidence'
+            FROM provider_engagements WHERE order_id=%s RETURNING id
+        """,(tech[0],order))["id"]
+        self.call("GET",f"/v1/orders/{order}/attachments/{attachment}",foreign_owner,404)
+        self.call("GET",f"/v1/orders/{order}/attachments/{attachment}",tech,200)
+        self.call("POST",f"/v1/orders/{order}/transitions",owner,409,
+                  {"status":"en_route","expected_version":assigned["version"]})
+        current=assigned
+        for state in ("en_route","arrived","in_progress"):
+            current=self.call("POST",f"/v1/orders/{order}/transitions",tech,200,
+                              {"status":state,"expected_version":current["version"]})
+        extra=self.call("POST",f"/v1/orders/{order}/extras",tech,201,{"item_key":"part","amount_minor":2000})
+        uri=f"/v1/orders/{order}/extras/{extra['id']}/decision"
+        self.call("PUT",uri,tech,404,{"decision":"accepted","version":1,"amount_minor":2000})
+        self.call("PUT",uri,self.customer,409,{"decision":"accepted","version":1,"amount_minor":2500})
+        accepted=self.call("PUT",uri,self.customer,200,{"decision":"accepted","version":1,"amount_minor":2000})
+        self.assertEqual(accepted,self.call("PUT",uri,self.customer,200,{"decision":"accepted","version":1,"amount_minor":2000}))
+        self.assertEqual(self.execute("SELECT count(*) FROM extra_work WHERE order_id=%s AND decision='accepted'",(order,))["count"],1)
+        completed=self.call("POST",f"/v1/orders/{order}/transitions",tech,200,
+                            {"status":"completed","expected_version":current["version"]})
+        self.assertEqual(completed["status"],"completed")
+        active=self.make_order("revocation",self.make_quote(org,svc)["id"])["id"]
+        offer=self.offer(active,owner,member)
+        self.call("POST",f"/v1/technician-offers/{offer}/accept",tech,200)
+        self.call("GET",f"/v1/orders/{active}/events",tech,200)
+        self.call("DELETE",f"/v1/organizations/{org}/memberships/{member}",owner,204)
+        self.call("GET",f"/v1/orders/{active}/events",tech,404)
+        self.assertEqual(self.call("GET",f"/v1/orders/{active}",self.customer,200)["status"],"requested")
+        self.execute("UPDATE app_sessions SET created_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' WHERE token_hash=%s",
+                     (_session_digest(self.customer[1]),))
+        self.call("GET",f"/v1/orders/{active}",self.customer,401)

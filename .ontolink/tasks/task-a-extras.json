@@ -5,15 +5,20 @@
     ],
     "objective": "العروض الإضافية وموافقة العميل"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-extras",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "موافقة صاحب الطلب على مبلغ وإصدار بند محددين. إعادة الطلب تعيد الأثر نفسه وتبقي بندًا واحدًا محتسبًا.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "العروض الإضافية وموافقة العميل"
   },
   "relationships": {
@@ -32,6 +37,7 @@
       "urn:ontolink:project:sulhapp/req-payment"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-extras",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +49,15 @@
       "id": "req-payment"
     }
   ],
-  "revision": 347,
+  "revision": 410,
+  "testResults": [
+    {
+      "name": "test_state_extras_resources_and_revoked_membership",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.602745+00:00",
+  "updatedAt": "2026-12-02T08:34:27.903853+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-extras"
 }

@@ -1,0 +1,37 @@
+Implementation batch 02: service delivery and lifecycle
+Environment: isolated PostgreSQL 16.2 and local Keycloak 26.6.3 with TLS and a test SMTP inbox.
+Verified migration 011 and API startup. Live readiness returned ready.
+Command: python -m unittest discover -s backend/tests -v
+All service actions and credentials were synthetic, scoped to the local test environments.
+
+test_assignments_concurrent_and_membership_scope (test_database.DatabaseTests.test_assignments_concurrent_and_membership_scope) ... ok
+test_backup_restore_order_and_events (test_database.DatabaseTests.test_backup_restore_order_and_events) ... ok
+test_catalog_rejects_cross_org_and_lists_availability (test_database.DatabaseTests.test_catalog_rejects_cross_org_and_lists_availability) ... ok
+test_empty_upgrade_repeat_and_modified_version (test_database.DatabaseTests.test_empty_upgrade_repeat_and_modified_version) ... ok
+test_events_and_outbox_atomic_with_rollback (test_database.DatabaseTests.test_events_and_outbox_atomic_with_rollback) ... ok
+test_idempotency_scope_and_worker_retry_dead_replay (test_database.DatabaseTests.test_idempotency_scope_and_worker_retry_dead_replay) ... ok
+test_identity_memberships_isolate_organization_and_role (test_database.DatabaseTests.test_identity_memberships_isolate_organization_and_role) ... ok
+test_live_database_readiness (test_database.DatabaseTests.test_live_database_readiness) ... ok
+test_order_snapshot_and_one_active_provider (test_database.DatabaseTests.test_order_snapshot_and_one_active_provider) ... ok
+test_retention_and_query_plans (test_database.DatabaseTests.test_retention_and_query_plans) ... ok
+test_tracking_accepts_increasing_points_and_stops_after_end (test_database.DatabaseTests.test_tracking_accepts_increasing_points_and_stops_after_end) ... ok
+test_vault_enforces_attachment_engagement_and_payment_environment (test_database.DatabaseTests.test_vault_enforces_attachment_engagement_and_payment_environment) ... ok
+test_body_limits_and_rate_limits_isolate_clients (test_http.HTTPTests.test_body_limits_and_rate_limits_isolate_clients) ... ok
+test_configuration_fails_fast_and_hides_credentials (test_http.HTTPTests.test_configuration_fails_fast_and_hides_credentials) ... ok
+test_error_correlation_and_route_based_logging (test_http.HTTPTests.test_error_correlation_and_route_based_logging) ... ok
+test_live_and_unavailable_are_distinct (test_http.HTTPTests.test_live_and_unavailable_are_distinct) ... ok
+test_validation_omits_phone_location_and_request_data (test_http.HTTPTests.test_validation_omits_phone_location_and_request_data) ... ok
+test_version_and_locked_openapi_contract (test_http.HTTPTests.test_version_and_locked_openapi_contract) ... ok
+test_email_verification_reset_and_local_session (test_identity_provider.IdentityProviderTests.test_email_verification_reset_and_local_session) ... ok
+test_cancellation_race_and_account_order_pagination (test_service_delivery.ServiceDeliveryTests.test_cancellation_race_and_account_order_pagination) ... ok
+test_candidates_decline_expiry_and_provider_transfer (test_service_delivery.ServiceDeliveryTests.test_candidates_decline_expiry_and_provider_transfer) ... ok
+test_concurrent_provider_and_technician_acceptance (test_service_delivery.ServiceDeliveryTests.test_concurrent_provider_and_technician_acceptance) ... ok
+test_customer_quote_expiry_snapshot_idempotency_and_reopened_session (test_service_delivery.ServiceDeliveryTests.test_customer_quote_expiry_snapshot_idempotency_and_reopened_session) ... ok
+test_live_contract_snapshot (test_service_delivery.ServiceDeliveryTests.test_live_contract_snapshot) ... ok
+test_memberships_reviews_shops_and_account_disable (test_service_delivery.ServiceDeliveryTests.test_memberships_reviews_shops_and_account_disable) ... ok
+test_state_extras_resources_and_revoked_membership (test_service_delivery.ServiceDeliveryTests.test_state_extras_resources_and_revoked_membership) ... ok
+
+Ran 26 tests: OK.
+Backend platform acceptance: role, tenant and resource authorization and reopening a saved order using a fresh authenticated HTTP session.
+Android retry in a scratch checkout again failed at the NDK 28.2.13676358 license check.
+Flutter device startup and integration remain separate existing gates.

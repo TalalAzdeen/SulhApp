@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "سياسة رسم الدفع الناجح وتفعيل المزود"
   },
   "relationships": {
@@ -47,8 +47,8 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 341,
+  "revision": 386,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.125832+00:00",
+  "updatedAt": "2026-12-02T08:34:26.065987+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
 }

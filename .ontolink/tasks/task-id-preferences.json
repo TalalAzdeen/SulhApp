@@ -5,15 +5,20 @@
     ],
     "objective": "التوفر والمهارات وتفضيلات الفني"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-preferences",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تُستعاد إعدادات التوفر بجلسة جديدة ويغيب الفني عن الترشيح بعد حذف مهارة الخدمة.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "التوفر والمهارات وتفضيلات الفني"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-settings"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-preferences",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-settings"
     }
   ],
-  "revision": 347,
+  "revision": 380,
+  "testResults": [
+    {
+      "name": "test_cancellation_race_and_account_order_pagination",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.612130+00:00",
+  "updatedAt": "2026-12-02T08:34:25.581725+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-preferences"
 }

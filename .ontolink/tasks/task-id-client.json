@@ -5,15 +5,20 @@
     ],
     "objective": "تسجيل عميل وإدارة الملف والعناوين"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-client",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يعدّل العميل ملفه وعنوانه وحده؛ يحتفظ الطلب السابق بلقطة العنوان.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تسجيل عميل وإدارة الملف والعناوين"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-role-client"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-client",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 347,
+  "revision": 365,
+  "testResults": [
+    {
+      "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.610938+00:00",
+  "updatedAt": "2026-12-02T08:34:24.443211+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-client"
 }

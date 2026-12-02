@@ -6,15 +6,20 @@
     ],
     "objective": "إنشاء الطلب بمفتاح تكرار ومعاملة واحدة"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-order-create",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "طلب مباشر وطلب توزيع، مع مفتاح يحفظ الاستجابة ويمنع إنشاء سجل ثانٍ.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "إنشاء الطلب بمفتاح تكرار ومعاملة واحدة"
   },
   "relationships": {
@@ -37,6 +42,7 @@
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-order-create",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -52,8 +58,15 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 347,
+  "revision": 389,
+  "testResults": [
+    {
+      "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.603601+00:00",
+  "updatedAt": "2026-12-02T08:34:26.283997+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

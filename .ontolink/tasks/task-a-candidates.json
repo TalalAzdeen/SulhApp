@@ -5,15 +5,20 @@
     ],
     "objective": "ترتيب الفنيين حسب الأهلية والمسافة وحداثة الموقع"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-candidates",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "ترتيب أهلية الفني ثم المسافة، واستبعاد الموقع القديم وعرض بديل بعد اعتذار الأقرب.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "ترتيب الفنيين حسب الأهلية والمسافة وحداثة الموقع"
   },
   "relationships": {
@@ -35,6 +40,7 @@
       "urn:ontolink:project:sulhapp/req-settings"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-candidates",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -49,8 +55,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 347,
+  "revision": 395,
+  "testResults": [
+    {
+      "name": "test_candidates_decline_expiry_and_provider_transfer",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.602415+00:00",
+  "updatedAt": "2026-12-02T08:34:26.746243+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
 }

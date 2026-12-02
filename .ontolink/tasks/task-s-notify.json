@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "تنبيهات الدفع والطلب وأجهزة المستخدم"
   },
   "relationships": {
@@ -43,8 +43,8 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 347,
+  "revision": 404,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.621140+00:00",
+  "updatedAt": "2026-12-02T08:34:27.419069+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-notify"
 }

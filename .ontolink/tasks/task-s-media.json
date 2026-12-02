@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "رفع ملفات العمل ووثائق التحقق بشكل خاص"
   },
   "relationships": {
@@ -48,8 +48,8 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 347,
+  "revision": 362,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.620752+00:00",
+  "updatedAt": "2026-12-02T08:34:24.246408+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-media"
 }

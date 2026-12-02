@@ -1,0 +1,37 @@
+# Service delivery API
+
+Run the database migration before starting the backend. The running service's
+`/openapi.json` is checked against [the delivery contract](openapi/v1-delivery.json).
+The earlier contract remains a regression check for the API foundation.
+
+- Exchange a verified Keycloak access token via `POST /v1/auth/session`.
+  Use the returned local bearer token for delivery requests. Following hosted
+  recovery and fresh authentication, `POST /v1/auth/recover-session` issues a
+  new local session and revokes the account's previous local sessions.
+- The membership list carries institution identity and roles. An active owner
+  issues account-specific invitations, manages members and can delegate
+  operations or finance. Application approvals use the separate platform
+  reviewer role. A database administrator provisions that role in the target
+  environment. New organizations and technicians start pending.
+- Obtain a quote for an eligible service before booking directly with an
+  organization. A request for marketplace distribution starts without an
+  engagement. Supply `Idempotency-Key` when creating either order.
+- A provider acceptance and a technician acceptance are separate decisions.
+  Assigning a provider establishes the engagement and a visit. The operations
+  account can offer that visit to an eligible technician. Clients receive HTTP
+  409 for conflicting, expired, or stale-version actions.
+- A transfer uses a target provider's authorization and the customer's
+  confirmation. An internal requeue uses operations authorization. Closing the
+  old assignment and tracking sessions, applying changes to the order, and
+  recording the event happen in the same database transaction.
+- The authorized order event endpoint returns a bounded SSE batch. Reconnect
+  with `after=<version>` to check current access and resume. Attachments return
+  metadata. Object delivery and device location ingestion have their own tasks.
+- The finance read endpoint is role scoped. Payment capture, billing and
+  withdrawal remain independent capabilities.
+
+The isolated integration suite covers live Keycloak email and recovery, fresh
+sessions, PostgreSQL persistence, organization isolation, concurrent provider and
+technician acceptance, stale quotes and offers, and reassignment.
+See the [backend setup](README.md) for the test database and the
+[Keycloak setup](identity/README.md) for the isolated identity environment.

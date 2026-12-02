@@ -56,8 +56,8 @@
       "id": "req-tenant-finance"
     }
   ],
-  "revision": 347,
+  "revision": 411,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.615968+00:00",
+  "updatedAt": "2026-12-02T08:34:27.999787+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-concurrency"
 }

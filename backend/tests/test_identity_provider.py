@@ -22,7 +22,7 @@ import psycopg
 from fastapi.testclient import TestClient
 
 from field_service.config import Settings
-from field_service.main import create_app
+from field_service.service_app import create_service_app
 from field_service.migrate import migrate, migration_directory
 from test_database import DATABASE, isolated_schema
 
@@ -166,7 +166,7 @@ class IdentityProviderTests(unittest.TestCase):
         with isolated_schema() as url:
             migrate(url, migration_directory())
             settings = Settings("test", url, oidc_issuer=issuer, oidc_audience="field-service-api")
-            with TestClient(create_app(settings)) as api_client:
+            with TestClient(create_service_app(settings)) as api_client:
                 issued_ids = []
                 for index in range(2):
                     token = self.access_token(issuer, username, recovered, submit, tls)
@@ -191,6 +191,28 @@ class IdentityProviderTests(unittest.TestCase):
                 self.assertEqual(issued_ids[0], issued_ids[1])
                 with psycopg.connect(url) as db:
                     self.assertEqual(db.execute("SELECT count(*) FROM users").fetchone(), (1,))
+
+                existing_token = self.access_token(issuer, username, recovered, submit, tls)
+                existing = api_client.post("/v1/auth/session", headers={"Authorization": "Bearer " + existing_token})
+                self.assertEqual(existing.status_code, 201)
+                old_session = {"Authorization": "Bearer " + existing.json()["token"]}
+                self.assertEqual(api_client.get("/v1/me", headers=old_session).status_code, 200)
+
+                changed_email = username + "-updated@example.test"
+                changed = client.put(user_api, headers=admin, json={"email": changed_email, "emailVerified": False})
+                self.assertEqual(changed.status_code, 204)
+                self.assertFalse(client.get(user_api, headers=admin).json()["emailVerified"])
+                self.assertEqual(client.put(user_api + "/send-verify-email", headers=admin, params=email_params).status_code, 204)
+                with httpx.Client(timeout=15, trust_env=False, verify=tls) as browser:
+                    verified = browser_action(browser, mail_link())
+                    self.assertIn(verified.status_code, (200, 302, 303))
+                self.assertTrue(client.get(user_api, headers=admin).json()["emailVerified"])
+                proof = self.access_token(issuer, username, recovered, submit, tls)
+                response = api_client.post("/v1/auth/recover-session", headers={"Authorization": "Bearer " + proof})
+                self.assertEqual(response.status_code, 201, response.text if response.is_error else "")
+                self.assertEqual(api_client.get("/v1/me", headers=old_session).status_code, 401)
+                new_session = {"Authorization": "Bearer " + response.json()["token"]}
+                self.assertEqual(api_client.get("/v1/me", headers=new_session).json()["id"],issued_ids[0])
 
     @staticmethod
     def auth_parameters(verifier):

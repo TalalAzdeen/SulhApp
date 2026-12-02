@@ -6,15 +6,20 @@
     ],
     "objective": "إرسال العرض ومعالجة الرفض وانتهاء المهلة"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-offers",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "العرض الموجّه يحجب العنوان الدقيق قبل الإسناد. الرفض أو انتهاء العرض يتيحان بديلًا، ولا يُقبل عرض منتهي.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "إرسال العرض ومعالجة الرفض وانتهاء المهلة"
   },
   "relationships": {
@@ -36,6 +41,7 @@
       "urn:ontolink:project:sulhapp/req-provider-allocation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-offers",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -48,8 +54,15 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 347,
+  "revision": 398,
+  "testResults": [
+    {
+      "name": "test_candidates_decline_expiry_and_provider_transfer",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.603267+00:00",
+  "updatedAt": "2026-12-02T08:34:26.967853+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-offers"
 }

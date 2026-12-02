@@ -4,19 +4,24 @@
       "تفويض كل عملية في الخادم حسب الدور والعضوية والملكية.",
       "محاولة الوصول لمعرّف تابع لمؤسسة أخرى مرفوضة.",
       "استعادة الجلسة والبيانات واختبار تزامن الطلبات وإبطال الجلسة.",
-      "تُرفض القراءة والكتابة من حساب أو مؤسسة لا ترتبط بالطلب، وتستعاد بيانات الطلب بعد إغلاق التطبيق وتسجيل الدخول مجددًا."
+      "تُرفض قراءة أو كتابة الطلب عبر مؤسسة أخرى ويستعيد عميل HTTP الطلب نفسه بجلسة جديدة بعد إبطال الجلسة السابقة."
     ],
-    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
+    "notes": "بوابة مستقلة لاختبارات Backend. قبول Flutter على جهاز واختبار الاستعادة بعد إغلاقه يتبعان مهام التطبيق القائمة.",
     "objective": "تثبيت هوية خادم ومستودعات تحمي موارد الحساب والمؤسسة والطلب وتستعيد حالتها."
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/service_app.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-platform",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "اختُبر نطاق أساس الخادم بجلسة محلية جديدة تستعيد الطلب، ورفض القراءة والكتابة غير المصرحتين وتزامن الطلبات.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "بناء أساس الهوية والبيانات والصلاحيات"
   },
   "relationships": {
@@ -26,12 +31,12 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-data",
       "urn:ontolink:project:sulhapp/contract-org-dispatch",
+      "urn:ontolink:project:sulhapp/decision-platform-backend-gate",
       "urn:ontolink:project:sulhapp/req-identity",
       "urn:ontolink:project:sulhapp/req-persistence",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
       "urn:ontolink:project:sulhapp/task-b-authz",
       "urn:ontolink:project:sulhapp/task-b-containers",
-      "urn:ontolink:project:sulhapp/task-build",
       "urn:ontolink:project:sulhapp/task-db-identity"
     ],
     "satisfies": [
@@ -40,6 +45,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-platform",
       "urn:ontolink:project:sulhapp/code-audit",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -55,13 +61,20 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 347,
+  "revision": 356,
   "risks": [
     {
       "id": "gap-identity"
     }
   ],
+  "testResults": [
+    {
+      "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.614754+00:00",
+  "updatedAt": "2026-12-02T08:34:23.843465+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

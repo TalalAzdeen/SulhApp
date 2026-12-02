@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "ساعات العمل وسعة الحجز والموعد البديل"
   },
   "relationships": {
@@ -42,8 +42,8 @@
       "id": "req-geo"
     }
   ],
-  "revision": 347,
+  "revision": 404,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.622497+00:00",
+  "updatedAt": "2026-12-02T08:34:27.419935+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-slots"
 }

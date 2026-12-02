@@ -5,15 +5,20 @@
     ],
     "objective": "تنفيذ آلة حالات الزيارة وتوثيق السبب"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-state",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "انتقالات مرتبطة بالدور والإصدار. اختُبرت الرحلة حتى الإكمال، وسباق الإلغاء والقبول ينتج أثرًا واحدًا.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تنفيذ آلة حالات الزيارة وتوثيق السبب"
   },
   "relationships": {
@@ -32,6 +37,7 @@
       "urn:ontolink:project:sulhapp/req-order-transitions"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-state",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +49,15 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 347,
+  "revision": 404,
+  "testResults": [
+    {
+      "name": "test_state_extras_resources_and_revoked_membership",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.604760+00:00",
+  "updatedAt": "2026-12-02T08:34:27.412489+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-state"
 }

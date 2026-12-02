@@ -5,15 +5,20 @@
     ],
     "objective": "قراءة الطلب وقائمة كل حساب"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-order-read",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "قراءة عبر الملكية والإسناد أو المؤسسة الفعالة، بقائمة مستقرة ومرجع صريح.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "قراءة الطلب وقائمة كل حساب"
   },
   "relationships": {
@@ -32,6 +37,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-order-read",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +49,15 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 347,
+  "revision": 392,
+  "testResults": [
+    {
+      "name": "test_cancellation_race_and_account_order_pagination",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.603995+00:00",
+  "updatedAt": "2026-12-02T08:34:26.533921+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-read"
 }

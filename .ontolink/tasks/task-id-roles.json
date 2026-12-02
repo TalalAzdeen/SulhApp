@@ -6,15 +6,20 @@
     ],
     "objective": "سياسات المالك والتشغيل والمالية والفني"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-roles",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "اختبار منفصل للمالك والتشغيل والمالية والفني، وعزل عضويتين ورفض الفني غير المخوّل من تعديل دليل المحلات.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "سياسات المالك والتشغيل والمالية والفني"
   },
   "relationships": {
@@ -36,6 +41,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-roles",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -54,8 +60,15 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 347,
+  "revision": 374,
+  "testResults": [
+    {
+      "name": "test_memberships_reviews_shops_and_account_disable",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.612865+00:00",
+  "updatedAt": "2026-12-02T08:34:25.081373+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-roles"
 }

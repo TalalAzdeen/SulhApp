@@ -43,8 +43,8 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 347,
+  "revision": 407,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.625596+00:00",
+  "updatedAt": "2026-12-02T08:34:27.663630+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-purge"
 }

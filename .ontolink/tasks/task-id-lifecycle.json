@@ -5,15 +5,20 @@
     ],
     "objective": "تعطيل الحساب والعضوية وإبطال الوصول"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-lifecycle",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "إيقاف العضوية يبطل تغذية الأحداث ويرجع الطلب للتوزيع. اختبار تعطيل الحساب أبطل الجلسات والعضويات.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تعطيل الحساب والعضوية وإبطال الوصول"
   },
   "relationships": {
@@ -34,6 +39,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-lifecycle",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -48,8 +54,15 @@
       "id": "req-account-lifecycle"
     }
   ],
-  "revision": 347,
+  "revision": 377,
+  "testResults": [
+    {
+      "name": "test_state_extras_resources_and_revoked_membership",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.611219+00:00",
+  "updatedAt": "2026-12-02T08:34:25.321328+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-lifecycle"
 }

@@ -6,15 +6,20 @@
     ],
     "objective": "الإلغاء وإعادة الإسناد ومعالجة غياب الفني"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-reassign",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "يتطلب نقل المؤسسة موافقتها وتأكيد العميل. بقي رقم الطلب ثابتًا، وأُغلق بث الإسناد السابق ورفضت نقطة الموقع المتأخرة.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "الإلغاء وإعادة الإسناد ومعالجة غياب الفني"
   },
   "relationships": {
@@ -36,6 +41,7 @@
       "urn:ontolink:project:sulhapp/req-provider-transfer"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-reassign",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -51,8 +57,15 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 347,
+  "revision": 407,
+  "testResults": [
+    {
+      "name": "test_candidates_decline_expiry_and_provider_transfer",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.604375+00:00",
+  "updatedAt": "2026-12-02T08:34:27.654519+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-reassign"
 }

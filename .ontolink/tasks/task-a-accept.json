@@ -6,15 +6,20 @@
     ],
     "objective": "قبول الإسناد بمعاملة متزامنة"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/orders.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-a-accept",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "اتصالان متزامنان يحسمان التنافس إلى مؤسسة واحدة. اختبار مماثل يحسم التنافس إلى فني واحد.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "قبول الإسناد بمعاملة متزامنة"
   },
   "relationships": {
@@ -36,6 +41,7 @@
       "urn:ontolink:project:sulhapp/req-provider-allocation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-a-accept",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -51,8 +57,15 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 347,
+  "revision": 401,
+  "testResults": [
+    {
+      "name": "test_concurrent_provider_and_technician_acceptance",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.601833+00:00",
+  "updatedAt": "2026-12-02T08:34:27.184853+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-accept"
 }

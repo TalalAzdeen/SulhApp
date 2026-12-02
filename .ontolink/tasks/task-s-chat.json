@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "محادثة الطلب والدعم والتقييم"
   },
   "relationships": {
@@ -42,8 +42,8 @@
       "id": "req-client"
     }
   ],
-  "revision": 347,
+  "revision": 392,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.619916+00:00",
+  "updatedAt": "2026-12-02T08:34:26.542255+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-chat"
 }

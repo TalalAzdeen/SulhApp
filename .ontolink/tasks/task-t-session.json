@@ -13,7 +13,7 @@
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "إدارة جلسة تتبع مرتبطة بالإسناد"
   },
   "relationships": {
@@ -43,8 +43,8 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 347,
+  "revision": 407,
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.626305+00:00",
+  "updatedAt": "2026-12-02T08:34:27.664247+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-session"
 }

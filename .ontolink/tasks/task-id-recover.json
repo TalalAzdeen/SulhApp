@@ -5,15 +5,20 @@
     ],
     "objective": "استعادة الحساب وتحديث وسيلة الاتصال"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/recovery.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-recover",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "استعادة كلمة المرور والتحقق من بريد مُحدّث في Keycloak مع إبطال الجلسات المحلية بعد إثبات OIDC حديث.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "استعادة الحساب وتحديث وسيلة الاتصال"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-recover",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 347,
+  "revision": 368,
+  "testResults": [
+    {
+      "name": "test_email_verification_reset_and_local_session",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.612516+00:00",
+  "updatedAt": "2026-12-02T08:34:24.642266+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-recover"
 }

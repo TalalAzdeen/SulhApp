@@ -6,15 +6,20 @@
     ],
     "objective": "وسيط تحقق الجلسة والتفويض"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/access.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-b-authz",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "تُراجع الجلسة والعضوية وموضوع الطلب على API وتغذية الأحداث والمرفقات والتصدير. رُفضت الطلبات العابرة للمؤسسات والجلسات المنتهية.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "وسيط تحقق الجلسة والتفويض"
   },
   "relationships": {
@@ -36,6 +41,7 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-b-authz",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -51,8 +57,15 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 341,
+  "revision": 353,
+  "testResults": [
+    {
+      "name": "test_state_extras_resources_and_revoked_membership",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.111420+00:00",
+  "updatedAt": "2026-12-02T08:34:23.637734+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-authz"
 }

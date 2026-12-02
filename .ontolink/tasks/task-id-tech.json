@@ -5,15 +5,20 @@
     ],
     "objective": "تسجيل فني وتوثيق الأهلية"
   },
+  "files": [
+    {
+      "path": "backend/src/field_service/accounts.py"
+    }
+  ],
   "formatVersion": 4,
   "id": "task-id-tech",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "الملف يبدأ قيد المراجعة. لا يظهر الفني غير المعتمد كمرشح ولا يُقبل عرضه.",
   "properties": {
     "kind": "identity",
     "owner": "backend",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "DONE",
     "title": "تسجيل فني وتوثيق الأهلية"
   },
   "relationships": {
@@ -31,6 +36,7 @@
       "urn:ontolink:project:sulhapp/req-verification"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/batch02-id-tech",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +48,15 @@
       "id": "req-verification"
     }
   ],
-  "revision": 347,
+  "revision": 362,
+  "testResults": [
+    {
+      "name": "test_state_extras_resources_and_revoked_membership",
+      "outcome": "PASS",
+      "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:32.613210+00:00",
+  "updatedAt": "2026-12-02T08:34:24.240322+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-tech"
 }
