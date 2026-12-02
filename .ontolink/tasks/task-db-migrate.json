@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "ترحيل قاعدة جديدة وترقية نسخة سابقة. إذا استُخدم SQLite على الجوال، تنتقل بياناته دون فقد؛ وإذا ظهر SQLite خادمي في نسخة أخرى، تُختبر نسخة ترحيل منه إلى التخزين المعتمد."
+    ],
+    "objective": "ترحيلات PostgreSQL وفحص انتقال SQLite"
+  },
+  "formatVersion": 4,
+  "id": "task-db-migrate",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ترحيلات PostgreSQL وفحص انتقال SQLite"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-ci-gate",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-storage-migrations",
+      "urn:ontolink:project:sulhapp/task-b-runtime"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-ci-gate",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-storage-migrations"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-persistence"
+    },
+    {
+      "id": "req-ci-gate"
+    },
+    {
+      "id": "req-storage-migrations"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.298929+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-migrate"
+}

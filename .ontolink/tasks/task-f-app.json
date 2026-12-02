@@ -1,0 +1,48 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "استنساخ نظيف يسترجع الاعتماديات المقفلة ويشغّل اختبار واجهة البداية على Android."
+    ],
+    "objective": "تهيئة مشروع Flutter وإصداراته"
+  },
+  "formatVersion": 4,
+  "id": "task-f-app",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "READY",
+    "title": "تهيئة مشروع Flutter وإصداراته"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-flutter",
+      "urn:ontolink:project:sulhapp/task-plan"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-flutter"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-flutter"
+    },
+    {
+      "id": "req-build"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.301275+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-app"
+}

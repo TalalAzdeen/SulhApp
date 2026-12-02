@@ -5,11 +5,12 @@
       "تطبيق قواعد التغطية والتوفر وسلامة الأسعار والفترات.",
       "تظهر أخطاء واضحة للقيم غير الصالحة ويُمنع الحفظ، وتُسترجع القيم المعتمدة كما أُدخلت."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تخزين كتالوج الخدمات وإعدادات توفر الفني دون قيود اشتراك."
   },
   "formatVersion": 4,
   "id": "task-data",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -24,14 +25,16 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-services",
       "urn:ontolink:project:sulhapp/req-settings",
-      "urn:ontolink:project:sulhapp/task-role-onboard"
+      "urn:ontolink:project:sulhapp/task-role-onboard",
+      "urn:ontolink:project:sulhapp/task-s-service-admin"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-services",
       "urn:ontolink:project:sulhapp/req-settings"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -42,13 +45,13 @@
       "id": "req-services"
     }
   ],
-  "revision": 140,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-service-input"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.795246+00:00",
+  "updatedAt": "2026-12-02T07:40:51.297448+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

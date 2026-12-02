@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الموافقة مرتبطة بنسخة بند وسعر محدد وصاحب الطلب، وأثر القبول يحتسب مرة واحدة."
+    ],
+    "objective": "العروض الإضافية وموافقة العميل"
+  },
+  "formatVersion": 4,
+  "id": "task-a-extras",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "orders",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "العروض الإضافية وموافقة العميل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/task-a-state",
+      "urn:ontolink:project:sulhapp/task-db-vault"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-payment"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-extras"
+    },
+    {
+      "id": "req-payment"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.291062+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-a-extras"
+}

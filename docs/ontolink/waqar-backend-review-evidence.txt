@@ -1,0 +1,9 @@
+Waqar source and plan review
+Baseline tree: ba06f4613e9585c7cebd993c4ba4f0834abcd7a1
+Inventory: 143 tracked files at baseline, wired Flutter project absent, no tracked server, Railway deployment manifest, APK or CI workflow.
+GitHub read-only: git ls-remote showed main 1c0d89b and analysis/waqar-ontolink 09976bf. GitHub releases API returned [].
+Repository build attempt: ./gradlew assembleDebug testDebugUnitTest lintDebug exited 127 (missing gradlew).
+External Gradle 9.3.1 + Android SDK 36.1 attempt: settings.gradle.kts line 15 could not resolve org.gradle.toolchains.foojay-resolver-convention 1.0.0. Configuration aborted; build/test/lint never started.
+No APK, device location, screenshots, SQLite migration run, Railway tenant operation, payment or withdrawal was verified.
+Plan preflight: 20 retained tasks, 80 distinct new tasks across eight groups, 100-node acyclic task dependency plan, explicit acceptance criteria and existing or newly registered requirements for each new task.
+PASS applies to inventory, report coverage and dependency review only.

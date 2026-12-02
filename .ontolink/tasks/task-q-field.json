@@ -1,0 +1,60 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُختبر رحلة الطلب حتى التقييم على جهازين. يوثّق دليل مرئي مطابقة APK لمصدره، مع العربية والريال والأرقام والتاريخ وحالات الخطأ والشاشة العريضة."
+    ],
+    "objective": "اختبار موقع فعلي ومطابقة الشاشات مع APK"
+  },
+  "formatVersion": 4,
+  "id": "task-q-field",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:verify",
+    "requiredKind": "verification",
+    "status": "TODO",
+    "title": "اختبار موقع فعلي ومطابقة الشاشات مع APK"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-apk-parity",
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-quality",
+      "urn:ontolink:project:sulhapp/task-t-background",
+      "urn:ontolink:project:sulhapp/task-t-freshness"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-apk-parity",
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-rtl"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-production-readiness"
+    },
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-rtl"
+    },
+    {
+      "id": "req-apk-parity"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.311525+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-field"
+}

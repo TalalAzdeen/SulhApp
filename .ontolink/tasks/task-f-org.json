@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يعرض حساب المؤسسة طابور طلباتها وفنييها المؤهلين، وتُحدَّث نتيجة الإسناد من الخادم دون إظهار بيانات مؤسسة أخرى."
+    ],
+    "objective": "ربط لوحة المؤسسة وفريق التوزيع"
+  },
+  "formatVersion": 4,
+  "id": "task-f-org",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ربط لوحة المؤسسة وفريق التوزيع"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/task-f-session",
+      "urn:ontolink:project:sulhapp/task-orders"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-role-org"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-org"
+    },
+    {
+      "id": "req-dispatch"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.302447+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-org"
+}

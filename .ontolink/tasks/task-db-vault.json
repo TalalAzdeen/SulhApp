@@ -1,0 +1,65 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مراجع الملفات مقيدة بالمالك أو الطلب، والبنود والأحداث ومراجع التحصيل متفرّدة ضمن نطاقها."
+    ],
+    "objective": "جداول الوثائق والوسائط والدعم والموافقات والتحصيل"
+  },
+  "formatVersion": 4,
+  "id": "task-db-vault",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "جداول الوثائق والوسائط والدعم والموافقات والتحصيل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-support",
+      "urn:ontolink:project:sulhapp/req-verification",
+      "urn:ontolink:project:sulhapp/task-db-events",
+      "urn:ontolink:project:sulhapp/task-db-orders"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-support",
+      "urn:ontolink:project:sulhapp/req-verification"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-photos"
+    },
+    {
+      "id": "req-verification"
+    },
+    {
+      "id": "req-support"
+    },
+    {
+      "id": "req-extras"
+    },
+    {
+      "id": "req-payment"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.300415+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-vault"
+}

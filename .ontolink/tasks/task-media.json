@@ -6,11 +6,12 @@
       "لا يمنح التطبيق اعتمادًا تلقائيًا على بيانات حقيقية.",
       "رفع ملف حقيقي وفحص امتداده وحجمه واستعادة مرجعه، وتغيير اعتماد الفني بقرار مخوّل، ورفض الوصول خارج ملكية الطلب."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "مسار آمن للصور والملفات والتحقق مع مراجعة وصلاحية حذف واسترجاع."
   },
   "formatVersion": 4,
   "id": "task-media",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -26,14 +27,16 @@
       "urn:ontolink:project:sulhapp/contract-privacy",
       "urn:ontolink:project:sulhapp/req-photos",
       "urn:ontolink:project:sulhapp/req-verification",
-      "urn:ontolink:project:sulhapp/task-platform"
+      "urn:ontolink:project:sulhapp/task-platform",
+      "urn:ontolink:project:sulhapp/task-s-media"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-photos",
       "urn:ontolink:project:sulhapp/req-verification"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -44,13 +47,13 @@
       "id": "req-photos"
     }
   ],
-  "revision": 138,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-media"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.760452+00:00",
+  "updatedAt": "2026-12-02T07:40:51.308080+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

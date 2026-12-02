@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يستعاد تسجيل الدخول بطريقة آمنة، وتُمحى بيانات العرض عند الخروج أو تبديل الحساب، وتُظهر الجلسة الملغاة شاشة الدخول."
+    ],
+    "objective": "ربط جلسة Flutter بالخادم"
+  },
+  "formatVersion": 4,
+  "id": "task-f-session",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ربط جلسة Flutter بالخادم"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-f-shell",
+      "urn:ontolink:project:sulhapp/task-role-onboard"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-tenant-isolation"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.303010+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-session"
+}

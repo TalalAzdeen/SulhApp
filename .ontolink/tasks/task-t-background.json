@@ -1,0 +1,48 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يُحسم نطاق الخلفية. عند اعتماده يُوثق الإذن وسلوك مؤشرات النظام وتُختبر الرحلة بعد قفل الشاشة؛ وإلا تعرض الواجهة حدود المشاركة."
+    ],
+    "objective": "قرار واستمرار الرحلة مع قفل الشاشة"
+  },
+  "formatVersion": 4,
+  "id": "task-t-background",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "قرار واستمرار الرحلة مع قفل الشاشة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/task-t-location-client"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-offline-tracking"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-location-privacy"
+    },
+    {
+      "id": "req-offline-tracking"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.319402+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-background"
+}

@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يُوثق تمرين استعادة دوري في بيئة معزولة مع قياس فقد البيانات وزمن التعافي ومراجعة النتائج."
+    ],
+    "objective": "تمرين استعادة وتشغيل دوري"
+  },
+  "formatVersion": 4,
+  "id": "task-q-restore-drill",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:monitor",
+    "requiredKind": "monitoring",
+    "status": "TODO",
+    "title": "تمرين استعادة وتشغيل دوري"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-q-alerts",
+      "urn:ontolink:project:sulhapp/task-q-resilience"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-persistence"
+    },
+    {
+      "id": "req-release"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.313107+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-restore-drill"
+}

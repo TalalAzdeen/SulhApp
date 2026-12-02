@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يمكن تتبع خطأ من الرد إلى الخدمة والعامل بمعرّف ترابط، مع استبعاد الهاتف والموقع من السجلات."
+    ],
+    "objective": "مقاييس وارتباط سجل الخادم والعامل"
+  },
+  "formatVersion": 4,
+  "id": "task-b-observe",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "مقاييس وارتباط سجل الخادم والعامل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/task-b-errors",
+      "urn:ontolink:project:sulhapp/task-b-runtime"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-production-readiness"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-production-readiness"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.295446+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-observe"
+}

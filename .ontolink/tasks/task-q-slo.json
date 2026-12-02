@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "لوحة التشغيل تعرض مؤشرات إنشاء الطلب والإسناد وحداثة التتبع دون بيانات تعريف شخصية، مع أهداف متفق عليها."
+    ],
+    "objective": "تعريف مؤشرات رحلة الطلب والتتبع"
+  },
+  "formatVersion": 4,
+  "id": "task-q-slo",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:monitor",
+    "requiredKind": "monitoring",
+    "status": "TODO",
+    "title": "تعريف مؤشرات رحلة الطلب والتتبع"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/task-b-observe",
+      "urn:ontolink:project:sulhapp/task-deliver"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-production-readiness"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-production-readiness"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.313596+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-slo"
+}

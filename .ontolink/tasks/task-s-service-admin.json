@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُحفظ الخدمات والتفعيل والسعر والمدة وفق الصلاحيات. يختبر تعديل موظف مخوّل لدليل المحلات ورفض تعديل الفني غير المخوّل."
+    ],
+    "objective": "إدارة كتالوج المؤسسة وخدمات الفني"
+  },
+  "formatVersion": 4,
+  "id": "task-s-service-admin",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إدارة كتالوج المؤسسة وخدمات الفني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings",
+      "urn:ontolink:project:sulhapp/task-a-catalog",
+      "urn:ontolink:project:sulhapp/task-id-roles"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-services"
+    },
+    {
+      "id": "req-settings"
+    },
+    {
+      "id": "req-no-plans"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.318440+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-service-admin"
+}

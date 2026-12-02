@@ -1,0 +1,48 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يُختبر الرفض والدقة التقريبية وتعطيل GPS، ويشاهد الفني متى بدأت مشاركة موقعه وكيف يوقفها."
+    ],
+    "objective": "تصميم إذن مشاركة الموقع وإشعار الفني"
+  },
+  "formatVersion": 4,
+  "id": "task-t-consent",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تصميم إذن مشاركة الموقع وإشعار الفني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/task-build"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-location-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-location-privacy"
+    },
+    {
+      "id": "req-geo"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.321277+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-consent"
+}

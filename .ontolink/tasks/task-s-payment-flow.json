@@ -1,0 +1,51 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تتحقق خدمة الاختبار من الإشعار ومرجع الطلب والمبلغ والعملة، وتُرفض أحداث البيئة الأخرى ولا تتكرر نتيجة الدفع عند إعادة الإشعار."
+    ],
+    "objective": "تأكيد الدفع والتحقق من إشعار المزود"
+  },
+  "formatVersion": 4,
+  "id": "task-s-payment-flow",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تأكيد الدفع والتحقق من إشعار المزود"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-wallet",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-a-extras",
+      "urn:ontolink:project:sulhapp/task-db-vault",
+      "urn:ontolink:project:sulhapp/task-s-payment-choice"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-wallet-ledger"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.317760+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-payment-flow"
+}

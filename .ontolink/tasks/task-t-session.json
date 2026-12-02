@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تنشأ الجلسة عند الانطلاق للإسناد الصحيح، وتنتهي عند الوصول أو الإلغاء أو تبديل الفني."
+    ],
+    "objective": "إدارة جلسة تتبع مرتبطة بالإسناد"
+  },
+  "formatVersion": 4,
+  "id": "task-t-session",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إدارة جلسة تتبع مرتبطة بالإسناد"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/task-a-reassign",
+      "urn:ontolink:project:sulhapp/task-b-authz",
+      "urn:ontolink:project:sulhapp/task-db-track"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-location-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.324311+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-session"
+}

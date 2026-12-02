@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الخادم يرفض بدء التشغيل إذا غاب إعداد إلزامي، والسجلات والحزم تخلو من قيم أسرار الاختبار."
+    ],
+    "objective": "ضبط إعدادات البيئة وإدارة الأسرار"
+  },
+  "formatVersion": 4,
+  "id": "task-b-config",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ضبط إعدادات البيئة وإدارة الأسرار"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-b-runtime"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-privacy"
+    },
+    {
+      "id": "req-release"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.294018+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-config"
+}

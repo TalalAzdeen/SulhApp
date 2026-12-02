@@ -7,11 +7,12 @@
       "يعرض التأكيد وسجل الحساب والطلبات نفس المعرّف والبيانات القادمة من الخادم، وتعيد المحاولة بمفتاح العملية الأصل نفسه.",
       "قطاع بلا خدمة، وقائمة فارغة، ومركز متوقف تعرض حالات صريحة. الخادم يرفض علاقة مركز أو باقة لا تتطابق مع القطاع."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "اختيار الخدمة والوجهة والتوفر وإنشاء الطلب الحقيقي برقم واحد؛ التحصيل يتبع قرار المنتج."
   },
   "formatVersion": 4,
   "id": "task-waqar",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,6 +28,9 @@
       "urn:ontolink:project:sulhapp/req-catalog",
       "urn:ontolink:project:sulhapp/req-purchase",
       "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/task-a-catalog",
+      "urn:ontolink:project:sulhapp/task-a-order-create",
+      "urn:ontolink:project:sulhapp/task-a-order-read",
       "urn:ontolink:project:sulhapp/task-role-onboard",
       "urn:ontolink:project:sulhapp/task-routing"
     ],
@@ -36,7 +40,8 @@
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -50,7 +55,7 @@
       "id": "req-purchase"
     }
   ],
-  "revision": 133,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-duplicate-order"
@@ -60,6 +65,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.671729+00:00",
+  "updatedAt": "2026-12-02T07:40:51.325742+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-waqar"
 }

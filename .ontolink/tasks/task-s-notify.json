@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُرسل رسالة واحدة للحدث والجهاز المخوّل، ويُلغى تسجيل الجهاز بعد الخروج ولا يتضمن التنبيه عنوان الخدمة."
+    ],
+    "objective": "تنبيهات الدفع والطلب وأجهزة المستخدم"
+  },
+  "formatVersion": 4,
+  "id": "task-s-notify",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تنبيهات الدفع والطلب وأجهزة المستخدم"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-order-notify",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/task-a-state",
+      "urn:ontolink:project:sulhapp/task-b-jobs",
+      "urn:ontolink:project:sulhapp/task-id-session"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-order-notify",
+      "urn:ontolink:project:sulhapp/req-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-order-notify"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.317011+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-notify"
+}

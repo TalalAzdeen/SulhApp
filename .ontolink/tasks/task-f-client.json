@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يكمل العميل اختيار الخدمة والعنوان ويرى الرقم نفسه في التأكيد والسجل والرابط المباشر بعد إعادة الفتح."
+    ],
+    "objective": "ربط رحلة إنشاء الطلب وسجله للعميل"
+  },
+  "formatVersion": 4,
+  "id": "task-f-client",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ربط رحلة إنشاء الطلب وسجله للعميل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-client",
+      "urn:ontolink:project:sulhapp/req-role-client",
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/task-f-session",
+      "urn:ontolink:project:sulhapp/task-waqar"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-client",
+      "urn:ontolink:project:sulhapp/req-role-client",
+      "urn:ontolink:project:sulhapp/req-service-request"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-client"
+    },
+    {
+      "id": "req-client"
+    },
+    {
+      "id": "req-service-request"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.301590+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-client"
+}

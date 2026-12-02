@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الاشتراك لمخوّلي الطلب وحدهم، وتنقطع القناة عند الإبطال، ويستعيد الاتصال آخر حالة برقم حدث معروف."
+    ],
+    "objective": "قناة الأحداث المصرح بها لكل طلب"
+  },
+  "formatVersion": 4,
+  "id": "task-t-feed",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "قناة الأحداث المصرح بها لكل طلب"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-a-order-read",
+      "urn:ontolink:project:sulhapp/task-t-ingest"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-tenant-isolation"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.321580+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-feed"
+}

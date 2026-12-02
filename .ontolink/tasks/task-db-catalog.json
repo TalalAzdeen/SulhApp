@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مفاتيح تمنع ربط خدمة بفريق خارج المؤسسة، والتوفر قابل للاستعلام بحسب المنطقة والوقت."
+    ],
+    "objective": "جداول الخدمات والمهارات والتغطية والتوفر"
+  },
+  "formatVersion": 4,
+  "id": "task-db-catalog",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "جداول الخدمات والمهارات والتغطية والتوفر"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings",
+      "urn:ontolink:project:sulhapp/task-db-identity"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-services"
+    },
+    {
+      "id": "req-settings"
+    },
+    {
+      "id": "req-geo"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.298043+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-catalog"
+}

@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تظهر آخر حالة موثوقة، وتُعاد عملية الإنشاء بالمفتاح السابق من دون إظهار نجاح قبل رد الخادم."
+    ],
+    "objective": "استعادة العرض ومزامنة الإجراءات الآمنة"
+  },
+  "formatVersion": 4,
+  "id": "task-f-offline",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "استعادة العرض ومزامنة الإجراءات الآمنة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/task-a-order-create",
+      "urn:ontolink:project:sulhapp/task-f-deeplink"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-persistence"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-persistence"
+    },
+    {
+      "id": "req-offline-tracking"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.302168+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-offline"
+}

@@ -1,0 +1,56 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تسبق أهلية المهارة والوقت والنطاق ترتيب المسافة. يُستبعد موقع قديم وفق مهلة معتمدة، وتُختبر خيارات بديلة إذا اعتذر الأقرب."
+    ],
+    "objective": "ترتيب الفنيين حسب الأهلية والمسافة وحداثة الموقع"
+  },
+  "formatVersion": 4,
+  "id": "task-a-candidates",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "orders",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ترتيب الفنيين حسب الأهلية والمسافة وحداثة الموقع"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-settings",
+      "urn:ontolink:project:sulhapp/task-a-catalog",
+      "urn:ontolink:project:sulhapp/task-id-preferences",
+      "urn:ontolink:project:sulhapp/task-id-roles"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-settings"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-dispatch"
+    },
+    {
+      "id": "req-settings"
+    },
+    {
+      "id": "req-geo"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.290411+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
+}

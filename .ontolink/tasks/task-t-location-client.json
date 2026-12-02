@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "جهاز الفني يرسل إحداثيات حقيقية مع الدقة والتسلسل، وتُوقف الإرسال الواجهة عند انتهاء الجلسة."
+    ],
+    "objective": "التقاط الموقع الفعلي والإرسال من Flutter"
+  },
+  "formatVersion": 4,
+  "id": "task-t-location-client",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "التقاط الموقع الفعلي والإرسال من Flutter"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/task-f-session",
+      "urn:ontolink:project:sulhapp/task-t-consent",
+      "urn:ontolink:project:sulhapp/task-t-ingest"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-location-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.322701+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-location-client"
+}

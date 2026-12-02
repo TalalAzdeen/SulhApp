@@ -1,0 +1,51 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الطلب المتكرر بنفس المفتاح والبيانات يعيد الرقم نفسه، واستخدام المفتاح مع بيانات مختلفة يرجع تعارضًا."
+    ],
+    "objective": "إنشاء الطلب بمفتاح تكرار ومعاملة واحدة"
+  },
+  "formatVersion": 4,
+  "id": "task-a-order-create",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "orders",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إنشاء الطلب بمفتاح تكرار ومعاملة واحدة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/task-a-quote",
+      "urn:ontolink:project:sulhapp/task-db-outbox",
+      "urn:ontolink:project:sulhapp/task-id-client"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-service-request"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-service-request"
+    },
+    {
+      "id": "req-persistence"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.291790+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
+}

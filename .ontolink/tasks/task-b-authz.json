@@ -1,0 +1,51 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "رفض الجلسة المنتهية وغياب العضوية، وتطبيق سياسة موضوع الطلب على REST وعلى الاشتراك."
+    ],
+    "objective": "وسيط تحقق الجلسة والتفويض"
+  },
+  "formatVersion": 4,
+  "id": "task-b-authz",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "وسيط تحقق الجلسة والتفويض"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-b-errors",
+      "urn:ontolink:project:sulhapp/task-db-identity",
+      "urn:ontolink:project:sulhapp/task-id-session"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-tenant-isolation"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.293624+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-authz"
+}

@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُتحقق صلاحية إثبات المزود والخروج وإبطال الجلسة، ولا ينشئ تكرار طلب التحقق حسابًا إضافيًا."
+    ],
+    "objective": "ربط هوية المزود بالجلسة المحلية"
+  },
+  "formatVersion": 4,
+  "id": "task-id-session",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ربط هوية المزود بالجلسة المحلية"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/task-db-identity",
+      "urn:ontolink:project:sulhapp/task-id-provider"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.307014+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-session"
+}

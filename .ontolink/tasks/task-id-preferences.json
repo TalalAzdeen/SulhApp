@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تغيير حالة التوفر أو المهارة يحدث أهلية العروض التالية ويحفظ القيمة بعد إعادة الدخول."
+    ],
+    "objective": "التوفر والمهارات وتفضيلات الفني"
+  },
+  "formatVersion": 4,
+  "id": "task-id-preferences",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "التوفر والمهارات وتفضيلات الفني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/req-settings",
+      "urn:ontolink:project:sulhapp/task-db-catalog",
+      "urn:ontolink:project:sulhapp/task-id-tech"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/req-settings"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-tech"
+    },
+    {
+      "id": "req-settings"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.305851+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-preferences"
+}

@@ -5,11 +5,12 @@
       "الطلب الغائب أو غير المصرح به لا يفتح طلبًا بديلًا.",
       "فتح طلب ثانٍ من كل مدخل يعرض بياناته نفسها، ويظهر الطلب الغائب أو غير المصرح به كحالة خطأ بلا انتقال إلى طلب آخر."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "إظهار الطلب نفسه من القائمة وسجل العميل ورابط الإشعار."
   },
   "formatVersion": 4,
   "id": "task-routing",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -23,13 +24,16 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-routing",
+      "urn:ontolink:project:sulhapp/task-a-order-read",
+      "urn:ontolink:project:sulhapp/task-f-deeplink",
       "urn:ontolink:project:sulhapp/task-platform"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-routing"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -37,13 +41,13 @@
       "id": "req-routing"
     }
   ],
-  "revision": 132,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-wrong-order"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.650232+00:00",
+  "updatedAt": "2026-12-02T07:40:51.315379+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-routing"
 }

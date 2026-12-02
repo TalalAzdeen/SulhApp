@@ -3,10 +3,12 @@
     "acceptanceCriteria": [
       "مراقبة أخطاء التطبيق والتعثر في الطلب والدفع بصورة مجمعة.",
       "توثيق طريقة قياس واستجابة تحمي معلومات العملاء."
-    ]
+    ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية."
   },
   "formatVersion": 4,
   "id": "task-monitor",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:monitor",
@@ -20,14 +22,19 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-release",
-      "urn:ontolink:project:sulhapp/task-deliver"
+      "urn:ontolink:project:sulhapp/task-deliver",
+      "urn:ontolink:project:sulhapp/task-q-alerts",
+      "urn:ontolink:project:sulhapp/task-q-restore-drill"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
-  "revision": 142,
+  "revision": 253,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.828754+00:00",
+  "updatedAt": "2026-12-02T07:40:51.308382+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-monitor"
 }

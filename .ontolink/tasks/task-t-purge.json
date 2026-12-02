@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُحذف النقاط وفق مدة معتمدة، ويحفظ سجل الحالة من دون إحداثيات ويتحقق اختبار انتهاء الصلاحية من النتيجة."
+    ],
+    "objective": "حذف إحداثيات الرحلة وحماية السجلات"
+  },
+  "formatVersion": 4,
+  "id": "task-t-purge",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "حذف إحداثيات الرحلة وحماية السجلات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/task-b-jobs",
+      "urn:ontolink:project:sulhapp/task-db-perf",
+      "urn:ontolink:project:sulhapp/task-t-session"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-location-privacy"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.323340+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-purge"
+}

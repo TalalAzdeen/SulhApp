@@ -1,0 +1,55 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "ضغط زر الإنشاء مجددًا، وقبول منتهي من جهازين، وإلغاء أثناء الإسناد، وإشعار دفع مكرر، لكل منها نتيجة واحدة ثابتة وقيد واحد عند الاستحقاق."
+    ],
+    "objective": "اختبارات التزامن وإعادة المحاولة"
+  },
+  "formatVersion": 4,
+  "id": "task-q-concurrency",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:verify",
+    "requiredKind": "verification",
+    "status": "TODO",
+    "title": "اختبارات التزامن وإعادة المحاولة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-testing",
+      "urn:ontolink:project:sulhapp/task-a-accept",
+      "urn:ontolink:project:sulhapp/task-quality",
+      "urn:ontolink:project:sulhapp/task-s-payment-flow"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-testing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-testing"
+    },
+    {
+      "id": "req-order-transitions"
+    },
+    {
+      "id": "req-payment"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.310697+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-concurrency"
+}

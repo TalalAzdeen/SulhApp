@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "ينتقل ملف الفني من المراجعة إلى القبول بقرار مخوّل، والملف غير المعتمد لا يستقبل عرضًا."
+    ],
+    "objective": "تسجيل فني وتوثيق الأهلية"
+  },
+  "formatVersion": 4,
+  "id": "task-id-tech",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تسجيل فني وتوثيق الأهلية"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/req-verification",
+      "urn:ontolink:project:sulhapp/task-db-identity",
+      "urn:ontolink:project:sulhapp/task-platform"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/req-verification"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-tech"
+    },
+    {
+      "id": "req-verification"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.307295+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-tech"
+}

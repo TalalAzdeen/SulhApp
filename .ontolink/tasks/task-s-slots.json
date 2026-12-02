@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الحجز المتزامن لا يتجاوز السعة. عند امتلاء الفترة أو إغلاق الجهة تُعرض أوقات بديلة صالحة وتحفظ المنطقة الزمنية."
+    ],
+    "objective": "ساعات العمل وسعة الحجز والموعد البديل"
+  },
+  "formatVersion": 4,
+  "id": "task-s-slots",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ساعات العمل وسعة الحجز والموعد البديل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-appointments",
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/task-a-state",
+      "urn:ontolink:project:sulhapp/task-db-catalog"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-appointments",
+      "urn:ontolink:project:sulhapp/req-geo"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-appointments"
+    },
+    {
+      "id": "req-geo"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.318756+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-slots"
+}

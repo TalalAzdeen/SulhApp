@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يطابق الإيصال الدفعة والمبلغ والرسوم وصافي الفني، وتُختبر التسوية والاسترداد الكامل والجزئي والمطابقة على جميع القيود المعتادة."
+    ],
+    "objective": "الإيصالات والتسوية والاسترداد"
+  },
+  "formatVersion": 4,
+  "id": "task-s-invoice",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "الإيصالات والتسوية والاسترداد"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-wallet",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-b-wallet-ledger"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-release"
+    },
+    {
+      "id": "req-wallet-ledger"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.316197+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-invoice"
+}

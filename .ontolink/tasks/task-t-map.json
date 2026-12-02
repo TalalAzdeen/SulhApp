@@ -1,0 +1,56 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تظهر العلامتان وحالة الرحلة ووقت آخر نقطة بالعربية، ويُحجب الموقع عند زوال حق المشاهدة."
+    ],
+    "objective": "خريطة العميل والمؤسسة وحالة الانقطاع"
+  },
+  "formatVersion": 4,
+  "id": "task-t-map",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "خريطة العميل والمؤسسة وحالة الانقطاع"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-route-eta",
+      "urn:ontolink:project:sulhapp/task-f-client",
+      "urn:ontolink:project:sulhapp/task-f-org",
+      "urn:ontolink:project:sulhapp/task-t-feed",
+      "urn:ontolink:project:sulhapp/task-t-routing"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-route-eta"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-route-eta"
+    },
+    {
+      "id": "req-offline-tracking"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.323059+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-map"
+}

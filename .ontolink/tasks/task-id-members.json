@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "دعوة محددة المؤسسة والدور وتنتهي صلاحيتها؛ إبطالها يمنع الإسناد الجديد ويبلغ مسار معالجة الطلب النشط."
+    ],
+    "objective": "دعوات الفنيين وإبطال العضوية"
+  },
+  "formatVersion": 4,
+  "id": "task-id-members",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "دعوات الفنيين وإبطال العضوية"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/task-id-org",
+      "urn:ontolink:project:sulhapp/task-id-tech"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-role-org"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-org"
+    },
+    {
+      "id": "req-dispatch"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.305261+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-members"
+}

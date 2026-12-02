@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُرفض النقطة من فني قديم أو بتاريخ غير صالح أو ترتيب قديم، وتبقى آخر نقطة للرحلة صحيحة بعد التكرار."
+    ],
+    "objective": "قبول نقاط الموقع والتحقق من الصلاحية"
+  },
+  "formatVersion": 4,
+  "id": "task-t-ingest",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "قبول نقاط الموقع والتحقق من الصلاحية"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/task-b-limits",
+      "urn:ontolink:project:sulhapp/task-t-session"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-offline-tracking"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-offline-tracking"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.322279+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-ingest"
+}

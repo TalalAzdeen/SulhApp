@@ -6,11 +6,12 @@
       "استعادة الجلسة والبيانات واختبار تزامن الطلبات وإبطال الجلسة.",
       "تُرفض القراءة والكتابة من حساب أو مؤسسة لا ترتبط بالطلب، وتستعاد بيانات الطلب بعد إغلاق التطبيق وتسجيل الدخول مجددًا."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تثبيت هوية خادم ومستودعات تحمي موارد الحساب والمؤسسة والطلب وتستعيد حالتها."
   },
   "formatVersion": 4,
   "id": "task-platform",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -28,7 +29,10 @@
       "urn:ontolink:project:sulhapp/req-identity",
       "urn:ontolink:project:sulhapp/req-persistence",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
-      "urn:ontolink:project:sulhapp/task-build"
+      "urn:ontolink:project:sulhapp/task-b-authz",
+      "urn:ontolink:project:sulhapp/task-b-containers",
+      "urn:ontolink:project:sulhapp/task-build",
+      "urn:ontolink:project:sulhapp/task-db-identity"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-identity",
@@ -36,7 +40,8 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -50,13 +55,13 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 130,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-identity"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.609367+00:00",
+  "updatedAt": "2026-12-02T07:40:51.309394+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

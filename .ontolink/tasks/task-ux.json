@@ -5,11 +5,12 @@
       "لوحة الفني تعرض مؤشرات محسوبة من حالتها الفعلية.",
       "توجد حالات تحميل وفراغ وفشل قابلة للاستخدام."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "مطابقة الهوية ومسارات التنقل والأرقام واللغة وقابلية الوصول مع الحالات الجديدة."
   },
   "formatVersion": 4,
   "id": "task-ux",
-  "lastUpdate": "أُدرج بعد مراجعة المصدر. نتيجة التنفيذ تضاف بعد الاختبار.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,12 +28,17 @@
       "urn:ontolink:project:sulhapp/task-commerce",
       "urn:ontolink:project:sulhapp/task-comms",
       "urn:ontolink:project:sulhapp/task-data",
+      "urn:ontolink:project:sulhapp/task-f-offline",
+      "urn:ontolink:project:sulhapp/task-f-status",
       "urn:ontolink:project:sulhapp/task-logistics",
       "urn:ontolink:project:sulhapp/task-media"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-dashboard",
       "urn:ontolink:project:sulhapp/req-rtl"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -43,8 +49,8 @@
       "id": "req-dashboard"
     }
   ],
-  "revision": 140,
+  "revision": 253,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.797123+00:00",
+  "updatedAt": "2026-12-02T07:40:51.325028+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-ux"
 }

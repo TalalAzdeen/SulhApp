@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُقرأ المحادثة من المشاركين المخولين، ويُنشأ تقييم واحد قابل للاسترجاع بعد الإكمال، وتُربط التذكرة بالطلب."
+    ],
+    "objective": "محادثة الطلب والدعم والتقييم"
+  },
+  "formatVersion": 4,
+  "id": "task-s-chat",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "محادثة الطلب والدعم والتقييم"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-client",
+      "urn:ontolink:project:sulhapp/req-support",
+      "urn:ontolink:project:sulhapp/task-a-order-read",
+      "urn:ontolink:project:sulhapp/task-db-vault"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-client",
+      "urn:ontolink:project:sulhapp/req-support"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-support"
+    },
+    {
+      "id": "req-client"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.315719+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-chat"
+}

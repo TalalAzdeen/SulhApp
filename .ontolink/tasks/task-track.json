@@ -7,11 +7,12 @@
       "رفض إذن الموقع والإلغاء والوصول وإعادة الإسناد توقف مشاركة الإسناد المعني.",
       "اختبار بجهازين يثبت حركة جهاز الفني، وتوضح الشاشة تعذر التوجيه أو قدم النقطة عند الانقطاع وتتوقف المشاركة عند نهاية الرحلة."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "اشتراك طرفي الطلب والمؤسسة المخولة بأحداث الإسناد النشط وموقع الجهاز، مع مسار ووقت تقديري."
   },
   "formatVersion": 4,
   "id": "task-track",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -29,7 +30,12 @@
       "urn:ontolink:project:sulhapp/req-location-privacy",
       "urn:ontolink:project:sulhapp/req-offline-tracking",
       "urn:ontolink:project:sulhapp/req-route-eta",
-      "urn:ontolink:project:sulhapp/task-logistics"
+      "urn:ontolink:project:sulhapp/task-logistics",
+      "urn:ontolink:project:sulhapp/task-t-background",
+      "urn:ontolink:project:sulhapp/task-t-freshness",
+      "urn:ontolink:project:sulhapp/task-t-location-client",
+      "urn:ontolink:project:sulhapp/task-t-map",
+      "urn:ontolink:project:sulhapp/task-t-purge"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-live-location",
@@ -38,7 +44,8 @@
       "urn:ontolink:project:sulhapp/req-route-eta"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -55,13 +62,13 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 137,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-live-map"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.744514+00:00",
+  "updatedAt": "2026-12-02T07:40:51.324662+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-track"
 }

@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "سياسة رسوم معلنة ومؤرخة تطبق على عملية دفع ناجحة داخل المنصة فقط. يوثق المالك مزود الاختبار وشروط التسوية والاسترداد قبل تفعيلها."
+    ],
+    "objective": "سياسة رسم الدفع الناجح وتفعيل المزود"
+  },
+  "formatVersion": 4,
+  "id": "task-s-payment-choice",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "سياسة رسم الدفع الناجح وتفعيل المزود"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-wallet",
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-a-quote"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-no-plans"
+    },
+    {
+      "id": "req-wallet-ledger"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.317427+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
+}

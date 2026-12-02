@@ -6,11 +6,12 @@
       "لا يعطى مستخدم التوزيع صلاحيات المالك تلقائيًا.",
       "موزّع المؤسسة يدعو فنيًا مؤهلًا ويسند إليه طلبًا، وتُرفض عملية الإسناد عبر مؤسسة أخرى أو بعد إبطال العضوية."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "توثيق الحسابات الثلاثة واستكمال أهلية الفني وعضويات وموظفي المؤسسة."
   },
   "formatVersion": 4,
   "id": "task-role-onboard",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,6 +28,11 @@
       "urn:ontolink:project:sulhapp/req-role-client",
       "urn:ontolink:project:sulhapp/req-role-org",
       "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/task-id-client",
+      "urn:ontolink:project:sulhapp/task-id-lifecycle",
+      "urn:ontolink:project:sulhapp/task-id-org",
+      "urn:ontolink:project:sulhapp/task-id-roles",
+      "urn:ontolink:project:sulhapp/task-id-tech",
       "urn:ontolink:project:sulhapp/task-platform"
     ],
     "satisfies": [
@@ -35,7 +41,8 @@
       "urn:ontolink:project:sulhapp/req-role-tech"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -49,13 +56,13 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 131,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-organization"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.630738+00:00",
+  "updatedAt": "2026-12-02T07:40:51.314866+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

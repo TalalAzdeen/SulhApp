@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُراجع أمثلة الطلب والرد وأكواد الخطأ ضمن عقد واحد قابل للفحص، ويكشف الاختبار تغيّرًا غير متوافق."
+    ],
+    "objective": "تعريف عقد OpenAPI والإصدارات والأخطاء"
+  },
+  "formatVersion": 4,
+  "id": "task-b-api",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تعريف عقد OpenAPI والإصدارات والأخطاء"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/req-testing",
+      "urn:ontolink:project:sulhapp/task-b-runtime"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/req-testing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-service-request"
+    },
+    {
+      "id": "req-testing"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.293332+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-api"
+}

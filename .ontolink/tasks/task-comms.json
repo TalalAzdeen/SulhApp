@@ -6,11 +6,12 @@
       "إتاحة التقييم بعد الإكمال دون تعريض بيانات طلب آخر.",
       "رسائل طلبين محفوظة في سجلين منفصلين، وتقييم العميل يُسجل بعد الإكمال ويظل قابلًا للاسترجاع وفق صلاحياته."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "إشعارات مرتبطة بحالة الخادم وقنوات لكل طلب. يُحسم المساعد الاختياري قبل تكامل خارجي."
   },
   "formatVersion": 4,
   "id": "task-comms",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,7 +28,9 @@
       "urn:ontolink:project:sulhapp/req-client",
       "urn:ontolink:project:sulhapp/req-order-notify",
       "urn:ontolink:project:sulhapp/req-support",
-      "urn:ontolink:project:sulhapp/task-orders"
+      "urn:ontolink:project:sulhapp/task-orders",
+      "urn:ontolink:project:sulhapp/task-s-chat",
+      "urn:ontolink:project:sulhapp/task-s-notify"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-assistant",
@@ -36,7 +39,8 @@
       "urn:ontolink:project:sulhapp/req-support"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -53,13 +57,13 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 139,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-messages"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.777625+00:00",
+  "updatedAt": "2026-12-02T07:40:51.297134+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-comms"
 }

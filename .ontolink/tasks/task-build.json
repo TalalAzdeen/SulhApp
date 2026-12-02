@@ -7,16 +7,17 @@
       "بناء مشروع Flutter من استنساخ نظيف، وعرض واجهة عربية RTL مع مداخل الأدوار الثلاثة.",
       "اختبارات Flutter تؤكد غياب الترقية والاشتراك الشهري وقيود الأهلية المرتبطة بالباقات من جميع الأدوار."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تهيئة تطبيق Flutter عربي أساسه مسارات أدوار العميل والفني والمؤسسة."
   },
   "formatVersion": 4,
   "id": "task-build",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "TODO",
     "title": "تأسيس Flutter والواجهة العربية"
   },
   "relationships": {
@@ -30,6 +31,7 @@
       "urn:ontolink:project:sulhapp/req-flutter",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-f-shell",
       "urn:ontolink:project:sulhapp/task-plan"
     ],
     "satisfies": [
@@ -40,7 +42,8 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
-      "urn:ontolink:project:sulhapp/product-scope-plan"
+      "urn:ontolink:project:sulhapp/product-scope-plan",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -57,7 +60,7 @@
       "id": "req-build"
     }
   ],
-  "revision": 129,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-flutter"
@@ -67,6 +70,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.586967+00:00",
+  "updatedAt": "2026-12-02T07:40:51.296470+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-build"
 }

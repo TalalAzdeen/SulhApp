@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-design",
-  "lastUpdate": "اكتمل التحليل وقواعد المنتج الحالية ووثقت آثار الاختيارات على المعمارية والخطة.",
+  "lastUpdate": "اكتمل تصميم البيانات والخادم وتخطيط الأعمال الموسع. الدليل يخص المراجعة فقط.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:design",
@@ -24,11 +24,12 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/baseline-contracts",
-      "urn:ontolink:project:sulhapp/product-scope-contracts"
+      "urn:ontolink:project:sulhapp/product-scope-contracts",
+      "urn:ontolink:project:sulhapp/waqar-backend-design"
     ]
   },
-  "revision": 92,
+  "revision": 252,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.746716+00:00",
+  "updatedAt": "2026-12-02T07:40:51.223833+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-design"
 }

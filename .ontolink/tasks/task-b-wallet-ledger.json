@@ -1,0 +1,52 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "دفعة اختبار واحدة تُقيّد مرة واحدة، وتطابق رسوم العملية وصافي الفني والدائن والمدين لكل عملة. تُعكس التسوية بقيد مستقل عند الاسترداد."
+    ],
+    "objective": "دفتر قيود المحفظة ورسم المنصة"
+  },
+  "formatVersion": 4,
+  "id": "task-b-wallet-ledger",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "دفتر قيود المحفظة ورسم المنصة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/contract-wallet",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-db-events",
+      "urn:ontolink:project:sulhapp/task-db-vault",
+      "urn:ontolink:project:sulhapp/task-s-payment-flow"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-wallet-ledger"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.296151+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-wallet-ledger"
+}

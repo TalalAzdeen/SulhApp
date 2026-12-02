@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُختبر إعادة التحقق من وسيلة الاتصال، وانتهاء رموز الاستعادة، وإبطال الجلسات بحسب سياسة الحساب."
+    ],
+    "objective": "استعادة الحساب وتحديث وسيلة الاتصال"
+  },
+  "formatVersion": 4,
+  "id": "task-id-recover",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "استعادة الحساب وتحديث وسيلة الاتصال"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/task-id-provider",
+      "urn:ontolink:project:sulhapp/task-platform"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.306410+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-recover"
+}

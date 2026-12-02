@@ -6,11 +6,12 @@
       "عدم إضافة اشتراكات أو ترقيات.",
       "إعادة نداء التحصيل أو نداء طلب غير موجود لا يغيّران الأرصدة ولا العدادات، وتظهر حالة الدفع والفاتورة وفق آلية التحصيل المعتمدة."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "حسم تدفق التحصيل قبل إعلان الدفع، وتنفيذ التكامل إذا اعتُمد في النطاق."
   },
   "formatVersion": 4,
   "id": "task-commerce",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,14 +28,19 @@
       "urn:ontolink:project:sulhapp/decision-no-plans",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-payment",
-      "urn:ontolink:project:sulhapp/task-orders"
+      "urn:ontolink:project:sulhapp/task-b-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-orders",
+      "urn:ontolink:project:sulhapp/task-s-invoice",
+      "urn:ontolink:project:sulhapp/task-s-payment-flow",
+      "urn:ontolink:project:sulhapp/task-s-withdraw"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-payment"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -45,13 +51,13 @@
       "id": "req-no-plans"
     }
   ],
-  "revision": 135,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-payment"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.708112+00:00",
+  "updatedAt": "2026-12-02T07:40:51.296803+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-commerce"
 }

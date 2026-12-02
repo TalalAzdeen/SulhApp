@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "التجربة بمفاتيح وقاعدة منفصلتين وتتحمل إعادة النشر في بيئة Railway إن اعتُمدت. فحوص الإنتاج قراءة فقط."
+    ],
+    "objective": "بيئة اختبار Railway منفصلة وضبط التخزين"
+  },
+  "formatVersion": 4,
+  "id": "task-q-stage",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:deliver",
+    "requiredKind": "handoff",
+    "status": "TODO",
+    "title": "بيئة اختبار Railway منفصلة وضبط التخزين"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/req-storage-migrations",
+      "urn:ontolink:project:sulhapp/task-b-config",
+      "urn:ontolink:project:sulhapp/task-verify"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/req-storage-migrations"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-release"
+    },
+    {
+      "id": "req-privacy"
+    },
+    {
+      "id": "req-storage-migrations"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.314022+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-stage"
+}

@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يسجل كل انتقال فاعله وتوقيته وإصداره في نفس المعاملة؛ يمنع تكرار إصدار حدث واحد للطلب."
+    ],
+    "objective": "تاريخ انتقالات الطلب وسجل التدقيق"
+  },
+  "formatVersion": 4,
+  "id": "task-db-events",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تاريخ انتقالات الطلب وسجل التدقيق"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/task-db-orders"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-privacy"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-order-transitions"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.298349+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-events"
+}

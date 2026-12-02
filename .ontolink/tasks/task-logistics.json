@@ -6,11 +6,12 @@
       "عدم إظهار تذكير ناجح قبل تسجيله.",
       "يظهر مسار المواعيد في التنقل، ويُحفظ الموعد الفعلي وتوقيته، ويثبت الاختبار جدولة التذكير مرة واحدة بعد إعادة الفتح."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تثبيت وجهة فعليّة ومواعيد وقواعد متابعة ضمن الطلب."
   },
   "formatVersion": 4,
   "id": "task-logistics",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -25,14 +26,17 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-appointments",
       "urn:ontolink:project:sulhapp/req-geo",
-      "urn:ontolink:project:sulhapp/task-orders"
+      "urn:ontolink:project:sulhapp/task-orders",
+      "urn:ontolink:project:sulhapp/task-s-reminders",
+      "urn:ontolink:project:sulhapp/task-s-slots"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-appointments",
       "urn:ontolink:project:sulhapp/req-geo"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -43,13 +47,13 @@
       "id": "req-geo"
     }
   ],
-  "revision": 137,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-scheduling"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.742947+00:00",
+  "updatedAt": "2026-12-02T07:40:51.307578+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-logistics"
 }

@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تتطابق المؤشرات مع سجل الطلبات الفعلي، وتتوفر حالات تحميل وفراغ وفشل وإعادة محاولة بالعربية."
+    ],
+    "objective": "لوحة مؤشرات فعلية وواجهات الحالة"
+  },
+  "formatVersion": 4,
+  "id": "task-f-status",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "لوحة مؤشرات فعلية وواجهات الحالة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-dashboard",
+      "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-f-client",
+      "urn:ontolink:project:sulhapp/task-f-org",
+      "urn:ontolink:project:sulhapp/task-f-tech"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dashboard",
+      "urn:ontolink:project:sulhapp/req-rtl"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-dashboard"
+    },
+    {
+      "id": "req-rtl"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.303870+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-status"
+}

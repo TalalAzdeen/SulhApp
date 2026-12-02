@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "هوية داخلية ومرجع مرئي فريد، ولقطة عنوان وسعر محفوظة، وإصدار يزداد عند تغيير الحالة."
+    ],
+    "objective": "جداول العنوان والطلب وحالة الطلب"
+  },
+  "formatVersion": 4,
+  "id": "task-db-orders",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "جداول العنوان والطلب وحالة الطلب"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/task-db-catalog"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-service-request"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-service-request"
+    },
+    {
+      "id": "req-persistence"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.299214+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-orders"
+}

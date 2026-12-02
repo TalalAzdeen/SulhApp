@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُختبر دورة بريد التحقق من الرابط إلى حساب مؤكد، وإعادة الإرسال وانتهاء الرمز، وكذلك استعادة الحساب في بيئة المزود المعتمد."
+    ],
+    "objective": "اختيار مزود الهوية وتحقق البريد"
+  },
+  "formatVersion": 4,
+  "id": "task-id-provider",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "اختيار مزود الهوية وتحقق البريد"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-account-lifecycle",
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/task-b-api",
+      "urn:ontolink:project:sulhapp/task-b-config"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-account-lifecycle",
+      "urn:ontolink:project:sulhapp/req-identity"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-account-lifecycle"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.306129+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-provider"
+}

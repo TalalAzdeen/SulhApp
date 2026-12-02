@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تظهر مدة ومسافة ومسار من مزود اختبار معتمد، ويظهر خطأ التوجيه بوضوح دون زمن مختلق."
+    ],
+    "objective": "ربط مزود المسار ووقت الوصول"
+  },
+  "formatVersion": 4,
+  "id": "task-t-routing",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "tracking",
+    "owner": "tracking",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "ربط مزود المسار ووقت الوصول"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-route-eta",
+      "urn:ontolink:project:sulhapp/task-b-config",
+      "urn:ontolink:project:sulhapp/task-t-ingest"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-geo",
+      "urn:ontolink:project:sulhapp/req-route-eta"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-route-eta"
+    },
+    {
+      "id": "req-geo"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.323862+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-t-routing"
+}

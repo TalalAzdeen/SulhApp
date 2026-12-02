@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "قاعدة البيانات ترفض إسنادًا نشطًا ثانيًا وتطابق المؤسسة بين العرض والطلب والعضوية."
+    ],
+    "objective": "قيود العروض والإسناد والتزامن"
+  },
+  "formatVersion": 4,
+  "id": "task-db-assign",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "قيود العروض والإسناد والتزامن"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/task-db-identity",
+      "urn:ontolink:project:sulhapp/task-db-orders"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-order-transitions"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-dispatch"
+    },
+    {
+      "id": "req-order-transitions"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.297740+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-assign"
+}

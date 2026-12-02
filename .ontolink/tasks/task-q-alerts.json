@@ -1,0 +1,48 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تمرين عطل يولد تنبيهًا مرتبطًا بدليل استجابة ومسؤول مع وقت تصعيد وخطوات الاستعادة."
+    ],
+    "objective": "تنبيهات التشغيل ودليل الاستجابة"
+  },
+  "formatVersion": 4,
+  "id": "task-q-alerts",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:monitor",
+    "requiredKind": "monitoring",
+    "status": "TODO",
+    "title": "تنبيهات التشغيل ودليل الاستجابة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-q-slo"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-production-readiness"
+    },
+    {
+      "id": "req-release"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.309955+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-alerts"
+}

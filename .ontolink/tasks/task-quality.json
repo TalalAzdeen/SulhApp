@@ -6,11 +6,12 @@
       "حجب الأسرار والبيانات الشخصية عن الحزمة وسجلات التشخيص.",
       "اختبار نسخ واستعادة يثبت سياسة الجلسة والموقع والمستندات في نسخة Android الفعلية وفق سياسة الاحتفاظ المعتمدة."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تحقق من الصلاحيات وعزل المؤسسات ودورة احتفاظ الموقع وسلامة السجلات."
   },
   "formatVersion": 4,
   "id": "task-quality",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -27,6 +28,8 @@
       "urn:ontolink:project:sulhapp/req-location-privacy",
       "urn:ontolink:project:sulhapp/req-privacy",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-b-limits",
+      "urn:ontolink:project:sulhapp/task-db-perf",
       "urn:ontolink:project:sulhapp/task-track",
       "urn:ontolink:project:sulhapp/task-ux"
     ],
@@ -36,7 +39,8 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -50,13 +54,13 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 141,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-privacy"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.813670+00:00",
+  "updatedAt": "2026-12-02T07:40:51.314430+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-quality"
 }

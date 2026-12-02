@@ -1,0 +1,53 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تثبّت حزمة مرجعية ثم تحديث متوافق وتتحقق استمرارية الجلسة والبيانات. تُراجع الهوية والتوقيع ورقم الإصدار وخطة العودة دون أسرار."
+    ],
+    "objective": "توقيع التحديث وتسليم APK وخطة التراجع"
+  },
+  "formatVersion": 4,
+  "id": "task-q-release",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "delivery",
+    "owner": "quality",
+    "phase": "urn:ontolink:deliver",
+    "requiredKind": "handoff",
+    "status": "TODO",
+    "title": "توقيع التحديث وتسليم APK وخطة التراجع"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-apk-parity",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-q-stage"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-apk-parity",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-release"
+    },
+    {
+      "id": "req-production-readiness"
+    },
+    {
+      "id": "req-apk-parity"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.312132+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-q-release"
+}

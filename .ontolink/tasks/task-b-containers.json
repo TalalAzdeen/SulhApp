@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تشغيل الخادم وPostgreSQL والترحيلات وبيانات اختبار مصطنعة من إعداد موثق دون بيانات إنتاج."
+    ],
+    "objective": "تشغيل محلي معتمد واختبارات التكامل"
+  },
+  "formatVersion": 4,
+  "id": "task-b-containers",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "foundation",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تشغيل محلي معتمد واختبارات التكامل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-testing",
+      "urn:ontolink:project:sulhapp/task-b-runtime",
+      "urn:ontolink:project:sulhapp/task-db-migrate"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-testing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-build"
+    },
+    {
+      "id": "req-testing"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.294308+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-b-containers"
+}

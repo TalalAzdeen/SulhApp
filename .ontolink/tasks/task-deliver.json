@@ -4,11 +4,12 @@
       "أدلة إصدار ومراجعة تشغيل واستعادة.",
       "توقيع وإطلاق وفق موافقة صاحب الحساب."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تسليم موثق وإطلاق تجريبي عند توفر الحسابات والتصريح."
   },
   "formatVersion": 4,
   "id": "task-deliver",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:deliver",
@@ -23,11 +24,15 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-production-readiness",
       "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-q-release",
       "urn:ontolink:project:sulhapp/task-verify"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-production-readiness",
       "urn:ontolink:project:sulhapp/req-release"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -38,8 +43,8 @@
       "id": "req-production-readiness"
     }
   ],
-  "revision": 142,
+  "revision": 253,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.828264+00:00",
+  "updatedAt": "2026-12-02T07:40:51.300992+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-deliver"
 }

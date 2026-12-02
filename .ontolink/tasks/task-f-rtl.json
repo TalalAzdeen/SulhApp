@@ -1,0 +1,43 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تعمل حقول العنوان والمبلغ والنص المختلط باتجاه صحيح، وتقرأ TalkBack أزرار التنقل وحالات الخطأ."
+    ],
+    "objective": "تأسيس العربية وRTL وإتاحة المكونات"
+  },
+  "formatVersion": 4,
+  "id": "task-f-rtl",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تأسيس العربية وRTL وإتاحة المكونات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-f-app"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-rtl"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-rtl"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.302742+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-rtl"
+}

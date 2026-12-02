@@ -1,0 +1,55 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تعطيل الحساب يلغي جلساته، وإيقاف عضوية يعطّل صلاحيات مؤسستها فورًا ويُعالج الإسناد الجاري وفق السياسة."
+    ],
+    "objective": "تعطيل الحساب والعضوية وإبطال الوصول"
+  },
+  "formatVersion": 4,
+  "id": "task-id-lifecycle",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تعطيل الحساب والعضوية وإبطال الوصول"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-account-lifecycle",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-id-client",
+      "urn:ontolink:project:sulhapp/task-id-recover",
+      "urn:ontolink:project:sulhapp/task-id-roles"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-account-lifecycle",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-privacy"
+    },
+    {
+      "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-account-lifecycle"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.304955+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-lifecycle"
+}

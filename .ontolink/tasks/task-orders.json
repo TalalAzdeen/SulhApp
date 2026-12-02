@@ -6,11 +6,12 @@
       "الموافقة مرتبطة بالبند وقيمته وتحدث مرة واحدة.",
       "يرفض الخادم انتقالًا غير مسموح، والموافقة مرتبطة بعميل الطلب وبند محدد وسعره، واختبار قبول متزامن يبقي إسنادًا واحدًا."
     ],
+    "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
     "objective": "تنفيذ دورة طلب محمية، وعروض الإسناد والقبول والرفض والإلغاء والموافقات الخاصة ببنود العمل."
   },
   "formatVersion": 4,
   "id": "task-orders",
-  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
+  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -29,6 +30,10 @@
       "urn:ontolink:project:sulhapp/req-extras",
       "urn:ontolink:project:sulhapp/req-lifecycle",
       "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/task-a-accept",
+      "urn:ontolink:project:sulhapp/task-a-extras",
+      "urn:ontolink:project:sulhapp/task-a-reassign",
+      "urn:ontolink:project:sulhapp/task-a-state",
       "urn:ontolink:project:sulhapp/task-waqar"
     ],
     "satisfies": [
@@ -38,7 +43,8 @@
       "urn:ontolink:project:sulhapp/req-order-transitions"
     ],
     "usesArtifact": [
-      "urn:ontolink:project:sulhapp/code-audit"
+      "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
@@ -55,13 +61,13 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 134,
+  "revision": 253,
   "risks": [
     {
       "id": "gap-lifecycle"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:30:59.689982+00:00",
+  "updatedAt": "2026-12-02T07:40:51.308814+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-orders"
 }

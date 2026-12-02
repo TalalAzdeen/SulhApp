@@ -1,0 +1,54 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تُختبر صلاحيات المالك والتشغيل والمالية منفصلة، ويُرفض تعديل دليل المحلات من الفني دون تفويض صريح، وإيقاف العضوية يبطل الوصول الفعّال والاشتراكات المرتبطة بها."
+    ],
+    "objective": "سياسات المالك والتشغيل والمالية والفني"
+  },
+  "formatVersion": 4,
+  "id": "task-id-roles",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "identity",
+    "owner": "backend",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "سياسات المالك والتشغيل والمالية والفني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-b-authz",
+      "urn:ontolink:project:sulhapp/task-id-members"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-org"
+    },
+    {
+      "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-staff-roles"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.306688+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-id-roles"
+}

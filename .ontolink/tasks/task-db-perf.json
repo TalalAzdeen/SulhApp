@@ -1,0 +1,56 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تراجع خطط التنفيذ لقوائم المؤسسة والعميل، وتُجرب إزالة نقاط منتهية واستعادة نسخة على بيانات مماثلة."
+    ],
+    "objective": "فهارس الاستعلام والاحتفاظ والاستعادة"
+  },
+  "formatVersion": 4,
+  "id": "task-db-perf",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "database",
+    "owner": "database",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "فهارس الاستعلام والاحتفاظ والاستعادة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/task-db-outbox",
+      "urn:ontolink:project:sulhapp/task-db-track",
+      "urn:ontolink:project:sulhapp/task-db-vault"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-production-readiness"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-persistence"
+    },
+    {
+      "id": "req-location-privacy"
+    },
+    {
+      "id": "req-production-readiness"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.299774+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-db-perf"
+}

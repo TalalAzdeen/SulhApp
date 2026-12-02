@@ -1,0 +1,55 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "يمنع السحب فوق المتاح، ويُنقل المبلغ إلى محجوز مرة واحدة ويعود عند الفشل أو يسوى عند النجاح بتفويض مالي، باستخدام بيئة الاختبار."
+    ],
+    "objective": "حجز الرصيد والسحب وإعادة المحاولة"
+  },
+  "formatVersion": 4,
+  "id": "task-s-withdraw",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "حجز الرصيد والسحب وإعادة المحاولة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-wallet",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger",
+      "urn:ontolink:project:sulhapp/task-id-roles",
+      "urn:ontolink:project:sulhapp/task-s-invoice"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-wallet-ledger"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-wallet-ledger"
+    },
+    {
+      "id": "req-staff-roles"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.319073+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-withdraw"
+}

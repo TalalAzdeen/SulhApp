@@ -1,0 +1,49 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "معرّف الرابط يفتح الطلب نفسه بعد استعادة الجلسة، والرابط غير المصرح يعرض حالة آمنة."
+    ],
+    "objective": "فتح الطلب من الروابط والإشعارات"
+  },
+  "formatVersion": 4,
+  "id": "task-f-deeplink",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "flutter",
+    "owner": "flutter",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "فتح الطلب من الروابط والإشعارات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-order-notify",
+      "urn:ontolink:project:sulhapp/req-routing",
+      "urn:ontolink:project:sulhapp/task-a-order-read",
+      "urn:ontolink:project:sulhapp/task-f-session"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-order-notify",
+      "urn:ontolink:project:sulhapp/req-routing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-routing"
+    },
+    {
+      "id": "req-order-notify"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.301859+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-f-deeplink"
+}

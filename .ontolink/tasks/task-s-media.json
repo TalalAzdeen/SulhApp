@@ -1,0 +1,55 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تعزل صلاحيات الملف بحسب المالك والطلب، وتتعامل مع نوع أو حجم مرفوض وتحقق انتهاء رابط الوصول."
+    ],
+    "objective": "رفع ملفات العمل ووثائق التحقق بشكل خاص"
+  },
+  "formatVersion": 4,
+  "id": "task-s-media",
+  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "properties": {
+    "kind": "ancillary",
+    "owner": "product",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "رفع ملفات العمل ووثائق التحقق بشكل خاص"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-verification",
+      "urn:ontolink:project:sulhapp/task-b-limits",
+      "urn:ontolink:project:sulhapp/task-db-vault",
+      "urn:ontolink:project:sulhapp/task-id-tech"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-verification"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/waqar-100-task-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-photos"
+    },
+    {
+      "id": "req-verification"
+    },
+    {
+      "id": "req-privacy"
+    }
+  ],
+  "revision": 253,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:40:51.316585+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-s-media"
+}
