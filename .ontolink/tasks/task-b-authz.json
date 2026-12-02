@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "رفض الجلسة المنتهية وغياب العضوية، وتطبيق سياسة موضوع الطلب على REST وعلى الاشتراك."
+      "رفض الجلسة المنتهية وغياب العضوية، وتطبيق سياسة موضوع الطلب على REST وعلى الاشتراك.",
+      "يُختبر استخراج نطاق المؤسسة من العضوية وعلاقة السجل، وتُرفض قراءة المرفق أو الحدث أو تصدير البيانات عبر المؤسسات."
     ],
     "objective": "وسيط تحقق الجلسة والتفويض"
   },
   "formatVersion": 4,
   "id": "task-b-authz",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
@@ -23,6 +24,7 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-api-v1",
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
       "urn:ontolink:project:sulhapp/task-b-errors",
       "urn:ontolink:project:sulhapp/task-db-identity",
@@ -30,9 +32,11 @@
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,10 +46,13 @@
     },
     {
       "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-multi-membership"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.293624+00:00",
+  "updatedAt": "2026-12-02T08:02:03.154421+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-authz"
 }

@@ -54,13 +54,13 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "risks": [
     {
       "id": "gap-privacy"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.314430+00:00",
+  "updatedAt": "2026-12-02T08:02:03.180013+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-quality"
 }

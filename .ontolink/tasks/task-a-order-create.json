@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "الطلب المتكرر بنفس المفتاح والبيانات يعيد الرقم نفسه، واستخدام المفتاح مع بيانات مختلفة يرجع تعارضًا."
+      "الطلب المتكرر بنفس المفتاح والبيانات يعيد الرقم نفسه، واستخدام المفتاح مع بيانات مختلفة يرجع تعارضًا.",
+      "يثبت الطلب المباشر مؤسسة العرض المقبول، ويبدأ الطلب العام بلا التزام مؤسسي إلى وقت قبوله، وتنتج إعادة الطلب المرجع نفسه."
     ],
     "objective": "إنشاء الطلب بمفتاح تكرار ومعاملة واحدة"
   },
   "formatVersion": 4,
   "id": "task-a-order-create",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
@@ -22,7 +23,9 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-service-request",
       "urn:ontolink:project:sulhapp/task-a-quote",
       "urn:ontolink:project:sulhapp/task-db-outbox",
@@ -30,9 +33,11 @@
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,10 +47,13 @@
     },
     {
       "id": "req-persistence"
+    },
+    {
+      "id": "req-provider-allocation"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.291790+00:00",
+  "updatedAt": "2026-12-02T08:02:03.151444+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

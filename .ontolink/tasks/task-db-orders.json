@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "هوية داخلية ومرجع مرئي فريد، ولقطة عنوان وسعر محفوظة، وإصدار يزداد عند تغيير الحالة."
+      "هوية داخلية ومرجع مرئي فريد، ولقطة عنوان وسعر محفوظة، وإصدار يزداد عند تغيير الحالة.",
+      "يدعم النموذج طلبًا يملكه العميل قبل اختيار المؤسسة، وسجل التزام مؤسسي فعّال واحد، وإسناد فني فعّال لكل زيارة."
     ],
     "objective": "جداول العنوان والطلب وحالة الطلب"
   },
   "formatVersion": 4,
   "id": "task-db-orders",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "database",
     "owner": "database",
@@ -22,15 +23,19 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-db-schema",
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-service-request",
       "urn:ontolink:project:sulhapp/task-db-catalog"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -40,10 +45,13 @@
     },
     {
       "id": "req-persistence"
+    },
+    {
+      "id": "req-provider-allocation"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.299214+00:00",
+  "updatedAt": "2026-12-02T08:02:03.162325+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-orders"
 }

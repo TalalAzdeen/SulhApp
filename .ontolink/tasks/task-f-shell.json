@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "يفتح كل دور واجهته المسموحة ولا يظهر أي مسار باقات أو ترقية، وتُفصل شاشة تبديل الدور عن المصادقة."
+      "يفتح كل دور واجهته المسموحة ولا يظهر أي مسار باقات أو ترقية، وتُفصل شاشة تبديل الدور عن المصادقة.",
+      "تعمل النسخة ذاتها لمؤسستين باسم وشعار وكتالوج مختلف، وتبديل المؤسسة يحدث الهوية من الإعدادات."
     ],
     "objective": "إنشاء أغلفة التنقل للأدوار الثلاثة"
   },
   "formatVersion": 4,
   "id": "task-f-shell",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -21,6 +22,7 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-brand-independence",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-role-client",
       "urn:ontolink:project:sulhapp/req-role-org",
@@ -28,12 +30,14 @@
       "urn:ontolink:project:sulhapp/task-f-rtl"
     ],
     "satisfies": [
+      "urn:ontolink:project:sulhapp/req-brand-independence",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-role-client",
       "urn:ontolink:project:sulhapp/req-role-org",
       "urn:ontolink:project:sulhapp/req-role-tech"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -49,10 +53,13 @@
     },
     {
       "id": "req-no-plans"
+    },
+    {
+      "id": "req-brand-independence"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.303338+00:00",
+  "updatedAt": "2026-12-02T08:02:03.168202+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }

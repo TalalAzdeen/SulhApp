@@ -43,8 +43,8 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.293044+00:00",
+  "updatedAt": "2026-12-02T08:02:03.153486+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-state"
 }

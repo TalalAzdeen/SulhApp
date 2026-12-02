@@ -47,8 +47,8 @@
       "id": "req-storage-migrations"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.298929+00:00",
+  "updatedAt": "2026-12-02T08:02:03.161915+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-migrate"
 }

@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "ضغط زر الإنشاء مجددًا، وقبول منتهي من جهازين، وإلغاء أثناء الإسناد، وإشعار دفع مكرر، لكل منها نتيجة واحدة ثابتة وقيد واحد عند الاستحقاق."
+      "ضغط زر الإنشاء مجددًا، وقبول منتهي من جهازين، وإلغاء أثناء الإسناد، وإشعار دفع مكرر، لكل منها نتيجة واحدة ثابتة وقيد واحد عند الاستحقاق.",
+      "تُختبر إعادة إشعار الدفع وتغيير نسخة الرسوم وتنافس السحب عبر حسابين مستقلين، مع مقارنة قيود كل مؤسسة وعدم تكرار الأثر."
     ],
     "objective": "اختبارات التزامن وإعادة المحاولة"
   },
   "formatVersion": 4,
   "id": "task-q-concurrency",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "delivery",
     "owner": "quality",
@@ -21,8 +22,10 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-tenant-finance",
       "urn:ontolink:project:sulhapp/req-order-transitions",
       "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-testing",
       "urn:ontolink:project:sulhapp/task-a-accept",
       "urn:ontolink:project:sulhapp/task-quality",
@@ -31,9 +34,11 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-order-transitions",
       "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-testing"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -46,10 +51,13 @@
     },
     {
       "id": "req-payment"
+    },
+    {
+      "id": "req-tenant-finance"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.310697+00:00",
+  "updatedAt": "2026-12-02T08:02:03.176511+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-concurrency"
 }

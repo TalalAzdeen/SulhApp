@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "تُحفظ الخدمات والتفعيل والسعر والمدة وفق الصلاحيات. يختبر تعديل موظف مخوّل لدليل المحلات ورفض تعديل الفني غير المخوّل."
+      "تُحفظ الخدمات والتفعيل والسعر والمدة وفق الصلاحيات. يختبر تعديل موظف مخوّل لدليل المحلات ورفض تعديل الفني غير المخوّل.",
+      "تُحفظ إعدادات الهوية والتغطية والكتالوج لكل مؤسسة، وقراءة أو تعديل إعدادات مؤسسة ثانية يتطلب عضويتها وتفويضها."
     ],
     "objective": "إدارة كتالوج المؤسسة وخدمات الفني"
   },
   "formatVersion": 4,
   "id": "task-s-service-admin",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
@@ -21,6 +22,7 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-brand-independence",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-services",
       "urn:ontolink:project:sulhapp/req-settings",
@@ -28,11 +30,13 @@
       "urn:ontolink:project:sulhapp/task-id-roles"
     ],
     "satisfies": [
+      "urn:ontolink:project:sulhapp/req-brand-independence",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-services",
       "urn:ontolink:project:sulhapp/req-settings"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -45,10 +49,13 @@
     },
     {
       "id": "req-no-plans"
+    },
+    {
+      "id": "req-brand-independence"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.318440+00:00",
+  "updatedAt": "2026-12-02T08:02:03.184303+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-service-admin"
 }

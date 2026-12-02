@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "يمنع السحب فوق المتاح، ويُنقل المبلغ إلى محجوز مرة واحدة ويعود عند الفشل أو يسوى عند النجاح بتفويض مالي، باستخدام بيئة الاختبار."
+      "يمنع السحب فوق المتاح، ويُنقل المبلغ إلى محجوز مرة واحدة ويعود عند الفشل أو يسوى عند النجاح بتفويض مالي، باستخدام بيئة الاختبار.",
+      "طلب السحب يحجز من رصيد المستفيد والعملة والمؤسسة المعنية فقط، ويعكس الفشل الحجز في الحساب نفسه."
     ],
     "objective": "حجز الرصيد والسحب وإعادة المحاولة"
   },
   "formatVersion": 4,
   "id": "task-s-withdraw",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
@@ -21,9 +22,11 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-tenant-finance",
       "urn:ontolink:project:sulhapp/contract-wallet",
       "urn:ontolink:project:sulhapp/req-payment",
       "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-wallet-ledger",
       "urn:ontolink:project:sulhapp/task-id-roles",
       "urn:ontolink:project:sulhapp/task-s-invoice"
@@ -31,9 +34,11 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-payment",
       "urn:ontolink:project:sulhapp/req-staff-roles",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-wallet-ledger"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -46,10 +51,13 @@
     },
     {
       "id": "req-staff-roles"
+    },
+    {
+      "id": "req-tenant-finance"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.319073+00:00",
+  "updatedAt": "2026-12-02T08:02:03.185200+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-withdraw"
 }

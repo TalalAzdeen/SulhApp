@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "الاشتراك لمخوّلي الطلب وحدهم، وتنقطع القناة عند الإبطال، ويستعيد الاتصال آخر حالة برقم حدث معروف."
+      "الاشتراك لمخوّلي الطلب وحدهم، وتنقطع القناة عند الإبطال، ويستعيد الاتصال آخر حالة برقم حدث معروف.",
+      "عند تغيير الجهة أو إبطال العضوية يتوقف بث القناة السابقة، وتُرفض نقطة قديمة حتى لو وصلت بعد إعلان الإسناد الجديد."
     ],
     "objective": "قناة الأحداث المصرح بها لكل طلب"
   },
   "formatVersion": 4,
   "id": "task-t-feed",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
@@ -21,16 +22,20 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-provider-transfer",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
       "urn:ontolink:project:sulhapp/task-a-order-read",
       "urn:ontolink:project:sulhapp/task-t-ingest"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-provider-transfer",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -40,10 +45,13 @@
     },
     {
       "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-provider-transfer"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.321580+00:00",
+  "updatedAt": "2026-12-02T08:02:03.186632+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

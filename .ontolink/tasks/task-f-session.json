@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "يستعاد تسجيل الدخول بطريقة آمنة، وتُمحى بيانات العرض عند الخروج أو تبديل الحساب، وتُظهر الجلسة الملغاة شاشة الدخول."
+      "يستعاد تسجيل الدخول بطريقة آمنة، وتُمحى بيانات العرض عند الخروج أو تبديل الحساب، وتُظهر الجلسة الملغاة شاشة الدخول.",
+      "عند تبديل المؤسسة أو إيقاف العضوية تُمسح ذاكرة العرض للمؤسسة السابقة وتُغلق اشتراكاتها وتُعاد قراءة صلاحيات السياق الجديد."
     ],
     "objective": "ربط جلسة Flutter بالخادم"
   },
   "formatVersion": 4,
   "id": "task-f-session",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -22,15 +23,18 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
       "urn:ontolink:project:sulhapp/task-f-shell",
       "urn:ontolink:project:sulhapp/task-role-onboard"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -40,10 +44,13 @@
     },
     {
       "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-multi-membership"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.303010+00:00",
+  "updatedAt": "2026-12-02T08:02:03.167730+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-session"
 }

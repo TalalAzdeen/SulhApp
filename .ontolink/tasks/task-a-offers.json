@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "يرجع الرفض أو انتهاء المهلة الطلب إلى الطابور مرة واحدة ويمنع قبول عرض منتهي."
+      "يرجع الرفض أو انتهاء المهلة الطلب إلى الطابور مرة واحدة ويمنع قبول عرض منتهي.",
+      "ترى المؤسسة المرشحة بيانات عرضها والمنطقة التقريبية، ويُحجب عنوان الشارع ووسيلة الاتصال قبل اكتساب حق الرؤية."
     ],
     "objective": "إرسال العرض ومعالجة الرفض وانتهاء المهلة"
   },
   "formatVersion": 4,
   "id": "task-a-offers",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
@@ -22,26 +23,33 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/task-a-candidates",
       "urn:ontolink:project:sulhapp/task-a-order-create",
       "urn:ontolink:project:sulhapp/task-b-jobs",
       "urn:ontolink:project:sulhapp/task-db-assign"
     ],
     "satisfies": [
-      "urn:ontolink:project:sulhapp/req-dispatch"
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-provider-allocation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
   "requirements": [
     {
       "id": "req-dispatch"
+    },
+    {
+      "id": "req-provider-allocation"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.291389+00:00",
+  "updatedAt": "2026-12-02T08:02:03.151112+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-offers"
 }

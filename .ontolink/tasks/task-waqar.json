@@ -5,27 +5,30 @@
       "إعادة المحاولة بعد ضغطتين تحفظ سجلًا واحدًا.",
       "يعرض العميل والفني والمؤسسة المعرّف نفسه بحسب صلاحياتهم.",
       "يعرض التأكيد وسجل الحساب والطلبات نفس المعرّف والبيانات القادمة من الخادم، وتعيد المحاولة بمفتاح العملية الأصل نفسه.",
-      "قطاع بلا خدمة، وقائمة فارغة، ومركز متوقف تعرض حالات صريحة. الخادم يرفض علاقة مركز أو باقة لا تتطابق مع القطاع."
+      "قطاع بلا خدمة، وقائمة فارغة، ومركز متوقف تعرض حالات صريحة. الخادم يرفض علاقة مركز أو باقة لا تتطابق مع القطاع.",
+      "يبقى رقم الطلب ثابتًا من الإنشاء إلى التوزيع والعرض، ويتحقق الخادم من المؤسسة بحسب المسار المعتمد للإطلاق."
     ],
     "notes": "مهمة تجميع وقبول في خطة 100 مهمة. تُغلق بعد اختبار مكوناتها وفق المعايير الحالية.",
-    "objective": "اختيار الخدمة والوجهة والتوفر وإنشاء الطلب الحقيقي برقم واحد؛ التحصيل يتبع قرار المنتج."
+    "objective": "إنشاء طلب خدمة ثابت الهوية، مع تعيين المؤسسة حسب المسار والصلاحيات المعتمدة."
   },
   "formatVersion": 4,
   "id": "task-waqar",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
     "status": "TODO",
-    "title": "إنشاء طلب خدمة وقار برقم موحد"
+    "title": "إنشاء طلب خدمة برقم موحد عبر المؤسسات"
   },
   "relationships": {
     "belongsTo": [
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-catalog",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-purchase",
       "urn:ontolink:project:sulhapp/req-service-request",
       "urn:ontolink:project:sulhapp/task-a-catalog",
@@ -36,11 +39,13 @@
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-catalog",
+      "urn:ontolink:project:sulhapp/req-provider-allocation",
       "urn:ontolink:project:sulhapp/req-purchase",
       "urn:ontolink:project:sulhapp/req-service-request"
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -53,9 +58,12 @@
     },
     {
       "id": "req-purchase"
+    },
+    {
+      "id": "req-provider-allocation"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "risks": [
     {
       "id": "gap-duplicate-order"
@@ -65,6 +73,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.325742+00:00",
+  "updatedAt": "2026-12-02T08:02:03.190472+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-waqar"
 }

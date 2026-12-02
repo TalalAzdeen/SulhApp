@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-design",
-  "lastUpdate": "اكتمل تصميم البيانات والخادم وتخطيط الأعمال الموسع. الدليل يخص المراجعة فقط.",
+  "lastUpdate": "اكتملت مراجعة النموذج متعدد المؤسسات ضمن نطاق التصميم.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:design",
@@ -24,12 +24,13 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/baseline-contracts",
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/product-scope-contracts",
       "urn:ontolink:project:sulhapp/waqar-backend-design"
     ]
   },
-  "revision": 252,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.223833+00:00",
+  "updatedAt": "2026-12-02T08:02:03.164846+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-design"
 }

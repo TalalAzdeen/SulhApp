@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "تلغى صلاحية الفني القديم وتتوقف جلسته فورًا قبل نشر حالة الإسناد الجديد، مع اختبار إعادة إسناد أثناء الطريق."
+      "تلغى صلاحية الفني القديم وتتوقف جلسته فورًا قبل نشر حالة الإسناد الجديد، مع اختبار إعادة إسناد أثناء الطريق.",
+      "نقل الطلب لمؤسسة ثانية ينهي الالتزام والإسناد السابقين، ويسجل السبب والفاعل والعرض الجديد ويحفظ مرجع الطلب وسجله."
     ],
     "objective": "الإلغاء وإعادة الإسناد ومعالجة غياب الفني"
   },
   "formatVersion": 4,
   "id": "task-a-reassign",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "orders",
     "owner": "backend",
@@ -22,16 +23,20 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/contract-provider-order",
       "urn:ontolink:project:sulhapp/req-location-privacy",
       "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-provider-transfer",
       "urn:ontolink:project:sulhapp/task-a-state",
       "urn:ontolink:project:sulhapp/task-db-track"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-location-privacy",
-      "urn:ontolink:project:sulhapp/req-order-transitions"
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/req-provider-transfer"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -41,10 +46,13 @@
     },
     {
       "id": "req-location-privacy"
+    },
+    {
+      "id": "req-provider-transfer"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.292755+00:00",
+  "updatedAt": "2026-12-02T08:02:03.153014+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-reassign"
 }

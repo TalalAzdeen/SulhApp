@@ -1,0 +1,5 @@
+Multi-organization architecture review only.
+Baseline project graph revision: 253, 100 tasks.
+Reviewed boundaries: organization-independent settings, membership scope and revocation, separate customer order/provider engagement/technician assignment, tracking entitlement and financial partition.
+Plan mapping: 5 new requirements, each mapped to existing tasks with testable criteria; 17 operational tasks refined.
+Historical reports and source reference retained. No implementation, test deployment or financial event occurred.

@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "قيود فريدة لهوية المزود والعضوية، ومفاتيح تربط العضوية بالمؤسسة والفني مع حالات التفعيل والإبطال."
+      "قيود فريدة لهوية المزود والعضوية، ومفاتيح تربط العضوية بالمؤسسة والفني مع حالات التفعيل والإبطال.",
+      "تدعم هوية واحدة عضويتين مستقلتين وتتحقق المفاتيح من تطابق المؤسسة مع دور العضوية دون استنتاج الصلاحيات من الاسم."
     ],
     "objective": "جداول الحسابات والمؤسسات والعضويات"
   },
   "formatVersion": 4,
   "id": "task-db-identity",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "database",
     "owner": "database",
@@ -23,14 +24,17 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-db-schema",
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation",
       "urn:ontolink:project:sulhapp/task-db-migrate"
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-multi-membership",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -40,10 +44,13 @@
     },
     {
       "id": "req-tenant-isolation"
+    },
+    {
+      "id": "req-multi-membership"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.298628+00:00",
+  "updatedAt": "2026-12-02T08:02:03.161448+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-db-identity"
 }

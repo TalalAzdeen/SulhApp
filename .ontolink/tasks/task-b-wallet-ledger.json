@@ -1,13 +1,14 @@
 {
   "description": {
     "acceptanceCriteria": [
-      "دفعة اختبار واحدة تُقيّد مرة واحدة، وتطابق رسوم العملية وصافي الفني والدائن والمدين لكل عملة. تُعكس التسوية بقيد مستقل عند الاسترداد."
+      "دفعة اختبار واحدة تُقيّد مرة واحدة، وتطابق رسوم العملية وصافي الفني والدائن والمدين لكل عملة. تُعكس التسوية بقيد مستقل عند الاسترداد.",
+      "يثبت كل قيد المؤسسة والمستفيد وسياسة الرسوم والعملة وقت العملية، وتختبر تسوية مؤسستين بالعملة نفسها دون خلط."
     ],
     "objective": "دفتر قيود المحفظة ورسم المنصة"
   },
   "formatVersion": 4,
   "id": "task-b-wallet-ledger",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
   "properties": {
     "kind": "foundation",
     "owner": "backend",
@@ -22,8 +23,10 @@
     ],
     "dependsOn": [
       "urn:ontolink:project:sulhapp/contract-api-v1",
+      "urn:ontolink:project:sulhapp/contract-tenant-finance",
       "urn:ontolink:project:sulhapp/contract-wallet",
       "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-wallet-ledger",
       "urn:ontolink:project:sulhapp/task-db-events",
       "urn:ontolink:project:sulhapp/task-db-vault",
@@ -31,9 +34,11 @@
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/req-tenant-finance",
       "urn:ontolink:project:sulhapp/req-wallet-ledger"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,10 +48,13 @@
     },
     {
       "id": "req-wallet-ledger"
+    },
+    {
+      "id": "req-tenant-finance"
     }
   ],
-  "revision": 253,
+  "revision": 281,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:40:51.296151+00:00",
+  "updatedAt": "2026-12-02T08:02:03.157865+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-wallet-ledger"
 }
