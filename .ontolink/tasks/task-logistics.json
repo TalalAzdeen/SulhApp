@@ -47,13 +47,13 @@
       "id": "req-geo"
     }
   ],
-  "revision": 450,
+  "revision": 490,
   "risks": [
     {
       "id": "gap-scheduling"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.231038+00:00",
+  "updatedAt": "2026-12-02T17:44:36.139005+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-logistics"
 }

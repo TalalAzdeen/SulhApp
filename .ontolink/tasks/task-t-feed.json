@@ -50,8 +50,8 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 447,
+  "revision": 493,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.055380+00:00",
+  "updatedAt": "2026-12-02T17:44:36.324845+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

@@ -49,7 +49,7 @@
       "id": "req-payment"
     }
   ],
-  "revision": 446,
+  "revision": 489,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -60,9 +60,14 @@
       "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    },
+    {
+      "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-session-lifecycle-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:25.982660+00:00",
+  "updatedAt": "2026-12-02T17:44:36.024148+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-extras"
 }

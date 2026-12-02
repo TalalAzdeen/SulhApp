@@ -49,15 +49,20 @@
       "id": "req-service-request"
     }
   ],
-  "revision": 386,
+  "revision": 483,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-session-lifecycle-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:26.055039+00:00",
+  "updatedAt": "2026-12-02T17:44:35.596823+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-quote"
 }

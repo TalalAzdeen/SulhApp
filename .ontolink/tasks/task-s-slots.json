@@ -42,8 +42,8 @@
       "id": "req-geo"
     }
   ],
-  "revision": 445,
+  "revision": 488,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:25.905443+00:00",
+  "updatedAt": "2026-12-02T17:44:35.956472+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-slots"
 }

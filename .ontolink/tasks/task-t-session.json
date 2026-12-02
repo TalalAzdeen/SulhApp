@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-session",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يفتح انطلاق الفني المسند جلسة واحدة تنتهي بعد ساعتين كحد أقصى. اختُبر إغلاق الجلسة عند الوصول أو الإلغاء أو نقل الإسناد، ورفض نقطة لاحقة من الجلسة المغلقة.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "إدارة جلسة تتبع مرتبطة بالإسناد"
   },
   "relationships": {
@@ -32,6 +32,7 @@
       "urn:ontolink:project:sulhapp/req-location-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/service-order-tracking-lifecycle",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +44,15 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 447,
+  "revision": 493,
+  "testResults": [
+    {
+      "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-session-lifecycle-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.056987+00:00",
+  "updatedAt": "2026-12-02T17:44:36.326246+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-session"
 }

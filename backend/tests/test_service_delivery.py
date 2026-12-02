@@ -284,8 +284,8 @@ class ServiceDeliveryTests(unittest.TestCase):
         moving=self.call("POST",f"/v1/orders/{order_id}/transitions",third,200,
                          {"expected_version":assigned["version"],"status":"en_route"})
         session=self.execute("""
-            INSERT INTO tracking_sessions (organization_id,assignment_id,expires_at)
-            SELECT organization_id,id,now()+interval '1 hour' FROM technician_assignments WHERE offer_id=%s RETURNING id
+            SELECT s.id FROM tracking_sessions s JOIN technician_assignments a ON a.id=s.assignment_id
+            WHERE a.offer_id=%s AND s.ended_at IS NULL
         """,(accepted,))["id"]
         proposal = self.call("POST",f"/v1/organizations/{other}/orders/{order_id}/provider-offers",self.customer,201,
                              {"service_id":str(other_svc)})["id"]
@@ -302,6 +302,35 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.assertEqual(self.execute("""
             SELECT count(*) FROM order_events WHERE order_id=%s AND reason='transfer'
         """,(order_id,))["count"],1)
+
+    def test_order_departure_opens_one_tracking_session_until_arrival_or_cancellation(self):
+        org, owner, service, area = self.organization("tracking-lifecycle")
+        technician, membership = self.technician(org, owner, service, area, 24.71)
+        for outcome in ("arrived", "cancelled"):
+            with self.subTest(outcome=outcome):
+                order = self.make_order(f"tracking-{outcome}", self.make_quote(org, service)["id"])
+                offer = self.offer(order["id"], owner, membership)
+                assigned = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+                query = """
+                    SELECT s.id,s.ended_at,s.expires_at>s.started_at AS bounded
+                    FROM tracking_sessions s JOIN technician_assignments a ON a.id=s.assignment_id
+                    WHERE a.offer_id=%s AND s.organization_id=%s
+                """
+                self.assertIsNone(self.execute(query, (offer, org)))
+                transitions = f"/v1/orders/{order['id']}/transitions"
+                departure = {"status": "en_route", "expected_version": assigned["version"]}
+                self.call("POST", transitions, self.customer, 409, departure)
+                moving = self.call("POST", transitions, technician, 200, departure)
+                session = self.execute(query, (offer, org))
+                self.assertIsNone(session["ended_at"])
+                self.assertTrue(session["bounded"])
+                self.call("POST", transitions, technician, 409, departure)
+                self.assertEqual(self.execute(query, (offer, org))["id"], session["id"])
+                self.call("POST", transitions, technician if outcome=="arrived" else self.customer, 200,
+                          {"status": outcome, "expected_version": moving["version"]})
+                self.assertIsNotNone(self.execute(query, (offer, org))["ended_at"])
+                self.assertFalse(self.execute("SELECT save_latest_location(%s,1,now(),24.7,46.7,10) AS written",
+                                              (session["id"],))["written"])
 
     def test_cancellation_race_and_account_order_pagination(self):
         org, owner, service, area = self.organization("race")

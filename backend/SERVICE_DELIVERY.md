@@ -22,6 +22,10 @@ The earlier contract remains a regression check for the API foundation.
   Assigning a provider establishes the engagement and a visit. The operations
   account can offer that visit to an eligible technician. Clients receive HTTP
   409 for conflicting, expired, or stale-version actions.
+- When the assigned technician starts the trip, the order transition opens
+  one tracking session for the assignment, with a two-hour expiry. Arrival,
+  cancellation or reassignment closes the session. Opening a session stores
+  no coordinates.
 - A transfer uses a target provider's authorization and the customer's
   confirmation. An internal requeue uses operations authorization. Closing the
   old assignment and tracking sessions, applying changes to the order, and

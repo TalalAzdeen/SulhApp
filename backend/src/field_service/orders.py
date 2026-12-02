@@ -470,6 +470,17 @@ def order_router(settings):
         if status in {"completed","cancelled"}:
             close_assignments(db,order)
             _cancel_provider_offers(db,order)
+        elif status=="en_route":
+            db.execute("""
+                INSERT INTO tracking_sessions (organization_id,assignment_id,expires_at)
+                SELECT a.organization_id,a.id,now()+interval '2 hours'
+                FROM technician_assignments a
+                JOIN visits v ON v.id=a.visit_id
+                JOIN memberships m ON m.id=a.membership_id
+                WHERE v.engagement_id=%s AND a.ended_at IS NULL
+                    AND m.user_id=%s AND m.state='active' AND m.role_key='technician'
+                ON CONFLICT (assignment_id) WHERE ended_at IS NULL DO NOTHING
+            """, (engagement["id"],actor))
         elif status=="arrived":
             db.execute("""
                 UPDATE tracking_sessions s SET ended_at=now()

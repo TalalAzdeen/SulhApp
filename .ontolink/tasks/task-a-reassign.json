@@ -57,7 +57,7 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 447,
+  "revision": 490,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
@@ -68,9 +68,14 @@
       "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    },
+    {
+      "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-session-lifecycle-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.049620+00:00",
+  "updatedAt": "2026-12-02T17:44:36.135615+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-reassign"
 }
