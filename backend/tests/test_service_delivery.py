@@ -297,6 +297,10 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.assertEqual(transferred["reference"],order["reference"])
         self.assertEqual(transferred["organization_id"],other)
         self.assertFalse(self.execute("SELECT save_latest_location(%s,2,now(),24.7,46.7,10) AS written",(session,))["written"])
+        self.call("POST", f"/v1/orders/{order_id}/tracking/{session}/points", third, 404, {
+            "sequence": 2, "captured_at": datetime.now(timezone.utc).isoformat(),
+            "latitude": 24.7, "longitude": 46.7, "accuracy_meters": 10,
+        })
         self.call("GET",f"/v1/orders/{order_id}/events",third,404)
         self.call("GET",f"/v1/orders/{order_id}",owner,404)
         self.assertEqual(self.execute("""
@@ -331,6 +335,38 @@ class ServiceDeliveryTests(unittest.TestCase):
                 self.assertIsNotNone(self.execute(query, (offer, org))["ended_at"])
                 self.assertFalse(self.execute("SELECT save_latest_location(%s,1,now(),24.7,46.7,10) AS written",
                                               (session["id"],))["written"])
+
+    def test_tracking_point_requires_active_assignment_and_retries_do_not_move_it(self):
+        org, owner, service, area = self.organization("point-ingest")
+        technician, membership = self.technician(org, owner, service, area, 24.71)
+        order = self.make_order("latest-point", self.make_quote(org, service)["id"])
+        offer = self.offer(order["id"], owner, membership)
+        assigned = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        self.call("POST", f"/v1/orders/{order['id']}/transitions", technician, 200,
+                  {"status": "en_route", "expected_version": assigned["version"]})
+        session = self.execute("""
+            SELECT s.id,s.started_at FROM tracking_sessions s
+            JOIN technician_assignments a ON a.id=s.assignment_id WHERE a.offer_id=%s
+        """, (offer,))
+        route = f"/v1/orders/{order['id']}/tracking/{session['id']}/points"
+        now = self.execute("SELECT clock_timestamp() AS captured")["captured"]
+        point = {"sequence": 1, "captured_at": now.isoformat(), "latitude": 24.7,
+                 "longitude": 46.7, "accuracy_meters": 10}
+        for actor in (self.customer, owner):
+            self.call("POST", route, actor, 404, point)
+        self.call("POST", route, technician, 422, {**point, "captured_at": "2027-01-01T00:00:00"})
+        for invalid in (session["started_at"] - timedelta(seconds=1), now + timedelta(hours=1)):
+            self.call("POST", route, technician, 409, {**point, "captured_at": invalid.isoformat()})
+        self.call("POST", route, technician, 204, point)
+        query = "SELECT sequence,latitude,received_at FROM latest_locations WHERE session_id=%s"
+        first = self.execute(query, (session["id"],))
+        self.call("POST", route, technician, 204, point)
+        self.call("POST", route, technician, 409, {**point, "latitude": 24.72})
+        self.call("POST", route, technician, 409, {**point, "sequence": 0})
+        self.assertEqual(self.execute(query, (session["id"],)), first)
+        self.call("POST", route, technician, 204, {**point, "sequence": 2, "latitude": 24.72})
+        latest = self.execute(query, (session["id"],))
+        self.assertEqual((latest["sequence"], latest["latitude"]), (2, 24.72))
 
     def test_cancellation_race_and_account_order_pagination(self):
         org, owner, service, area = self.organization("race")

@@ -61,7 +61,7 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 356,
+  "revision": 497,
   "risks": [
     {
       "id": "gap-identity"
@@ -72,9 +72,14 @@
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:23.843465+00:00",
+  "updatedAt": "2026-12-02T17:49:10.414838+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

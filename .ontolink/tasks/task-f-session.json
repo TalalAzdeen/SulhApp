@@ -50,8 +50,8 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 450,
+  "revision": 510,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.230464+00:00",
+  "updatedAt": "2026-12-02T17:49:11.487176+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-session"
 }

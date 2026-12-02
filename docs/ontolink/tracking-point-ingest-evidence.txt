@@ -1,0 +1,17 @@
+SulhApp tracking point ingestion verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 29 tests passed against isolated PostgreSQL and Keycloak.
+
+The assigned technician supplied a timestamp with a time zone, sequence,
+coordinates and accuracy to the active tracking session. The endpoint stored
+the point and returned an empty HTTP 204 response. An exact retry preserved
+the coordinates, sequence and recorded receipt time. A newer sequence was
+accepted. An older sequence, a conflicting repeat, a time before the session
+and a future time returned HTTP 409. A naive time returned HTTP 422.
+
+Customer and organization sessions could not post a technician point. An
+old technician was rejected after transferring the order to another provider.
+The local OpenAPI contract includes the new endpoint and passed its snapshot
+test. The test sends synthetic points to the local API and does not exercise a
+physical location sensor.

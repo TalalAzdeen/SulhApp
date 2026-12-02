@@ -43,8 +43,8 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 488,
+  "revision": 512,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:44:35.955943+00:00",
+  "updatedAt": "2026-12-02T17:49:11.637161+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-notify"
 }

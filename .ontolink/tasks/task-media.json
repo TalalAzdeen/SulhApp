@@ -47,13 +47,13 @@
       "id": "req-photos"
     }
   ],
-  "revision": 435,
+  "revision": 501,
   "risks": [
     {
       "id": "gap-media"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:25.162652+00:00",
+  "updatedAt": "2026-12-02T17:49:10.850110+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

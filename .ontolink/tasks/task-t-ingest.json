@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-ingest",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "اجتاز مسار إدخال موقع تجريبي التحقق من الإسناد وتوقيت العينة والتسلسل. حافظ التكرار المطابق على آخر نقطة، ورُفض الفني السابق بعد نقل الطلب.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "قبول نقاط الموقع والتحقق من الصلاحية"
   },
   "relationships": {
@@ -31,6 +31,7 @@
       "urn:ontolink:project:sulhapp/req-offline-tracking"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/service-order-tracking-ingest",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +43,15 @@
       "id": "req-offline-tracking"
     }
   ],
-  "revision": 493,
+  "revision": 518,
+  "testResults": [
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:44:36.325286+00:00",
+  "updatedAt": "2026-12-02T17:49:12.023830+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-ingest"
 }

@@ -26,13 +26,18 @@ The earlier contract remains a regression check for the API foundation.
   one tracking session for the assignment, with a two-hour expiry. Arrival,
   cancellation or reassignment closes the session. Opening a session stores
   no coordinates.
+- The assigned technician can send an authorized point during that trip via
+  `POST /v1/orders/{order}/tracking/{session}/points`. Send a timestamp with a
+  time zone, an increasing sequence, coordinates and accuracy. An exact retry
+  returns HTTP 204 without altering the stored point. A stale or conflicting
+  sample returns HTTP 409.
 - A transfer uses a target provider's authorization and the customer's
   confirmation. An internal requeue uses operations authorization. Closing the
   old assignment and tracking sessions, applying changes to the order, and
   recording the event happen in the same database transaction.
 - The authorized order event endpoint returns a bounded SSE batch. Reconnect
   with `after=<version>` to check current access and resume. Attachments return
-  metadata. Object delivery and device location ingestion have their own tasks.
+  metadata. Object delivery and mobile location sharing have their own tasks.
 - The finance read endpoint is role scoped. Payment capture, billing and
   withdrawal remain independent capabilities.
 

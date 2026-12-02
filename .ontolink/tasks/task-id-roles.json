@@ -60,7 +60,7 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 440,
+  "revision": 506,
   "testResults": [
     {
       "name": "test_memberships_reviews_shops_and_account_disable",
@@ -71,9 +71,14 @@
       "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:25.503458+00:00",
+  "updatedAt": "2026-12-02T17:49:11.221567+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-roles"
 }

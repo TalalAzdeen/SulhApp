@@ -54,8 +54,8 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 481,
+  "revision": 506,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:44:35.464586+00:00",
+  "updatedAt": "2026-12-02T17:49:11.225524+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-service-admin"
 }

@@ -58,7 +58,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 484,
+  "revision": 502,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -74,9 +74,14 @@
       "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-session-lifecycle-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:44:35.668514+00:00",
+  "updatedAt": "2026-12-02T17:49:10.939156+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

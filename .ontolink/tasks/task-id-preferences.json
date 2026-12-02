@@ -48,7 +48,7 @@
       "id": "req-settings"
     }
   ],
-  "revision": 438,
+  "revision": 504,
   "testResults": [
     {
       "name": "test_cancellation_race_and_account_order_pagination",
@@ -59,9 +59,14 @@
       "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:25.361504+00:00",
+  "updatedAt": "2026-12-02T17:49:11.085972+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-preferences"
 }

@@ -57,7 +57,7 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 450,
+  "revision": 510,
   "risks": [
     {
       "id": "gap-organization"
@@ -68,9 +68,14 @@
       "name": "اختبارات PostgreSQL وKeycloak بعد تفويض دعوة الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/dispatcher-membership-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:40:26.233670+00:00",
+  "updatedAt": "2026-12-02T17:49:11.490298+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

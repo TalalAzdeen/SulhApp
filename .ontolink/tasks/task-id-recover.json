@@ -48,15 +48,20 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 368,
+  "revision": 500,
   "testResults": [
     {
       "name": "test_email_verification_reset_and_local_session",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:24.642266+00:00",
+  "updatedAt": "2026-12-02T17:49:10.777126+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-recover"
 }
