@@ -1,0 +1,34 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مراجعة الجزء المقابل من تقرير التحليل وربطه بأدلة المصدر."
+    ],
+    "objective": "تحديد مسؤوليات الواجهة والحالة والمستودع والهوية والدفع والوسائط ومعالجة الخطأ."
+  },
+  "formatVersion": 4,
+  "id": "task-design",
+  "lastUpdate": "اكتمل التحليل وقواعد المنتج الحالية ووثقت آثار الاختيارات على المعمارية والخطة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:design",
+    "requiredKind": "contracts",
+    "status": "DONE",
+    "title": "تحديد حدود المعمارية وعقود التكامل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/task-discover"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/baseline-contracts",
+      "urn:ontolink:project:sulhapp/product-scope-contracts"
+    ]
+  },
+  "revision": 92,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.746716+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-design"
+}

@@ -1,0 +1,48 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "توثيق طريقة التحصيل المعتمدة.",
+      "تأكيد الدفع من المزود عند وجوده ومنع ازدواج أثره.",
+      "عدم إضافة اشتراكات أو ترقيات."
+    ],
+    "objective": "حسم تدفق التحصيل قبل إعلان الدفع، وتنفيذ التكامل إذا اعتُمد في النطاق."
+  },
+  "formatVersion": 4,
+  "id": "task-commerce",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "التحصيل والفواتير حسب قرار الإطلاق"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-commerce",
+      "urn:ontolink:project:sulhapp/decision-no-plans",
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-payment",
+      "urn:ontolink:project:sulhapp/task-orders"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-payment"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-payment"
+    },
+    {
+      "id": "req-no-plans"
+    }
+  ],
+  "revision": 105,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.927550+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-commerce"
+}

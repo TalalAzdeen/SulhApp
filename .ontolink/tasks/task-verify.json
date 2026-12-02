@@ -1,0 +1,46 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "اجتياز التحليل والاختبارات وبناء نسخة Android مناسبة للتجربة.",
+      "رحلة كاملة بجهازين حقيقيين، مع عزل عميل آخر ومؤسسة أخرى.",
+      "اختبار رفض إذن الموقع ودقة تقريبية وانقطاع وإلغاء وإعادة إسناد."
+    ],
+    "objective": "تشغيل اختبارات Flutter وتحقيق استمرارية الرحلة على أجهزة فعلية."
+  },
+  "formatVersion": 4,
+  "id": "task-verify",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:verify",
+    "requiredKind": "verification",
+    "status": "TODO",
+    "title": "قبول Flutter ورحلة الاختبار الميداني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-testing",
+      "urn:ontolink:project:sulhapp/task-quality"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-testing"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-testing"
+    },
+    {
+      "id": "req-production-readiness"
+    }
+  ],
+  "revision": 108,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:23.006535+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-verify"
+}

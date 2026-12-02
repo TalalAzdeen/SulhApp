@@ -1,0 +1,58 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "إسناد فعّال واحد بعد القبول المتزامن.",
+      "إعادة الإسناد تبطل إذن الفني السابق.",
+      "الموافقة مرتبطة بالبند وقيمته وتحدث مرة واحدة."
+    ],
+    "objective": "تنفيذ دورة طلب محمية، وعروض الإسناد والقبول والرفض والإلغاء والموافقات الخاصة ببنود العمل."
+  },
+  "formatVersion": 4,
+  "id": "task-orders",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إسناد الفني ودورة الطلب والموافقات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-order",
+      "urn:ontolink:project:sulhapp/contract-org-dispatch",
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-lifecycle",
+      "urn:ontolink:project:sulhapp/req-order-transitions",
+      "urn:ontolink:project:sulhapp/task-waqar"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dispatch",
+      "urn:ontolink:project:sulhapp/req-extras",
+      "urn:ontolink:project:sulhapp/req-lifecycle",
+      "urn:ontolink:project:sulhapp/req-order-transitions"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-lifecycle"
+    },
+    {
+      "id": "req-extras"
+    },
+    {
+      "id": "req-dispatch"
+    },
+    {
+      "id": "req-order-transitions"
+    }
+  ],
+  "revision": 101,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.876056+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-orders"
+}

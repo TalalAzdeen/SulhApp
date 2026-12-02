@@ -1,0 +1,58 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تحقق بجهاز فني وجهاز عميل باستخدام موقع الجهاز.",
+      "يظهر آخر وقت تحديث عند الانقطاع وتُرفض العينة القديمة أو من إسناد ملغى.",
+      "المسار ومدة الوصول من التوجيه وتظهر حالة التعذر.",
+      "رفض إذن الموقع والإلغاء والوصول وإعادة الإسناد توقف مشاركة الإسناد المعني."
+    ],
+    "objective": "اشتراك طرفي الطلب والمؤسسة المخولة بأحداث الإسناد النشط وموقع الجهاز، مع مسار ووقت تقديري."
+  },
+  "formatVersion": 4,
+  "id": "task-track",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تتبع فعلي على الخريطة ووقت الوصول"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-live-tracking",
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-route-eta",
+      "urn:ontolink:project:sulhapp/task-logistics"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-live-location",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-offline-tracking",
+      "urn:ontolink:project:sulhapp/req-route-eta"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-live-location"
+    },
+    {
+      "id": "req-route-eta"
+    },
+    {
+      "id": "req-offline-tracking"
+    },
+    {
+      "id": "req-location-privacy"
+    }
+  ],
+  "revision": 103,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.901020+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-track"
+}

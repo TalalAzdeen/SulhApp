@@ -1,0 +1,45 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "حفظ التغييرات بعد إعادة التشغيل.",
+      "تطبيق قواعد التغطية والتوفر وسلامة الأسعار والفترات."
+    ],
+    "objective": "تخزين كتالوج الخدمات وإعدادات توفر الفني دون قيود اشتراك."
+  },
+  "formatVersion": 4,
+  "id": "task-data",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إدارة الخدمات والتوفر ونطاق عمل الفني"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings",
+      "urn:ontolink:project:sulhapp/task-role-onboard"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-services",
+      "urn:ontolink:project:sulhapp/req-settings"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-settings"
+    },
+    {
+      "id": "req-services"
+    }
+  ],
+  "revision": 104,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.913149+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-data"
+}

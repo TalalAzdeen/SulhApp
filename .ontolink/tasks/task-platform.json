@@ -1,0 +1,53 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تفويض كل عملية في الخادم حسب الدور والعضوية والملكية.",
+      "محاولة الوصول لمعرّف تابع لمؤسسة أخرى مرفوضة.",
+      "استعادة الجلسة والبيانات واختبار تزامن الطلبات وإبطال الجلسة."
+    ],
+    "objective": "تثبيت هوية خادم ومستودعات تحمي موارد الحساب والمؤسسة والطلب وتستعيد حالتها."
+  },
+  "formatVersion": 4,
+  "id": "task-platform",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "بناء أساس الهوية والبيانات والصلاحيات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-data",
+      "urn:ontolink:project:sulhapp/contract-org-dispatch",
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-build"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-identity",
+      "urn:ontolink:project:sulhapp/req-persistence",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-identity"
+    },
+    {
+      "id": "req-persistence"
+    },
+    {
+      "id": "req-tenant-isolation"
+    }
+  ],
+  "revision": 97,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.821202+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-platform"
+}

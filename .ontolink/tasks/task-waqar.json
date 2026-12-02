@@ -1,0 +1,52 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "اختبار المتاح وغير المتاح وخارج التغطية.",
+      "إعادة المحاولة بعد ضغطتين تحفظ سجلًا واحدًا.",
+      "يعرض العميل والفني والمؤسسة المعرّف نفسه بحسب صلاحياتهم."
+    ],
+    "objective": "اختيار الخدمة والوجهة والتوفر وإنشاء الطلب الحقيقي برقم واحد؛ التحصيل يتبع قرار المنتج."
+  },
+  "formatVersion": 4,
+  "id": "task-waqar",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "إنشاء طلب خدمة وقار برقم موحد"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-catalog",
+      "urn:ontolink:project:sulhapp/req-purchase",
+      "urn:ontolink:project:sulhapp/req-service-request",
+      "urn:ontolink:project:sulhapp/task-role-onboard",
+      "urn:ontolink:project:sulhapp/task-routing"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-catalog",
+      "urn:ontolink:project:sulhapp/req-purchase",
+      "urn:ontolink:project:sulhapp/req-service-request"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-service-request"
+    },
+    {
+      "id": "req-catalog"
+    },
+    {
+      "id": "req-purchase"
+    }
+  ],
+  "revision": 100,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.861890+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-waqar"
+}

@@ -1,0 +1,33 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مراقبة أخطاء التطبيق والتعثر في الطلب والدفع بصورة مجمعة.",
+      "توثيق طريقة قياس واستجابة تحمي معلومات العملاء."
+    ]
+  },
+  "formatVersion": 4,
+  "id": "task-monitor",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:monitor",
+    "requiredKind": "monitoring",
+    "status": "TODO",
+    "title": "تحديد مؤشرات الاستقرار والمتابعة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-deliver"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-release"
+    ]
+  },
+  "revision": 109,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:23.019276+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-monitor"
+}

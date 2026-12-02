@@ -1,0 +1,50 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تعمل التنقلات الرئيسية وRTL وTalkBack.",
+      "لوحة الفني تعرض مؤشرات محسوبة من حالتها الفعلية.",
+      "توجد حالات تحميل وفراغ وفشل قابلة للاستخدام."
+    ],
+    "objective": "مطابقة الهوية ومسارات التنقل والأرقام واللغة وقابلية الوصول مع الحالات الجديدة."
+  },
+  "formatVersion": 4,
+  "id": "task-ux",
+  "lastUpdate": "أُدرج بعد مراجعة المصدر. نتيجة التنفيذ تضاف بعد الاختبار.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تحسين شاشات وقار العربية وحالات الواجهة"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-dashboard",
+      "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-commerce",
+      "urn:ontolink:project:sulhapp/task-comms",
+      "urn:ontolink:project:sulhapp/task-data",
+      "urn:ontolink:project:sulhapp/task-logistics",
+      "urn:ontolink:project:sulhapp/task-media"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-dashboard",
+      "urn:ontolink:project:sulhapp/req-rtl"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-rtl"
+    },
+    {
+      "id": "req-dashboard"
+    }
+  ],
+  "revision": 106,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.942974+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-ux"
+}

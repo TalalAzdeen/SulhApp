@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ol="urn:ontolink:"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <owl:ObjectProperty rdf:about="urn:ontolink:supports">
+
+    <rdfs:range rdf:resource="urn:ontolink:Artifact"/>
+  </owl:ObjectProperty>
+  <ol:Phase rdf:about="urn:ontolink:design">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ol:order>
+    <ol:requiredKind>contracts</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-architecture"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-nexus-full-stack"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-template-architecture"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:plan"/>
+  </ol:Phase>
+  <ol:Phase rdf:about="urn:ontolink:plan">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</ol:order>
+    <ol:requiredKind>plan</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-planning"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-autotaska"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-chatgpt-task-creator"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:build"/>
+  </ol:Phase>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:role">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:LikelihoodAssessment">
+
+
+  </owl:Class>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-discovery">
+    <ol:skillName>ontolink-discovery</ol:skillName>
+  </ol:Skill>
+  <ol:Skill rdf:about="urn:ontolink:skill-professional-interface-builder">
+    <ol:skillName>professional-interface-builder</ol:skillName>
+  </ol:Skill>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-implementation">
+    <ol:skillName>ontolink-implementation</ol:skillName>
+  </ol:Skill>
+  <owl:ObjectProperty rdf:about="urn:ontolink:target">
+
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:eventScope">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <ol:Phase rdf:about="urn:ontolink:monitor">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</ol:order>
+    <ol:requiredKind>monitoring</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-monitoring"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-autotaska"/>
+  </ol:Phase>
+  <owl:Class rdf:about="urn:ontolink:Warning">
+
+  </owl:Class>
+  <owl:Class rdf:about="urn:ontolink:Skill">
+
+  </owl:Class>
+  <ol:Phase rdf:about="urn:ontolink:build">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ol:order>
+    <ol:requiredKind>implementation</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-implementation"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-nexus-full-stack"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-full-stack"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-professional-interface-builder"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:verify"/>
+  </ol:Phase>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:rationale">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <ol:Phase rdf:about="urn:ontolink:deliver">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</ol:order>
+    <ol:requiredKind>handoff</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-delivery"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-project-creator"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-template-verification"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:monitor"/>
+  </ol:Phase>
+  <owl:ObjectProperty rdf:about="urn:ontolink:usesArtifact">
+
+    <rdfs:range rdf:resource="urn:ontolink:Artifact"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:nextPhase">
+    <rdfs:range rdf:resource="urn:ontolink:Phase"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:revision">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:satisfies">
+
+    <rdfs:range rdf:resource="urn:ontolink:Requirement"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:outcome">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:timeHorizon">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:createdAt">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:Evidence">
+
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="urn:ontolink:belongsTo">
+    <rdfs:range rdf:resource="urn:ontolink:Project"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:path">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:ConfidenceAssessment">
+
+    <owl:disjointWith rdf:resource="urn:ontolink:LikelihoodAssessment"/>
+
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="urn:ontolink:routesTo">
+    <rdfs:range rdf:resource="urn:ontolink:Skill"/>
+  </owl:ObjectProperty>
+  <ol:Phase rdf:about="urn:ontolink:verify">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</ol:order>
+    <ol:requiredKind>verification</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-verification"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-nexus-full-stack"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-template-verification"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:deliver"/>
+  </ol:Phase>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:externalReference">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-template-architecture">
+    <ol:skillName>template-architecture</ol:skillName>
+  </ol:Skill>
+  <ol:Skill rdf:about="urn:ontolink:skill-project-creator">
+    <ol:skillName>project-creator</ol:skillName>
+  </ol:Skill>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:owner">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-nexus-full-stack">
+    <ol:skillName>nexus-full-stack</ol:skillName>
+  </ol:Skill>
+  <owl:Class rdf:about="urn:ontolink:Phase">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:order">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-verification">
+    <ol:skillName>ontolink-verification</ol:skillName>
+  </ol:Skill>
+  <owl:ObjectProperty rdf:about="urn:ontolink:phase">
+
+    <rdfs:range rdf:resource="urn:ontolink:Phase"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:usesSkill">
+    <rdfs:range rdf:resource="urn:ontolink:Skill"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="urn:ontolink:Message">
+
+  </owl:Class>
+  <ol:Phase rdf:about="urn:ontolink:discover">
+    <ol:order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</ol:order>
+    <ol:requiredKind>requirements</ol:requiredKind>
+    <ol:routesTo rdf:resource="urn:ontolink:skill-ontolink-discovery"/>
+    <ol:usesSkill rdf:resource="urn:ontolink:skill-project-creator"/>
+    <ol:nextPhase rdf:resource="urn:ontolink:design"/>
+  </ol:Phase>
+  <owl:Class rdf:about="urn:ontolink:Actor">
+
+  </owl:Class>
+  <ol:Skill rdf:about="urn:ontolink:skill-chatgpt-task-creator">
+    <ol:skillName>chatgpt-task-creator</ol:skillName>
+  </ol:Skill>
+  <ol:Skill rdf:about="urn:ontolink:skill-full-stack">
+    <ol:skillName>full-stack</ol:skillName>
+  </ol:Skill>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-architecture">
+    <ol:skillName>ontolink-architecture</ol:skillName>
+  </ol:Skill>
+  <owl:Class rdf:about="urn:ontolink:Event">
+
+  </owl:Class>
+  <owl:Class rdf:about="urn:ontolink:Risk">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:title">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:dependsOn">
+
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="urn:ontolink:Task">
+
+  </owl:Class>
+  <owl:Class rdf:about="urn:ontolink:Blocker">
+
+  </owl:Class>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-planning">
+    <ol:skillName>ontolink-planning</ol:skillName>
+  </ol:Skill>
+  <owl:Class rdf:about="urn:ontolink:Recommendation">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:kind">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:calibrated">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:assesses">
+
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:weight">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-monitoring">
+    <ol:skillName>ontolink-monitoring</ol:skillName>
+  </ol:Skill>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:summary">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:messageStatus">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:severity">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:proofPath">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:requiredKind">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:Contract">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:targetHash">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:Requirement">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:blocking">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-autotaska">
+    <ol:skillName>autotaska</ol:skillName>
+  </ol:Skill>
+  <owl:Class rdf:about="urn:ontolink:Artifact">
+
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:value">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:skillName">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:method">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-template-verification">
+    <ol:skillName>template-verification</ol:skillName>
+  </ol:Skill>
+  <owl:ObjectProperty rdf:about="urn:ontolink:affects">
+
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:status">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="urn:ontolink:derivedFrom">
+
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="urn:ontolink:ontology">
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:basis">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:action">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:proofHash">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:contentHash">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="urn:ontolink:engineeringSkill">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="urn:ontolink:Project">
+
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="urn:ontolink:source">
+
+  </owl:ObjectProperty>
+  <ol:Skill rdf:about="urn:ontolink:skill-ontolink-delivery">
+    <ol:skillName>ontolink-delivery</ol:skillName>
+  </ol:Skill>
+  <owl:Class rdf:about="urn:ontolink:Decision">
+
+  </owl:Class>
+</rdf:RDF>

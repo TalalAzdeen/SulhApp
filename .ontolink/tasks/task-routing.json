@@ -1,0 +1,40 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "المعرّف مطلوب في كل مسار.",
+      "الطلب الغائب أو غير المصرح به لا يفتح طلبًا بديلًا."
+    ],
+    "objective": "إظهار الطلب نفسه من القائمة وسجل العميل ورابط الإشعار."
+  },
+  "formatVersion": 4,
+  "id": "task-routing",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "نقل التنقل وتحديد الطلب إلى Flutter"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-routing",
+      "urn:ontolink:project:sulhapp/task-platform"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-routing"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-routing"
+    }
+  ],
+  "revision": 99,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.849351+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-routing"
+}

@@ -1,0 +1,52 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مسار موثق لكل دور.",
+      "المؤسسة تدعو وتوقف عضوية الفني باستقلال عن مؤسسات أخرى.",
+      "لا يعطى مستخدم التوزيع صلاحيات المالك تلقائيًا."
+    ],
+    "objective": "توثيق الحسابات الثلاثة واستكمال أهلية الفني وعضويات وموظفي المؤسسة."
+  },
+  "formatVersion": 4,
+  "id": "task-role-onboard",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "تسجيل العميل والفني والمؤسسة وإدارة العضويات"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-org-dispatch",
+      "urn:ontolink:project:sulhapp/req-role-client",
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/req-role-tech",
+      "urn:ontolink:project:sulhapp/task-platform"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-role-client",
+      "urn:ontolink:project:sulhapp/req-role-org",
+      "urn:ontolink:project:sulhapp/req-role-tech"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-role-client"
+    },
+    {
+      "id": "req-role-tech"
+    },
+    {
+      "id": "req-role-org"
+    }
+  ],
+  "revision": 98,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.835380+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
+}

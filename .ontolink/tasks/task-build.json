@@ -1,0 +1,61 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "تشغيل التطبيق وعرض واجهة عربية باتجاه RTL.",
+      "تتاح مسارات الأدوار الثلاثة دون شاشة اشتراك أو ترقية.",
+      "اجتياز تحليل Dart واختبار الإطلاق وتوثيق بناء Android."
+    ],
+    "objective": "تهيئة تطبيق Flutter عربي أساسه مسارات أدوار العميل والفني والمؤسسة."
+  },
+  "formatVersion": 4,
+  "id": "task-build",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "READY",
+    "title": "تأسيس Flutter والواجهة العربية"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/decision-flutter",
+      "urn:ontolink:project:sulhapp/decision-no-plans",
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-flutter",
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-rtl",
+      "urn:ontolink:project:sulhapp/task-plan"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-build",
+      "urn:ontolink:project:sulhapp/req-flutter",
+      "urn:ontolink:project:sulhapp/req-no-plans",
+      "urn:ontolink:project:sulhapp/req-rtl"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/product-scope-plan"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-flutter"
+    },
+    {
+      "id": "req-no-plans"
+    },
+    {
+      "id": "req-rtl"
+    },
+    {
+      "id": "req-build"
+    }
+  ],
+  "revision": 96,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.801687+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-build"
+}

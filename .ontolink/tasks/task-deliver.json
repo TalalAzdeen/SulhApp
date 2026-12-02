@@ -1,0 +1,45 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "أدلة إصدار ومراجعة تشغيل واستعادة.",
+      "توقيع وإطلاق وفق موافقة صاحب الحساب."
+    ],
+    "objective": "تسليم موثق وإطلاق تجريبي عند توفر الحسابات والتصريح."
+  },
+  "formatVersion": 4,
+  "id": "task-deliver",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:deliver",
+    "requiredKind": "handoff",
+    "status": "TODO",
+    "title": "تجهيز بيئة تجريبية وتسليم التطبيق"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release",
+      "urn:ontolink:project:sulhapp/task-verify"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-production-readiness",
+      "urn:ontolink:project:sulhapp/req-release"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-release"
+    },
+    {
+      "id": "req-production-readiness"
+    }
+  ],
+  "revision": 109,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:23.018973+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-deliver"
+}

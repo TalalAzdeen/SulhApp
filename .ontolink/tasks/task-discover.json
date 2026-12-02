@@ -1,0 +1,31 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "مراجعة الجزء المقابل من تقرير التحليل وربطه بأدلة المصدر."
+    ],
+    "objective": "مراجعة المصدر القائم والواجهات والاختبارات وفصل حالات الاستخدام المثبتة عن المحاكاة والتكاملات المطلوبة."
+  },
+  "formatVersion": 4,
+  "id": "task-discover",
+  "lastUpdate": "اكتمل التحليل وقواعد المنتج الحالية ووثقت آثار الاختيارات على المعمارية والخطة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:discover",
+    "requiredKind": "requirements",
+    "status": "DONE",
+    "title": "تحليل مستودع SulhApp وحصر متطلبات وقار"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/baseline-requirements",
+      "urn:ontolink:project:sulhapp/product-scope-requirements"
+    ]
+  },
+  "revision": 89,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.705592+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-discover"
+}

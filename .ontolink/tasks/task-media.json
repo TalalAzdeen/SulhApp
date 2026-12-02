@@ -1,0 +1,47 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "الرفع الاختياري والحالات معروضة بوضوح.",
+      "الملف متاح فقط للأدوار المصرح بها.",
+      "لا يمنح التطبيق اعتمادًا تلقائيًا على بيانات حقيقية."
+    ],
+    "objective": "مسار آمن للصور والملفات والتحقق مع مراجعة وصلاحية حذف واسترجاع."
+  },
+  "formatVersion": 4,
+  "id": "task-media",
+  "lastUpdate": "موجه إلى Flutter بحسب تحويل المشروع؛ يُراجع مسار Kotlin الأصل أثناء التنفيذ.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "نقل توثيق الوسائط وملفات التحقق إلى Flutter"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-privacy",
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-verification",
+      "urn:ontolink:project:sulhapp/task-platform"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-photos",
+      "urn:ontolink:project:sulhapp/req-verification"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-verification"
+    },
+    {
+      "id": "req-photos"
+    }
+  ],
+  "revision": 97,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.820534+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-media"
+}

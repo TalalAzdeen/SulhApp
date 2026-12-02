@@ -1,0 +1,8 @@
+SulhApp repository baseline review
+Revision: 1c0d89b5c3f47673aaa5d9ba837f31882167f781
+Inventory: 58 tracked paths, 21 main Kotlin files, 3 test files.
+Coverage: 24 unique requirements; each has source, scope, acceptance criteria and a task.
+Discovery: verified module, resources, app entry point, ViewModel, screen paths, build files and tests against the git tree.
+Architecture: mapped observed boundaries to navigation, order state, repositories, authorization, payments and media contracts.
+Planning: every requirement maps to one owning task; build bootstrap precedes local order/purchase fixes, then production integration and verification.
+Evidence scope: source audit, traceability review and dependency plan. Android build and runtime behavior require separate validation.

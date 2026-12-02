@@ -1,0 +1,53 @@
+{
+  "description": {
+    "acceptanceCriteria": [
+      "اختبار محاولات الوصول خارج النطاق.",
+      "إبطال قناة التتبع عند نهاية الرحلة.",
+      "حجب الأسرار والبيانات الشخصية عن الحزمة وسجلات التشخيص."
+    ],
+    "objective": "تحقق من الصلاحيات وعزل المؤسسات ودورة احتفاظ الموقع وسلامة السجلات."
+  },
+  "formatVersion": 4,
+  "id": "task-quality",
+  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "properties": {
+    "owner": "engineering",
+    "phase": "urn:ontolink:build",
+    "requiredKind": "implementation",
+    "status": "TODO",
+    "title": "خصوصية الموقع والوثائق وجودة التشغيل"
+  },
+  "relationships": {
+    "belongsTo": [
+      "urn:ontolink:project:sulhapp"
+    ],
+    "dependsOn": [
+      "urn:ontolink:project:sulhapp/contract-privacy",
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation",
+      "urn:ontolink:project:sulhapp/task-track",
+      "urn:ontolink:project:sulhapp/task-ux"
+    ],
+    "satisfies": [
+      "urn:ontolink:project:sulhapp/req-location-privacy",
+      "urn:ontolink:project:sulhapp/req-privacy",
+      "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-privacy"
+    },
+    {
+      "id": "req-location-privacy"
+    },
+    {
+      "id": "req-tenant-isolation"
+    }
+  ],
+  "revision": 107,
+  "type": "Task",
+  "updatedAt": "2026-12-02T07:05:22.986306+00:00",
+  "uri": "urn:ontolink:project:sulhapp/task-quality"
+}

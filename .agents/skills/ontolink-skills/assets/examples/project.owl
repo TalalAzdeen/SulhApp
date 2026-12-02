@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:ol="urn:ontolink:" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <ol:Project rdf:about="urn:ontolink:project:example">
+    <ol:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</ol:revision>
+    <ol:title>Illustrative project; no application work verified</ol:title>
+  </ol:Project>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-build">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-plan" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:build" />
+    <ol:requiredKind>implementation</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Build project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-deliver">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-verify" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:deliver" />
+    <ol:requiredKind>handoff</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Deliver project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-design">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-discover" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:design" />
+    <ol:requiredKind>contracts</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Design project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-discover">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:discover" />
+    <ol:requiredKind>requirements</ol:requiredKind>
+    <ol:status>READY</ol:status>
+    <ol:title>Discover project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-monitor">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-deliver" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:monitor" />
+    <ol:requiredKind>monitoring</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Monitor project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-plan">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-design" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:plan" />
+    <ol:requiredKind>plan</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Plan project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+  <ol:Task rdf:about="urn:ontolink:project:example/task-verify">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:example" />
+    <ol:dependsOn rdf:resource="urn:ontolink:project:example/task-build" />
+    <ol:owner>coordinator</ol:owner>
+    <ol:phase rdf:resource="urn:ontolink:verify" />
+    <ol:requiredKind>verification</ol:requiredKind>
+    <ol:status>TODO</ol:status>
+    <ol:title>Verify project work</ol:title>
+    <ol:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</ol:weight>
+  </ol:Task>
+</rdf:RDF>
