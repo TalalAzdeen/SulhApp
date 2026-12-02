@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-t-ingest",
-  "lastUpdate": "اجتاز مسار إدخال موقع تجريبي التحقق من الإسناد وتوقيت العينة والتسلسل. حافظ التكرار المطابق على آخر نقطة، ورُفض الفني السابق بعد نقل الطلب.",
+  "lastUpdate": "يسترجع الفني المسند الجلسة الفعّالة وآخر رقم تسلسلي عبر API، ثم يستطيع إرسال نقطة. اختُبر استئناف التسلسل وعزل العميل والمؤسسة ورفض الفني السابق والعينة المتأخرة.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
@@ -43,15 +43,20 @@
       "id": "req-offline-tracking"
     }
   ],
-  "revision": 518,
+  "revision": 521,
   "testResults": [
     {
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "استكشاف جلسة الفني واستعادة آخر تسلسل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-session-discovery-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:12.023830+00:00",
+  "updatedAt": "2026-12-02T17:51:25.587274+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-ingest"
 }

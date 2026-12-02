@@ -26,7 +26,9 @@ The earlier contract remains a regression check for the API foundation.
   one tracking session for the assignment, with a two-hour expiry. Arrival,
   cancellation or reassignment closes the session. Opening a session stores
   no coordinates.
-- The assigned technician can send an authorized point during that trip via
+- The assigned technician can resume a trip via `GET /v1/orders/{order}/tracking`,
+  which returns the current session and last accepted sequence without coordinates.
+  The technician can send an authorized point during that trip via
   `POST /v1/orders/{order}/tracking/{session}/points`. Send a timestamp with a
   time zone, an increasing sequence, coordinates and accuracy. An exact retry
   returns HTTP 204 without altering the stored point. A stale or conflicting

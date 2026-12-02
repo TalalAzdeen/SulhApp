@@ -348,11 +348,15 @@ class ServiceDeliveryTests(unittest.TestCase):
             SELECT s.id,s.started_at FROM tracking_sessions s
             JOIN technician_assignments a ON a.id=s.assignment_id WHERE a.offer_id=%s
         """, (offer,))
-        route = f"/v1/orders/{order['id']}/tracking/{session['id']}/points"
+        active_route = f"/v1/orders/{order['id']}/tracking"
+        visible_session = self.call("GET", active_route, technician, 200)
+        self.assertEqual(visible_session, {"session_id": str(session["id"]), "last_sequence": None})
+        route = f"{active_route}/{visible_session['session_id']}/points"
         now = self.execute("SELECT clock_timestamp() AS captured")["captured"]
         point = {"sequence": 1, "captured_at": now.isoformat(), "latitude": 24.7,
                  "longitude": 46.7, "accuracy_meters": 10}
         for actor in (self.customer, owner):
+            self.call("GET", active_route, actor, 404)
             self.call("POST", route, actor, 404, point)
         self.call("POST", route, technician, 422, {**point, "captured_at": "2027-01-01T00:00:00"})
         for invalid in (session["started_at"] - timedelta(seconds=1), now + timedelta(hours=1)):
@@ -367,6 +371,8 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.call("POST", route, technician, 204, {**point, "sequence": 2, "latitude": 24.72})
         latest = self.execute(query, (session["id"],))
         self.assertEqual((latest["sequence"], latest["latitude"]), (2, 24.72))
+        self.assertEqual(self.call("GET", active_route, technician, 200),
+                         {"session_id": str(session["id"]), "last_sequence": 2})
 
     def test_cancellation_race_and_account_order_pagination(self):
         org, owner, service, area = self.organization("race")

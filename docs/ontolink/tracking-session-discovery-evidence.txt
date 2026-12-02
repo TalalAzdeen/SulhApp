@@ -1,0 +1,9 @@
+SulhApp active trip session discovery verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 29 tests passed against isolated PostgreSQL and Keycloak.
+The assigned technician discovered the current session through the API before
+sending the first sample. After a successful later sample the API returned the
+same session and the latest sequence. Neither response included coordinates.
+The customer and the owner received HTTP 404 from discovery and ingestion.
+The OpenAPI snapshot and previous lifecycle and ingestion tests passed.
