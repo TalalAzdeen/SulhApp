@@ -43,8 +43,8 @@
       "id": "req-dashboard"
     }
   ],
-  "revision": 106,
+  "revision": 140,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.942974+00:00",
+  "updatedAt": "2026-12-02T07:30:59.797123+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-ux"
 }

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rdf:RDF xmlns:ol="urn:ontolink:" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <ol:Project rdf:about="urn:ontolink:project:sulhapp">
-    <ol:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">109</ol:revision>
+    <ol:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">142</ol:revision>
     <ol:title>SulhApp</ol:title>
   </ol:Project>
   <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/baseline-contracts">
@@ -81,6 +81,25 @@
     <ol:supports rdf:resource="urn:ontolink:project:sulhapp/baseline-requirements" />
     <ol:targetHash>55392a9924613426522daa01563081e5f8b40c3600afa79bb0ed0dcd059365f8</ol:targetHash>
   </ol:Evidence>
+  <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/code-audit">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:contentHash>98f23775496d81365b86a2dc99a3b76b02b8c0f68d9337e8cd7b070092f215d7</ol:contentHash>
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.277043+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/product-scope-requirements" />
+    <ol:externalReference>09976bf3f8d314b3b342f5729ce90effd43725ca</ol:externalReference>
+    <ol:kind>source-audit</ol:kind>
+    <ol:path>docs/ontolink/waqar-code-audit-ar.md</ol:path>
+    <ol:status>CURRENT</ol:status>
+  </ol:Artifact>
+  <ol:Evidence rdf:about="urn:ontolink:project:sulhapp/code-audit-proof">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.288496+00:00</ol:createdAt>
+    <ol:outcome>PASS</ol:outcome>
+    <ol:proofHash>28c4134072ad1b79591c7cf88d58d5db8155a1519bf51246ae30ba48d9224326</ol:proofHash>
+    <ol:proofPath>docs/ontolink/code-audit-source-check.txt</ol:proofPath>
+    <ol:supports rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:targetHash>98f23775496d81365b86a2dc99a3b76b02b8c0f68d9337e8cd7b070092f215d7</ol:targetHash>
+  </ol:Evidence>
   <ol:Contract rdf:about="urn:ontolink:project:sulhapp/contract-commerce">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
     <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T06:57:49.000019+00:00</ol:createdAt>
@@ -159,6 +178,182 @@
     <ol:path>docs/ontolink/flutter-migration-ar.md</ol:path>
     <ol:status>CURRENT</ol:status>
   </ol:Artifact>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-catalog">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-waqar" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.397376+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-catalog" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>تسقط الشاشة إلى أول مركز أو باقة من القائمة العامة عند خلو نتيجة القطاع. استخدام first يعرّض المسار لخروج عند خلو القائمة كلها.</ol:summary>
+    <ol:title>بدائل كتالوج خارج القطاع</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-duplicate-order">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-waqar" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.378689+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-service-request" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>واجهة الشراء تولّد رقمًا للتأكيد، ثم يولّد ViewModel رقمًا مستقلًا للسجل. وسيلة الدفع المحددة في الواجهة غائبة عن رد النداء.</ol:summary>
+    <ol:title>هوية شراء مزدوجة</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-flutter">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-build" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.300465+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-flutter" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>المستودع يضم Android Kotlin وCompose. تغيب نقطة دخول Dart وملفات pubspec ومنصات Flutter.</ol:summary>
+    <ol:title>غياب مشروع Flutter</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-identity">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-platform" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.324573+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-identity" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>الواجهة تعرض أدوارًا تجريبية، والحالة تبدأ في الذاكرة عند إنشاء ViewModel. لم تظهر في الشجرة خدمة خلفية أو طبقة تخزين منفذة أو عضويات مؤسسة.</ol:summary>
+    <ol:title>غياب الهوية واستدامة البيانات</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-lifecycle">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-orders" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.414894+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-order-transitions" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>الدوال تغيّر حالة الطلب بحسب المعرّف من دون تحقق من الحالة السابقة أو الدور. طلب العمل الإضافي يُعتمد تلقائيًا بعد مهلة، ومسار العميل يختار أول بند.</ol:summary>
+    <ol:title>انتقالات محلية وموافقة تلقائية</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-live-map">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-track" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.446716+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-live-location" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>المكوّن يرسم خريطة Canvas من عناصر الواجهة؛ الصلاحيات الحالية للإنترنت والاهتزاز. لم يوجد اتصال بمصدر موقع أو قناة أحداث أو مزود مسار في ملفات التطبيق.</ol:summary>
+    <ol:title>الخريطة محاكاة</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-media">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-media" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.480073+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-verification" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>رفع الوثيقة ينشئ اسم ملف، والتحقق يتحول إلى VERIFIED بعد تأخير. إضافة صور العمل تحفظ اسمًا مولدًا في القائمة.</ol:summary>
+    <ol:title>الوثائق والصور أسماء تجريبية</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-messages">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-comms" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.498625+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-support" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>المحادثة تضاف إلى قائمة عامة في ViewModel ويولّد التطبيق رد العميل. رد نداء التقييم يغلق الشاشة، والتحصيل يعيّن تقييمًا جاهزًا.</ol:summary>
+    <ol:title>المحادثة والتقييم بلا سجل مستقل</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-organization">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-role-onboard" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.343213+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-role-org" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>المراكز سجلات كتالوج، ولا تظهر شاشة مؤسسة تُدير العضويات أو إسناد الطلبات بصلاحية محفوظة.</ol:summary>
+    <ol:title>حساب المؤسسة والإسناد المؤسسي غائبان</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-payment">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-commerce" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.431745+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-payment" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>collectPayment تضبط PAID وتزيد العداد دون تحقق من اكتمال الطلب أو التحصيل السابق. الطلب الغائب يزيد العداد أيضًا، وإشعار الفاتورة يصدر محليًا.</ol:summary>
+    <ol:title>تحصيل متكرر وتأكيد فاتورة محلي</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-plans">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-build" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.529770+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-no-plans" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>PlansScreen تعرض الخطط وحدود الطلبات والصور، والمدخل يوجّه إلى شاشة المقارنة.</ol:summary>
+    <ol:title>الاشتراكات ما تزال في مسارات المصدر المرجعي</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-privacy">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-quality" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.549476+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-privacy" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>نسخة Android تفعّل النسخ الاحتياطي وتستخدم قواعد نموذجية بلا استثناءات مفعّلة. هذه فجوة تصميم للبيانات المستقبلية في Flutter.</ol:summary>
+    <ol:title>سياسة النسخ الاحتياطي تحتاج تعريفًا</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-scheduling">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-logistics" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.462753+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-appointments" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>AppointmentsScreen مستوردة في المدخل ولا يناديها التوجيه. المتابعة تحفظ عبارة نسبية في الذاكرة وتهيئ علم التذكير؛ لم تظهر مهمة جدولة تُرسل الحدث.</ol:summary>
+    <ol:title>المواعيد غير موصولة والتنبيه وصف محلي</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-service-input">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-data" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.513712+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-services" />
+    <ol:kind>P1</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>إضافة الخدمة تستبدل القيم غير القابلة للتحويل بـ90 ريالًا و30 دقيقة، وطبقة الحالة تضيف المدخلات مباشرة.</ol:summary>
+    <ol:title>مدخلات سعر ومدة قابلة للاستبدال الصامت</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-verification">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-verify" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.566995+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-ci-gate" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>Wrapper غائب وتوقيع Debug يشير إلى ملف غير متتبع. الاختبارات الثلاثة قوالب، وفي Robolectric اسم قديم يخالف المورد. لا يظهر تعريف CI في الشجرة.</ol:summary>
+    <ol:title>بناء واختبارات إصدار غير قابلة للإثبات حاليًا</ol:title>
+  </ol:Risk>
+  <ol:Risk rdf:about="urn:ontolink:project:sulhapp/gap-wrong-order">
+    <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-routing" />
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.361177+00:00</ol:createdAt>
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
+    <ol:derivedFrom rdf:resource="urn:ontolink:project:sulhapp/req-routing" />
+    <ol:kind>P0</ol:kind>
+    <ol:status>OPEN</ol:status>
+    <ol:summary>مسارا اللوحة والقائمة يتجاهلان معرّف الطلب، وشاشة التنفيذ ترجع إلى أول طلب عند غياب المعرّف الحالي.</ol:summary>
+    <ol:title>فتح طلب غير محدد</ol:title>
+  </ol:Risk>
   <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/product-scope-contracts">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
     <ol:contentHash>b779e07e2598be813df4f8db181be96be56de083c4a3cdd953019f3cc8f43aa4</ol:contentHash>
@@ -265,6 +460,14 @@
     <ol:kind>product-or-quality</ol:kind>
     <ol:summary>اختيار قطاع ومركز مؤهل وباقة صالحة، مع حالات كتالوج فارغ ومركز غير متاح ومنع العرض من قطاع آخر.</ol:summary>
     <ol:title>قطاعات وقار والمراكز والباقات</ol:title>
+  </ol:Requirement>
+  <ol:Requirement rdf:about="urn:ontolink:project:sulhapp/req-ci-gate">
+    <ol:basis>مراجعة ملفات البناء والاختبارات وشجرة المستودع.</ol:basis>
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T07:30:59.262772+00:00</ol:createdAt>
+    <ol:kind>quality</ol:kind>
+    <ol:summary>تنفيذ التحليل والاختبارات وبناء Debug آليًا لكل تغيير قبل الدمج، مع نتيجة قابلة للمراجعة.</ol:summary>
+    <ol:title>بوابة دمج واختبار قابلة للتكرار</ol:title>
   </ol:Requirement>
   <ol:Requirement rdf:about="urn:ontolink:project:sulhapp/req-client">
     <ol:action>محاكاة</ol:action>
@@ -585,8 +788,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>READY</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-build.json</ol:taskRecord>
-    <ol:taskRecordHash>020e6bdaf3d7f3057337164a4f9625c973f2cd27b843d1bdd11e0b201b9ca9a6</ol:taskRecordHash>
+    <ol:taskRecordHash>ddf79996865aded5277320ad187a9de438b85e36bfd35ae30bc5237610dc9976</ol:taskRecordHash>
     <ol:title>تأسيس Flutter والواجهة العربية</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/product-scope-plan" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-commerce">
@@ -604,8 +808,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-payment" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-commerce.json</ol:taskRecord>
-    <ol:taskRecordHash>cd6579cdb5cce945dda3b8df1d922e2d3257a8b56a97e6fcb84685851376d056</ol:taskRecordHash>
+    <ol:taskRecordHash>f2f909aa887933b2b7a9416d975bb9ed983edfcb76f2557c280222a3b157996b</ol:taskRecordHash>
     <ol:title>التحصيل والفواتير حسب قرار الإطلاق</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-comms">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -624,8 +829,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-support" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-comms.json</ol:taskRecord>
-    <ol:taskRecordHash>ee796cbf18d982b15cb7907f2a88946b84f16207f8ea5e8c970bf39509ec24ef</ol:taskRecordHash>
+    <ol:taskRecordHash>4b68755305367f028feee2516c171a64223525659a35d9654bffce7351f01c90</ol:taskRecordHash>
     <ol:title>إشعارات الطلب والبلاغات والتواصل</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-data">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -640,8 +846,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-settings" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-data.json</ol:taskRecord>
-    <ol:taskRecordHash>6564136969ab35d7280132b3cd1ddf0c55fcc2f167ace970fc2008eaeee2b2f7</ol:taskRecordHash>
+    <ol:taskRecordHash>aeef2f23ef36ecda7f6e44ac84bb1a034c7c4f4c5ab266dc33d7bc3b1482d7e8</ol:taskRecordHash>
     <ol:title>إدارة الخدمات والتوفر ونطاق عمل الفني</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-deliver">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -656,7 +863,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-deliver.json</ol:taskRecord>
-    <ol:taskRecordHash>bca76b69152bb236d2b68a36c8b7ec329eb05d690f539525a1b8b74c992ff782</ol:taskRecordHash>
+    <ol:taskRecordHash>ca116ed39963d85c409bff2645b20aa2c6ba8f7ae8cf5c695da28ad91c3bf1bd</ol:taskRecordHash>
     <ol:title>تجهيز بيئة تجريبية وتسليم التطبيق</ol:title>
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-design">
@@ -699,8 +906,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-geo" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-logistics.json</ol:taskRecord>
-    <ol:taskRecordHash>75d53154edcb2c582698effb7143cc5726cdc8a22b1d44a17ac93216fe6b68e7</ol:taskRecordHash>
+    <ol:taskRecordHash>987574938dd262219d0e15ea6aba333b36af773797432d00428db8fbcdb9f6fe</ol:taskRecordHash>
     <ol:title>العنوان والمواعيد وزيارات المتابعة</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-media">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -716,8 +924,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-verification" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-media.json</ol:taskRecord>
-    <ol:taskRecordHash>7e66029a427108a29950a24093b27b2897b3aa9e3a33aea5eda02814a6e25d70</ol:taskRecordHash>
+    <ol:taskRecordHash>1e2a2fb9fa0795cc1d359ee82e4207bd18fd4cb1f07544f68283f72db841bef7</ol:taskRecordHash>
     <ol:title>نقل توثيق الوسائط وملفات التحقق إلى Flutter</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-monitor">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -730,7 +939,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-monitor.json</ol:taskRecord>
-    <ol:taskRecordHash>b46a7bde03cd8d5c90bce7dbefa996b1a91fecba7ec864f7066e876d5df10fbe</ol:taskRecordHash>
+    <ol:taskRecordHash>343967875e518918bdc55148c1f706420e0f817bd2a8f4f1e22a9b42c6ca249d</ol:taskRecordHash>
     <ol:title>تحديد مؤشرات الاستقرار والمتابعة</ol:title>
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-orders">
@@ -752,8 +961,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-order-transitions" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-orders.json</ol:taskRecord>
-    <ol:taskRecordHash>a0f933f2e5de4bdd4b51136e87c587ec488848a04245d5b1578a307b4f39513e</ol:taskRecordHash>
+    <ol:taskRecordHash>6bbc848b3981e92de7bebc8c8b1084ccf6cc065b2cdb80dc5bf3b4b68ea10242</ol:taskRecordHash>
     <ol:title>إسناد الفني ودورة الطلب والموافقات</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-plan">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -786,8 +996,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-tenant-isolation" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-platform.json</ol:taskRecord>
-    <ol:taskRecordHash>f89e9854ce8ca67604145238dc09bb6ca2b573afe6e036ba4a34fc84a5388562</ol:taskRecordHash>
+    <ol:taskRecordHash>a3984f1a3aff2d7c143ee8617a4bdd226be7b8796b59289159a323390d327579</ol:taskRecordHash>
     <ol:title>بناء أساس الهوية والبيانات والصلاحيات</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-quality">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -806,8 +1017,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-tenant-isolation" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-quality.json</ol:taskRecord>
-    <ol:taskRecordHash>b331291d0a76bae13479d94c7059845ba5085d3a52b76867e4894eab774f8577</ol:taskRecordHash>
+    <ol:taskRecordHash>f6579dfc82306846bf3ea69a40365ad6384e33831874b139c3b5fc4ebd1b9c6c</ol:taskRecordHash>
     <ol:title>خصوصية الموقع والوثائق وجودة التشغيل</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-role-onboard">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -825,8 +1037,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-role-tech" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-role-onboard.json</ol:taskRecord>
-    <ol:taskRecordHash>1a254fb3fe65b0aef3b86612d44fe4ba427f2075f8ea999d968894c3a20d7f44</ol:taskRecordHash>
+    <ol:taskRecordHash>faacd5807676596ae153ad01ab1a8247e1291853870d9aeb8127fcb213fc379c</ol:taskRecordHash>
     <ol:title>تسجيل العميل والفني والمؤسسة وإدارة العضويات</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-routing">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -839,8 +1052,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-routing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-routing.json</ol:taskRecord>
-    <ol:taskRecordHash>103d2e9bb37195a46093d94c297fc07fbe90a590c997b91a0f9bdf4f677c3192</ol:taskRecordHash>
+    <ol:taskRecordHash>4ad8c126210e5fb0d2fb8794f8b97e75f1612df097ac827adf0c8ee809474200</ol:taskRecordHash>
     <ol:title>نقل التنقل وتحديد الطلب إلى Flutter</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-track">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -860,8 +1074,9 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-route-eta" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-track.json</ol:taskRecord>
-    <ol:taskRecordHash>f22397113a55baba2d7667db0693a20b792c7d2c0596503c39abbd7bb97d600b</ol:taskRecordHash>
+    <ol:taskRecordHash>48945b11ace3edcf79f69aaa6a294f8a8644a7032f0d0dfb4239e8b834f0817d</ol:taskRecordHash>
     <ol:title>تتبع فعلي على الخريطة ووقت الوصول</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-ux">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -880,24 +1095,27 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-ux.json</ol:taskRecord>
-    <ol:taskRecordHash>e5717499ac069745f02032296f2df2a2205e537e6e795a6c4cea6473a85fafc0</ol:taskRecordHash>
+    <ol:taskRecordHash>7729b53cd21e9cd6af4e515a2c816f9af43258ba7c57402ba28c5d5846ec2bc0</ol:taskRecordHash>
     <ol:title>تحسين شاشات وقار العربية وحالات الواجهة</ol:title>
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-verify">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
     <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T06:57:49.070099+00:00</ol:createdAt>
+    <ol:dependsOn rdf:resource="urn:ontolink:project:sulhapp/req-ci-gate" />
     <ol:dependsOn rdf:resource="urn:ontolink:project:sulhapp/req-production-readiness" />
     <ol:dependsOn rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
     <ol:dependsOn rdf:resource="urn:ontolink:project:sulhapp/task-quality" />
     <ol:owner>engineering</ol:owner>
     <ol:phase rdf:resource="urn:ontolink:verify" />
     <ol:requiredKind>verification</ol:requiredKind>
+    <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-ci-gate" />
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-production-readiness" />
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-verify.json</ol:taskRecord>
-    <ol:taskRecordHash>e15a9cf839e752e337ea79c3a65fb10a3db2428bbf3b136e8410a28c33425d59</ol:taskRecordHash>
+    <ol:taskRecordHash>297a8cbe019107e220bac1096f8249d0f02427b7e2ddb3fc8c6314776d256282</ol:taskRecordHash>
     <ol:title>قبول Flutter ورحلة الاختبار الميداني</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-waqar">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
@@ -915,7 +1133,8 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-service-request" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-waqar.json</ol:taskRecord>
-    <ol:taskRecordHash>c7eb89be4f68f1c248bf7b387a9df90f6681eae4840a15b28b4c1dae0171f04a</ol:taskRecordHash>
+    <ol:taskRecordHash>6aa2671c9029856e6acdf8c456327d12bbc486963a154f53a06c187a9d85b191</ol:taskRecordHash>
     <ol:title>إنشاء طلب خدمة وقار برقم موحد</ol:title>
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
   </ol:Task>
 </rdf:RDF>

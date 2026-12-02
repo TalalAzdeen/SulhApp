@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "يدخل العميل موقعًا يدويًا عند رفض الإذن.",
       "حفظ الأوقات وتحويلها حسب المنطقة الزمنية.",
-      "عدم إظهار تذكير ناجح قبل تسجيله."
+      "عدم إظهار تذكير ناجح قبل تسجيله.",
+      "يظهر مسار المواعيد في التنقل، ويُحفظ الموعد الفعلي وتوقيته، ويثبت الاختبار جدولة التذكير مرة واحدة بعد إعادة الفتح."
     ],
     "objective": "تثبيت وجهة فعليّة ومواعيد وقواعد متابعة ضمن الطلب."
   },
   "formatVersion": 4,
   "id": "task-logistics",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -29,6 +30,9 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-appointments",
       "urn:ontolink:project:sulhapp/req-geo"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -39,8 +43,13 @@
       "id": "req-geo"
     }
   ],
-  "revision": 102,
+  "revision": 137,
+  "risks": [
+    {
+      "id": "gap-scheduling"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.888401+00:00",
+  "updatedAt": "2026-12-02T07:30:59.742947+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-logistics"
 }

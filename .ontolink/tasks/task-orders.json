@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "إسناد فعّال واحد بعد القبول المتزامن.",
       "إعادة الإسناد تبطل إذن الفني السابق.",
-      "الموافقة مرتبطة بالبند وقيمته وتحدث مرة واحدة."
+      "الموافقة مرتبطة بالبند وقيمته وتحدث مرة واحدة.",
+      "يرفض الخادم انتقالًا غير مسموح، والموافقة مرتبطة بعميل الطلب وبند محدد وسعره، واختبار قبول متزامن يبقي إسنادًا واحدًا."
     ],
     "objective": "تنفيذ دورة طلب محمية، وعروض الإسناد والقبول والرفض والإلغاء والموافقات الخاصة ببنود العمل."
   },
   "formatVersion": 4,
   "id": "task-orders",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -35,6 +36,9 @@
       "urn:ontolink:project:sulhapp/req-extras",
       "urn:ontolink:project:sulhapp/req-lifecycle",
       "urn:ontolink:project:sulhapp/req-order-transitions"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -51,8 +55,13 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 101,
+  "revision": 134,
+  "risks": [
+    {
+      "id": "gap-lifecycle"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.876056+00:00",
+  "updatedAt": "2026-12-02T07:30:59.689982+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-orders"
 }

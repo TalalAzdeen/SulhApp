@@ -4,13 +4,14 @@
       "تحقق بجهاز فني وجهاز عميل باستخدام موقع الجهاز.",
       "يظهر آخر وقت تحديث عند الانقطاع وتُرفض العينة القديمة أو من إسناد ملغى.",
       "المسار ومدة الوصول من التوجيه وتظهر حالة التعذر.",
-      "رفض إذن الموقع والإلغاء والوصول وإعادة الإسناد توقف مشاركة الإسناد المعني."
+      "رفض إذن الموقع والإلغاء والوصول وإعادة الإسناد توقف مشاركة الإسناد المعني.",
+      "اختبار بجهازين يثبت حركة جهاز الفني، وتوضح الشاشة تعذر التوجيه أو قدم النقطة عند الانقطاع وتتوقف المشاركة عند نهاية الرحلة."
     ],
     "objective": "اشتراك طرفي الطلب والمؤسسة المخولة بأحداث الإسناد النشط وموقع الجهاز، مع مسار ووقت تقديري."
   },
   "formatVersion": 4,
   "id": "task-track",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -35,6 +36,9 @@
       "urn:ontolink:project:sulhapp/req-location-privacy",
       "urn:ontolink:project:sulhapp/req-offline-tracking",
       "urn:ontolink:project:sulhapp/req-route-eta"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -51,8 +55,13 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 103,
+  "revision": 137,
+  "risks": [
+    {
+      "id": "gap-live-map"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.901020+00:00",
+  "updatedAt": "2026-12-02T07:30:59.744514+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-track"
 }

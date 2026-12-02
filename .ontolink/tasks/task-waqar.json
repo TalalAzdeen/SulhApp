@@ -3,13 +3,15 @@
     "acceptanceCriteria": [
       "اختبار المتاح وغير المتاح وخارج التغطية.",
       "إعادة المحاولة بعد ضغطتين تحفظ سجلًا واحدًا.",
-      "يعرض العميل والفني والمؤسسة المعرّف نفسه بحسب صلاحياتهم."
+      "يعرض العميل والفني والمؤسسة المعرّف نفسه بحسب صلاحياتهم.",
+      "يعرض التأكيد وسجل الحساب والطلبات نفس المعرّف والبيانات القادمة من الخادم، وتعيد المحاولة بمفتاح العملية الأصل نفسه.",
+      "قطاع بلا خدمة، وقائمة فارغة، ومركز متوقف تعرض حالات صريحة. الخادم يرفض علاقة مركز أو باقة لا تتطابق مع القطاع."
     ],
     "objective": "اختيار الخدمة والوجهة والتوفر وإنشاء الطلب الحقيقي برقم واحد؛ التحصيل يتبع قرار المنتج."
   },
   "formatVersion": 4,
   "id": "task-waqar",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -32,6 +34,9 @@
       "urn:ontolink:project:sulhapp/req-catalog",
       "urn:ontolink:project:sulhapp/req-purchase",
       "urn:ontolink:project:sulhapp/req-service-request"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -45,8 +50,16 @@
       "id": "req-purchase"
     }
   ],
-  "revision": 100,
+  "revision": 133,
+  "risks": [
+    {
+      "id": "gap-duplicate-order"
+    },
+    {
+      "id": "gap-catalog"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.861890+00:00",
+  "updatedAt": "2026-12-02T07:30:59.671729+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-waqar"
 }

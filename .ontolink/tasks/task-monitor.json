@@ -26,8 +26,8 @@
       "urn:ontolink:project:sulhapp/req-release"
     ]
   },
-  "revision": 109,
+  "revision": 142,
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:23.019276+00:00",
+  "updatedAt": "2026-12-02T07:30:59.828754+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-monitor"
 }

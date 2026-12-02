@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "اختبار محاولات الوصول خارج النطاق.",
       "إبطال قناة التتبع عند نهاية الرحلة.",
-      "حجب الأسرار والبيانات الشخصية عن الحزمة وسجلات التشخيص."
+      "حجب الأسرار والبيانات الشخصية عن الحزمة وسجلات التشخيص.",
+      "اختبار نسخ واستعادة يثبت سياسة الجلسة والموقع والمستندات في نسخة Android الفعلية وفق سياسة الاحتفاظ المعتمدة."
     ],
     "objective": "تحقق من الصلاحيات وعزل المؤسسات ودورة احتفاظ الموقع وسلامة السجلات."
   },
   "formatVersion": 4,
   "id": "task-quality",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -33,6 +34,9 @@
       "urn:ontolink:project:sulhapp/req-location-privacy",
       "urn:ontolink:project:sulhapp/req-privacy",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -46,8 +50,13 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 107,
+  "revision": 141,
+  "risks": [
+    {
+      "id": "gap-privacy"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.986306+00:00",
+  "updatedAt": "2026-12-02T07:30:59.813670+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-quality"
 }

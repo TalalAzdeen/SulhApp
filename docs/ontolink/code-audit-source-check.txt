@@ -1,0 +1,47 @@
+Source-only audit at 09976bf3f8d314b3b342f5729ce90effd43725ca
+16 findings; 42 source anchors checked from the Git tree.
+The committed tree has no Dart, pubspec.yaml, GitHub workflows, service source under backend/ or server/, tracked Gradle launchers, wrapper JAR or debug.keystore.
+No Android execution, Flutter build, integration test, or field test was run.
+
+flutter	app/src/main/java/com/example/MainActivity.kt:70	class MainActivity : ComponentActivity()
+flutter	app/build.gradle.kts:63	compose = true
+identity	app/src/main/java/com/example/MainActivity.kt:151	ClientSimulationScreen(
+identity	app/src/main/java/com/example/ui/SulhViewModel.kt:554	MutableStateFlow(SulhUiState())
+identity	app/build.gradle.kts:116	// implementation(libs.firebase.auth)
+organization	app/src/main/java/com/example/model/WaqarModels.kt:20	data class WaqarCenter(
+organization	app/src/main/java/com/example/MainActivity.kt:229	when (state.selectedTab)
+wrong-order	app/src/main/java/com/example/MainActivity.kt:232	onNavigateToOrder = { orderId ->
+wrong-order	app/src/main/java/com/example/MainActivity.kt:242	onSelectOrder = { orderId -> viewModel.setScreen
+wrong-order	app/src/main/java/com/example/MainActivity.kt:169	?: state.orders.first()
+duplicate-order	app/src/main/java/com/example/ui/screens/WaqarPurchaseScreen.kt:991	val orderId = "WQR-
+duplicate-order	app/src/main/java/com/example/ui/screens/WaqarPurchaseScreen.kt:1008	onConfirmPurchase(pkg, center, clientNameInput
+duplicate-order	app/src/main/java/com/example/ui/SulhViewModel.kt:977	val newOrderId = "WQR-
+catalog	app/src/main/java/com/example/ui/screens/WaqarPurchaseScreen.kt:119	sectorCenters.firstOrNull() ?: centers.first()
+catalog	app/src/main/java/com/example/ui/screens/WaqarPurchaseScreen.kt:123	sectorPackages.firstOrNull() ?: packages.first()
+lifecycle	app/src/main/java/com/example/ui/SulhViewModel.kt:668	it.copy(status = OrderStatus.ON_THE_WAY)
+lifecycle	app/src/main/java/com/example/ui/SulhViewModel.kt:738	simulateClientApproveExtraWork(orderId, newExtra.id)
+lifecycle	app/src/main/java/com/example/MainActivity.kt:154	?.extraWorks?.firstOrNull()?.id
+payment	app/src/main/java/com/example/ui/SulhViewModel.kt:817	fun collectPayment(
+payment	app/src/main/java/com/example/ui/SulhViewModel.kt:826	completedOrdersThisMonth = state.completedOrdersThisMonth + 1
+payment	app/src/main/java/com/example/ui/SulhViewModel.kt:828	تم تأكيد السداد وإصدار الفاتورة الضريبية الرسمية
+live-map	app/src/main/java/com/example/ui/components/InteractiveMapView.kt:208	Canvas(modifier = Modifier.fillMaxSize())
+live-map	app/src/main/AndroidManifest.xml:5	android.permission.INTERNET
+scheduling	app/src/main/java/com/example/MainActivity.kt:53	import com.example.ui.screens.AppointmentsScreen
+scheduling	app/src/main/java/com/example/ui/SulhViewModel.kt:801	val reminderDate = "بعد
+scheduling	app/src/main/java/com/example/ui/SulhViewModel.kt:785	followUpReminderScheduled = true
+media	app/src/main/java/com/example/ui/SulhViewModel.kt:610	fileName = "doc_
+media	app/src/main/java/com/example/ui/SulhViewModel.kt:629	delay(1500)
+media	app/src/main/java/com/example/ui/SulhViewModel.kt:761	val photoName = if (isAfter)
+messages	app/src/main/java/com/example/ui/SulhViewModel.kt:859	customerChatMessages = it.customerChatMessages + newMsg
+messages	app/src/main/java/com/example/MainActivity.kt:160	onSubmitRating = { rating, review ->
+messages	app/src/main/java/com/example/ui/SulhViewModel.kt:143	rating = 5.0f,
+service-input	app/src/main/java/com/example/ui/screens/ServicesScreen.kt:322	servicePrice.toDoubleOrNull() ?: 90.0
+service-input	app/src/main/java/com/example/ui/screens/ServicesScreen.kt:323	serviceDuration.toIntOrNull() ?: 30
+service-input	app/src/main/java/com/example/ui/SulhViewModel.kt:938	fun addNewService(
+plans	app/src/main/java/com/example/MainActivity.kt:190	state.activeScreenId in listOf("S16_PLANS_COMPARE"
+plans	app/src/main/java/com/example/ui/screens/PlansScreen.kt:184	plan.maxOrdersPerMonth
+privacy	app/src/main/AndroidManifest.xml:9	android:allowBackup="true"
+privacy	app/src/main/res/xml/data_extraction_rules.xml:8	TODO: Use <include> and <exclude>
+verification	app/build.gradle.kts:36	${rootDir}/debug.keystore
+verification	app/src/test/java/com/example/ExampleRobolectricTest.kt:19	assertEquals("My Application", appName)
+verification	app/src/main/res/values/strings.xml:2	name="app_name">وقار

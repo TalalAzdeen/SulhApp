@@ -2,13 +2,14 @@
   "description": {
     "acceptanceCriteria": [
       "المعرّف مطلوب في كل مسار.",
-      "الطلب الغائب أو غير المصرح به لا يفتح طلبًا بديلًا."
+      "الطلب الغائب أو غير المصرح به لا يفتح طلبًا بديلًا.",
+      "فتح طلب ثانٍ من كل مدخل يعرض بياناته نفسها، ويظهر الطلب الغائب أو غير المصرح به كحالة خطأ بلا انتقال إلى طلب آخر."
     ],
     "objective": "إظهار الطلب نفسه من القائمة وسجل العميل ورابط الإشعار."
   },
   "formatVersion": 4,
   "id": "task-routing",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -26,6 +27,9 @@
     ],
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-routing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -33,8 +37,13 @@
       "id": "req-routing"
     }
   ],
-  "revision": 99,
+  "revision": 132,
+  "risks": [
+    {
+      "id": "gap-wrong-order"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.849351+00:00",
+  "updatedAt": "2026-12-02T07:30:59.650232+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-routing"
 }

@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "مسار موثق لكل دور.",
       "المؤسسة تدعو وتوقف عضوية الفني باستقلال عن مؤسسات أخرى.",
-      "لا يعطى مستخدم التوزيع صلاحيات المالك تلقائيًا."
+      "لا يعطى مستخدم التوزيع صلاحيات المالك تلقائيًا.",
+      "موزّع المؤسسة يدعو فنيًا مؤهلًا ويسند إليه طلبًا، وتُرفض عملية الإسناد عبر مؤسسة أخرى أو بعد إبطال العضوية."
     ],
     "objective": "توثيق الحسابات الثلاثة واستكمال أهلية الفني وعضويات وموظفي المؤسسة."
   },
   "formatVersion": 4,
   "id": "task-role-onboard",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -32,6 +33,9 @@
       "urn:ontolink:project:sulhapp/req-role-client",
       "urn:ontolink:project:sulhapp/req-role-org",
       "urn:ontolink:project:sulhapp/req-role-tech"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -45,8 +49,13 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 98,
+  "revision": 131,
+  "risks": [
+    {
+      "id": "gap-organization"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.835380+00:00",
+  "updatedAt": "2026-12-02T07:30:59.630738+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

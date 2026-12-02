@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "تفويض كل عملية في الخادم حسب الدور والعضوية والملكية.",
       "محاولة الوصول لمعرّف تابع لمؤسسة أخرى مرفوضة.",
-      "استعادة الجلسة والبيانات واختبار تزامن الطلبات وإبطال الجلسة."
+      "استعادة الجلسة والبيانات واختبار تزامن الطلبات وإبطال الجلسة.",
+      "تُرفض القراءة والكتابة من حساب أو مؤسسة لا ترتبط بالطلب، وتستعاد بيانات الطلب بعد إغلاق التطبيق وتسجيل الدخول مجددًا."
     ],
     "objective": "تثبيت هوية خادم ومستودعات تحمي موارد الحساب والمؤسسة والطلب وتستعيد حالتها."
   },
   "formatVersion": 4,
   "id": "task-platform",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -33,6 +34,9 @@
       "urn:ontolink:project:sulhapp/req-identity",
       "urn:ontolink:project:sulhapp/req-persistence",
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -46,8 +50,13 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 97,
+  "revision": 130,
+  "risks": [
+    {
+      "id": "gap-identity"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.821202+00:00",
+  "updatedAt": "2026-12-02T07:30:59.609367+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

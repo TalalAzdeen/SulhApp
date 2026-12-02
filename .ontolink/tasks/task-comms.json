@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "إشعار عند الإسناد والانطلاق والوصول والإلغاء.",
       "عزل المحادثات والبلاغات.",
-      "إتاحة التقييم بعد الإكمال دون تعريض بيانات طلب آخر."
+      "إتاحة التقييم بعد الإكمال دون تعريض بيانات طلب آخر.",
+      "رسائل طلبين محفوظة في سجلين منفصلين، وتقييم العميل يُسجل بعد الإكمال ويظل قابلًا للاسترجاع وفق صلاحياته."
     ],
     "objective": "إشعارات مرتبطة بحالة الخادم وقنوات لكل طلب. يُحسم المساعد الاختياري قبل تكامل خارجي."
   },
   "formatVersion": 4,
   "id": "task-comms",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -33,6 +34,9 @@
       "urn:ontolink:project:sulhapp/req-client",
       "urn:ontolink:project:sulhapp/req-order-notify",
       "urn:ontolink:project:sulhapp/req-support"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -49,8 +53,13 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 106,
+  "revision": 139,
+  "risks": [
+    {
+      "id": "gap-messages"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.941160+00:00",
+  "updatedAt": "2026-12-02T07:30:59.777625+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-comms"
 }

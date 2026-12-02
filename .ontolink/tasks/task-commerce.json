@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "توثيق طريقة التحصيل المعتمدة.",
       "تأكيد الدفع من المزود عند وجوده ومنع ازدواج أثره.",
-      "عدم إضافة اشتراكات أو ترقيات."
+      "عدم إضافة اشتراكات أو ترقيات.",
+      "إعادة نداء التحصيل أو نداء طلب غير موجود لا يغيّران الأرصدة ولا العدادات، وتظهر حالة الدفع والفاتورة وفق آلية التحصيل المعتمدة."
     ],
     "objective": "حسم تدفق التحصيل قبل إعلان الدفع، وتنفيذ التكامل إذا اعتُمد في النطاق."
   },
   "formatVersion": 4,
   "id": "task-commerce",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -31,6 +32,9 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-payment"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -41,8 +45,13 @@
       "id": "req-no-plans"
     }
   ],
-  "revision": 105,
+  "revision": 135,
+  "risks": [
+    {
+      "id": "gap-payment"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.927550+00:00",
+  "updatedAt": "2026-12-02T07:30:59.708112+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-commerce"
 }

@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "الرفع الاختياري والحالات معروضة بوضوح.",
       "الملف متاح فقط للأدوار المصرح بها.",
-      "لا يمنح التطبيق اعتمادًا تلقائيًا على بيانات حقيقية."
+      "لا يمنح التطبيق اعتمادًا تلقائيًا على بيانات حقيقية.",
+      "رفع ملف حقيقي وفحص امتداده وحجمه واستعادة مرجعه، وتغيير اعتماد الفني بقرار مخوّل، ورفض الوصول خارج ملكية الطلب."
     ],
     "objective": "مسار آمن للصور والملفات والتحقق مع مراجعة وصلاحية حذف واسترجاع."
   },
   "formatVersion": 4,
   "id": "task-media",
-  "lastUpdate": "موجه إلى Flutter بحسب تحويل المشروع؛ يُراجع مسار Kotlin الأصل أثناء التنفيذ.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -30,6 +31,9 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-photos",
       "urn:ontolink:project:sulhapp/req-verification"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -40,8 +44,13 @@
       "id": "req-photos"
     }
   ],
-  "revision": 97,
+  "revision": 138,
+  "risks": [
+    {
+      "id": "gap-media"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.820534+00:00",
+  "updatedAt": "2026-12-02T07:30:59.760452+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

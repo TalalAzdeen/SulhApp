@@ -3,13 +3,14 @@
     "acceptanceCriteria": [
       "اجتياز التحليل والاختبارات وبناء نسخة Android مناسبة للتجربة.",
       "رحلة كاملة بجهازين حقيقيين، مع عزل عميل آخر ومؤسسة أخرى.",
-      "اختبار رفض إذن الموقع ودقة تقريبية وانقطاع وإلغاء وإعادة إسناد."
+      "اختبار رفض إذن الموقع ودقة تقريبية وانقطاع وإلغاء وإعادة إسناد.",
+      "يفشل طلب الدمج عند فشل التحليل أو الاختبارات أو بناء Debug، وتغطي الاختبارات الإسناد والمعرّف والدفع غير المتكرر وعزل المؤسسات واختبار موقع على جهازين."
     ],
     "objective": "تشغيل اختبارات Flutter وتحقيق استمرارية الرحلة على أجهزة فعلية."
   },
   "formatVersion": 4,
   "id": "task-verify",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:verify",
@@ -22,13 +23,18 @@
       "urn:ontolink:project:sulhapp"
     ],
     "dependsOn": [
+      "urn:ontolink:project:sulhapp/req-ci-gate",
       "urn:ontolink:project:sulhapp/req-production-readiness",
       "urn:ontolink:project:sulhapp/req-testing",
       "urn:ontolink:project:sulhapp/task-quality"
     ],
     "satisfies": [
+      "urn:ontolink:project:sulhapp/req-ci-gate",
       "urn:ontolink:project:sulhapp/req-production-readiness",
       "urn:ontolink:project:sulhapp/req-testing"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -37,10 +43,18 @@
     },
     {
       "id": "req-production-readiness"
+    },
+    {
+      "id": "req-ci-gate"
     }
   ],
-  "revision": 108,
+  "revision": 142,
+  "risks": [
+    {
+      "id": "gap-verification"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:23.006535+00:00",
+  "updatedAt": "2026-12-02T07:30:59.829162+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-verify"
 }

@@ -2,13 +2,14 @@
   "description": {
     "acceptanceCriteria": [
       "حفظ التغييرات بعد إعادة التشغيل.",
-      "تطبيق قواعد التغطية والتوفر وسلامة الأسعار والفترات."
+      "تطبيق قواعد التغطية والتوفر وسلامة الأسعار والفترات.",
+      "تظهر أخطاء واضحة للقيم غير الصالحة ويُمنع الحفظ، وتُسترجع القيم المعتمدة كما أُدخلت."
     ],
     "objective": "تخزين كتالوج الخدمات وإعدادات توفر الفني دون قيود اشتراك."
   },
   "formatVersion": 4,
   "id": "task-data",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -28,6 +29,9 @@
     "satisfies": [
       "urn:ontolink:project:sulhapp/req-services",
       "urn:ontolink:project:sulhapp/req-settings"
+    ],
+    "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit"
     ]
   },
   "requirements": [
@@ -38,8 +42,13 @@
       "id": "req-services"
     }
   ],
-  "revision": 104,
+  "revision": 140,
+  "risks": [
+    {
+      "id": "gap-service-input"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.913149+00:00",
+  "updatedAt": "2026-12-02T07:30:59.795246+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

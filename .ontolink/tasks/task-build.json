@@ -3,13 +3,15 @@
     "acceptanceCriteria": [
       "تشغيل التطبيق وعرض واجهة عربية باتجاه RTL.",
       "تتاح مسارات الأدوار الثلاثة دون شاشة اشتراك أو ترقية.",
-      "اجتياز تحليل Dart واختبار الإطلاق وتوثيق بناء Android."
+      "اجتياز تحليل Dart واختبار الإطلاق وتوثيق بناء Android.",
+      "بناء مشروع Flutter من استنساخ نظيف، وعرض واجهة عربية RTL مع مداخل الأدوار الثلاثة.",
+      "اختبارات Flutter تؤكد غياب الترقية والاشتراك الشهري وقيود الأهلية المرتبطة بالباقات من جميع الأدوار."
     ],
     "objective": "تهيئة تطبيق Flutter عربي أساسه مسارات أدوار العميل والفني والمؤسسة."
   },
   "formatVersion": 4,
   "id": "task-build",
-  "lastUpdate": "تحليل فقط. لم يبدأ تنفيذ المهمة.",
+  "lastUpdate": "دُققت فجوات الكود وربطت بأدلة المصدر ومعايير الإغلاق. التنفيذ مؤجل.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
@@ -37,6 +39,7 @@
       "urn:ontolink:project:sulhapp/req-rtl"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/code-audit",
       "urn:ontolink:project:sulhapp/product-scope-plan"
     ]
   },
@@ -54,8 +57,16 @@
       "id": "req-build"
     }
   ],
-  "revision": 96,
+  "revision": 129,
+  "risks": [
+    {
+      "id": "gap-flutter"
+    },
+    {
+      "id": "gap-plans"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T07:05:22.801687+00:00",
+  "updatedAt": "2026-12-02T07:30:59.586967+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-build"
 }
