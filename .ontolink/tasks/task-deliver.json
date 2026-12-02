@@ -43,8 +43,8 @@
       "id": "req-production-readiness"
     }
   ],
-  "revision": 521,
+  "revision": 525,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:51:25.583978+00:00",
+  "updatedAt": "2026-12-02T17:53:15.179727+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-deliver"
 }

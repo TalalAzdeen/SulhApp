@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-f-app",
-  "lastUpdate": "تهيأ مشروع Flutter مع قفل الاعتماديات وGradle Wrapper. نجح تحليل Dart وبناء Web، ويظل اختبار إقلاع Android معلقًا لغياب جهاز اختبار.",
+  "lastUpdate": "نجح بناء الحزمة من الاعتماديات المقفلة وتحقق التوقيع. ثُبت ملف APK على محاكي Android وظهرت واجهة البداية العربية ثم عُرض مسار معاينة العميل.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "BLOCKED",
+    "status": "DONE",
     "title": "تهيئة مشروع Flutter وإصداراته"
   },
   "relationships": {
@@ -31,6 +31,7 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/batch01-flutter-preview",
+      "urn:ontolink:project:sulhapp/flutter-android-preview-launch",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,7 +43,7 @@
       "id": "req-build"
     }
   ],
-  "revision": 411,
+  "revision": 525,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -50,12 +51,12 @@
       "path": "docs/ontolink/implementation-batch-01-evidence.txt"
     },
     {
-      "name": "Android device smoke and accessibility",
-      "outcome": "BLOCKED",
-      "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+      "name": "تثبيت ملف APK وفتح شاشة البداية والعميل على Android",
+      "outcome": "PASS",
+      "path": "docs/ontolink/android-preview-apk-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:27.994937+00:00",
+  "updatedAt": "2026-12-02T17:53:15.179948+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-app"
 }

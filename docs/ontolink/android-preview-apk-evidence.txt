@@ -1,0 +1,11 @@
+SulhApp Flutter Android preview verification
+Flutter source tree: 349b325488e5581aac6e7de30d26bdbc39e0ef18
+APK SHA-256: 8ab1ebdb817e46136f32b84954ede05cb3a207568b4e616a84ed03c59b1a52e1
+The clean clone resolved the committed Flutter lockfile from a cache of hash-verified pub archives.
+PASS: flutter analyze --no-pub and flutter test --no-pub, with all three widget tests passing.
+PASS: Gradle :app:assembleDebug with android-arm64 and android-x64 targets and a JDK 21 toolchain.
+PASS: apksigner verified the debug signature and aapt confirmed both native ABIs.
+Android 9 API 28 emulator, x86_64, 480 x 800.
+PASS: installed the provided dual-architecture debug APK without streaming.
+PASS: Android opened the Arabic home screen and the customer role preview.
+This package displays synthetic role previews. The separate backend changes were tested locally with PostgreSQL and Keycloak.

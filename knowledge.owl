@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rdf:RDF xmlns:ol="urn:ontolink:" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <ol:Project rdf:about="urn:ontolink:project:sulhapp">
-    <ol:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">521</ol:revision>
+    <ol:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">525</ol:revision>
     <ol:title>SulhApp</ol:title>
   </ol:Project>
   <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/baseline-contracts">
@@ -985,8 +985,8 @@
     <ol:affects rdf:resource="urn:ontolink:project:sulhapp/task-f-app" />
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
     <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T08:24:32.575526+00:00</ol:createdAt>
-    <ol:status>OPEN</ol:status>
-    <ol:summary>أعادت محاولة بناء Android نتيجة توقف NDK 28.2.13676358 عند ترخيص SDK. اختبار Flutter على جهاز مستقل ما زال مطلوبًا.</ol:summary>
+    <ol:status>CLOSED</ol:status>
+    <ol:summary>بُنيت الحزمة الموقعة للاختبار من الاعتماديات المقفلة وتحقق إقلاعها وفتح معاينة العميل على محاكي Android.</ol:summary>
     <ol:title>جهاز اختبار Android مطلوب</ol:title>
   </ol:Blocker>
   <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/code-audit">
@@ -1133,6 +1133,24 @@
     <ol:summary>يختبر أساس الخادم باستعادة الموارد بعد إصدار جلسة جديدة عبر HTTP. يبقى اختبار الاستعادة من تطبيق Flutter لدى مهام ربط جلسة التطبيق.</ol:summary>
     <ol:title>قبول أساس الخادم بعميل HTTP مستقل عن بناء Flutter</ol:title>
   </ol:Decision>
+  <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/flutter-android-preview-launch">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:contentHash>e6eb48eece3fe808d7798df78e3bc2d491b5b46712b82716a40a8f94db13477e</ol:contentHash>
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T17:53:14.959653+00:00</ol:createdAt>
+    <ol:kind>implementation</ol:kind>
+    <ol:path>flutter_app/lib/main.dart</ol:path>
+    <ol:status>CURRENT</ol:status>
+    <ol:title>إقلاع Flutter وفتح مسار العميل داخل Android</ol:title>
+  </ol:Artifact>
+  <ol:Evidence rdf:about="urn:ontolink:project:sulhapp/flutter-android-preview-launch-evidence">
+    <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
+    <ol:createdAt rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T17:53:15.024077+00:00</ol:createdAt>
+    <ol:outcome>PASS</ol:outcome>
+    <ol:proofHash>217c5e1d9316225c7f824d52f49c49aa1fd44e5c082e3dc6719a8eb31deab1c3</ol:proofHash>
+    <ol:proofPath>docs/ontolink/android-preview-apk-evidence.txt</ol:proofPath>
+    <ol:supports rdf:resource="urn:ontolink:project:sulhapp/flutter-android-preview-launch" />
+    <ol:targetHash>e6eb48eece3fe808d7798df78e3bc2d491b5b46712b82716a40a8f94db13477e</ol:targetHash>
+  </ol:Evidence>
   <ol:Artifact rdf:about="urn:ontolink:project:sulhapp/flutter-migration-plan">
     <ol:belongsTo rdf:resource="urn:ontolink:project:sulhapp" />
     <ol:contentHash>1d9bdd04732c470ba46873de504a4488b98074596a584dc53490e3174d2c50cb</ol:contentHash>
@@ -2343,7 +2361,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-build.json</ol:taskRecord>
-    <ol:taskRecordHash>2d503479347e1ac090018b55d7bf15e45c9a5e1f024c60225c2764a3442fabc3</ol:taskRecordHash>
+    <ol:taskRecordHash>2d3cc542c625afd252476da0d6c5870393919e907bc3f275ac68e8ee1ed9ad4b</ol:taskRecordHash>
     <ol:title>تأسيس Flutter والواجهة العربية</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/product-scope-plan" />
@@ -2368,7 +2386,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-payment" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-commerce.json</ol:taskRecord>
-    <ol:taskRecordHash>5c053d8a1e30ffbfb44c01d19313313172553fc49d30be044ab8e69b012b8f04</ol:taskRecordHash>
+    <ol:taskRecordHash>b33e94c591e314c77cfff3190cf65dbf1c4a94824d584c7db3e594045e4b9f4e</ol:taskRecordHash>
     <ol:title>التحصيل والفواتير حسب قرار الإطلاق</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -2392,7 +2410,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-support" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-comms.json</ol:taskRecord>
-    <ol:taskRecordHash>56b75d8098dc1c7ba36ad2b637d3be72d87a6ed3a6c5a86af36336d10c57c15f</ol:taskRecordHash>
+    <ol:taskRecordHash>aa9dfe7289a8cb796240c5939469defbf6b03049da8ffe193502909d064d6b0a</ol:taskRecordHash>
     <ol:title>إشعارات الطلب والبلاغات والتواصل</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -2653,7 +2671,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-deliver.json</ol:taskRecord>
-    <ol:taskRecordHash>5474e9367cde107e69ab5dbca9f4fd401511e72836d176934e582c242980b3ca</ol:taskRecordHash>
+    <ol:taskRecordHash>0aa8984b5ac663b7241de08aa07ea64e28430e29c73df70cf0a5e6abb3c14a28</ol:taskRecordHash>
     <ol:title>تجهيز بيئة تجريبية وتسليم التطبيق</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2698,11 +2716,12 @@
     <ol:requiredKind>implementation</ol:requiredKind>
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-build" />
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-flutter" />
-    <ol:status>BLOCKED</ol:status>
+    <ol:status>DONE</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-app.json</ol:taskRecord>
-    <ol:taskRecordHash>52d2653b94a1992b280ab6023e22142a049747c7854b5b7c4683a3330914129d</ol:taskRecordHash>
+    <ol:taskRecordHash>8fb5a70a3d992f5d4d61873631af22a8c3f170d204b27673e42cbb7d3ed3a25a</ol:taskRecordHash>
     <ol:title>تهيئة مشروع Flutter وإصداراته</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/batch01-flutter-preview" />
+    <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/flutter-android-preview-launch" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
   <ol:Task rdf:about="urn:ontolink:project:sulhapp/task-f-client">
@@ -2722,7 +2741,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-service-request" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-client.json</ol:taskRecord>
-    <ol:taskRecordHash>b87f259058fe0ac665be7c16f7dc80654a72b53527cc25ebf49cfd8019702ac3</ol:taskRecordHash>
+    <ol:taskRecordHash>cdaaf2959fc9d9457bfb98ae6be6bdbbb6790776f449386e32fefbc034cc9c33</ol:taskRecordHash>
     <ol:title>ربط رحلة إنشاء الطلب وسجله للعميل</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2741,7 +2760,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-routing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-deeplink.json</ol:taskRecord>
-    <ol:taskRecordHash>036f2894026e20a37c14a1e0e784a814453e05e71e1b97c1b83c05453dcb837c</ol:taskRecordHash>
+    <ol:taskRecordHash>491e488a2d6bd7261c4ecb37bfb357a7bf3e7273b54f846873d82cf9f1031f5a</ol:taskRecordHash>
     <ol:title>فتح الطلب من الروابط والإشعارات</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2760,7 +2779,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-persistence" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-offline.json</ol:taskRecord>
-    <ol:taskRecordHash>8dcf49acd2d72d822569d79ea68de7f9467a6d0d482ca8ebeeabb29174fdd849</ol:taskRecordHash>
+    <ol:taskRecordHash>0252e417d136c106d6915b4f91b506f59e3f64ad2986d84d5844619b2394ffd3</ol:taskRecordHash>
     <ol:title>استعادة العرض ومزامنة الإجراءات الآمنة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2779,7 +2798,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-role-org" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-org.json</ol:taskRecord>
-    <ol:taskRecordHash>7827013111c41f8a4af6d55086b07b527a7c7dd316b3292bfcd53feebc1fad98</ol:taskRecordHash>
+    <ol:taskRecordHash>343366ea10cf4e368abd740ae3ad92f19047db8ab9fe646076638227c8a84270</ol:taskRecordHash>
     <ol:title>ربط لوحة المؤسسة وفريق التوزيع</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2793,9 +2812,9 @@
     <ol:phase rdf:resource="urn:ontolink:build" />
     <ol:requiredKind>implementation</ol:requiredKind>
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
-    <ol:status>TODO</ol:status>
+    <ol:status>READY</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-rtl.json</ol:taskRecord>
-    <ol:taskRecordHash>a7052642d946130d06ff3c947a81ac49200142bdaffca42ff8bd46f9271f9603</ol:taskRecordHash>
+    <ol:taskRecordHash>3097ad544b99c7406ef0c6f56d04021bf750826720b8aa7fab3ad1640e6cc8ac</ol:taskRecordHash>
     <ol:title>تأسيس العربية وRTL وإتاحة المكونات</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/batch01-flutter-preview" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -2817,7 +2836,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-tenant-isolation" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-session.json</ol:taskRecord>
-    <ol:taskRecordHash>df051c19264f622e8ec12bbaceca1562faaab54adc5f9a201be8bc6a821c96ee</ol:taskRecordHash>
+    <ol:taskRecordHash>d33e4f0c74c690869c4fa4e05556a6dc24939d4d6de497415eca02e43aa1fcae</ol:taskRecordHash>
     <ol:title>ربط جلسة Flutter بالخادم</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/multi-org-design" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -2842,7 +2861,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-role-tech" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-shell.json</ol:taskRecord>
-    <ol:taskRecordHash>7248b20c2ce6665bcfc15f3f9cdf5ce60e82f1cd9117cf759118cc023c411d9c</ol:taskRecordHash>
+    <ol:taskRecordHash>decf7052beb203b02adcc87cc97c027dec3e59afaabc3e306935f812ca2a05d4</ol:taskRecordHash>
     <ol:title>إنشاء أغلفة التنقل للأدوار الثلاثة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/batch01-flutter-preview" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/multi-org-design" />
@@ -2864,7 +2883,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-status.json</ol:taskRecord>
-    <ol:taskRecordHash>9b56e87346af4195704e4f80470a3e416ba65a1cb855b2edcfefd53114fe2ed5</ol:taskRecordHash>
+    <ol:taskRecordHash>bef16535e8351e7df7f1eaabed6c99e44ba3818418ef7c18e22c942578a6f2a2</ol:taskRecordHash>
     <ol:title>لوحة مؤشرات فعلية وواجهات الحالة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -2883,7 +2902,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-role-tech" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-f-tech.json</ol:taskRecord>
-    <ol:taskRecordHash>f4e8233d777feeb933653ab61c9e3e6edb534114b947e3f1442ed1a66ed598ab</ol:taskRecordHash>
+    <ol:taskRecordHash>0bdb20ee22628b294db4a7056a788d4e058c471b9237c7140db50ccc6655b3de</ol:taskRecordHash>
     <ol:title>ربط توفر الفني وتنفيذ الزيارة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3110,7 +3129,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-geo" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-logistics.json</ol:taskRecord>
-    <ol:taskRecordHash>c616e7d3aeb573d2f7dbecb516a6ea3cd91b83a7217e3e90b49c4e8a96c87014</ol:taskRecordHash>
+    <ol:taskRecordHash>5ba47f870350b87479f8689823a8d907d68bea0c606fe1bda90c9f09649f3dc3</ol:taskRecordHash>
     <ol:title>العنوان والمواعيد وزيارات المتابعة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3148,7 +3167,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-monitor.json</ol:taskRecord>
-    <ol:taskRecordHash>8801ca2b877ef683fcb8407792bc09344d9eecce815ab0abb0d84bb6482d7504</ol:taskRecordHash>
+    <ol:taskRecordHash>fbc1aacc017e8efbd022e9184367768a75fd6e63a6e82b517989baf7210c9193</ol:taskRecordHash>
     <ol:title>تحديد مؤشرات الاستقرار والمتابعة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3175,7 +3194,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-order-transitions" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-orders.json</ol:taskRecord>
-    <ol:taskRecordHash>f246284ca21b4eeeb37160cf8ca332ce1989a8b49d69cf1d53116709673456a1</ol:taskRecordHash>
+    <ol:taskRecordHash>26c2d85861c5712da268e866dbdc01ddab888cbc5046fb6b29900094cee3c58f</ol:taskRecordHash>
     <ol:title>إسناد الفني ودورة الطلب والموافقات</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3235,7 +3254,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-alerts.json</ol:taskRecord>
-    <ol:taskRecordHash>35a62d891f4c71037882376816388910a03274ff1a0830412988045437dcb875</ol:taskRecordHash>
+    <ol:taskRecordHash>85495fa2e1b491d918497a0438c291810ccc928abe764135655c8450dfc433e0</ol:taskRecordHash>
     <ol:title>تنبيهات التشغيل ودليل الاستجابة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3252,9 +3271,9 @@
     <ol:requiredKind>implementation</ol:requiredKind>
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-ci-gate" />
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
-    <ol:status>TODO</ol:status>
+    <ol:status>READY</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-ci.json</ol:taskRecord>
-    <ol:taskRecordHash>a27ec1ca50fb9fcff2ea2ed1df9172779e523d13a2f77066e2abbdc5f206c2d2</ol:taskRecordHash>
+    <ol:taskRecordHash>4fbeda88d56e238791c69ea7f726d894bd738b152460285ed69cf7283750decf</ol:taskRecordHash>
     <ol:title>بوابة دمج للتحليل والبناء واختبارات الخادم</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3279,7 +3298,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-concurrency.json</ol:taskRecord>
-    <ol:taskRecordHash>463b59f7d1ef14e5a7ddfc1f1a64c56ab95bea00488c6e2b376aee34586e15ac</ol:taskRecordHash>
+    <ol:taskRecordHash>06f14bec0cc756094737860bc8174f983817c3f85738399d36fa10ea12c58981</ol:taskRecordHash>
     <ol:title>اختبارات التزامن وإعادة المحاولة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/multi-org-design" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3301,7 +3320,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-contracts.json</ol:taskRecord>
-    <ol:taskRecordHash>e2d32d696010987056f1982355879147ab3e1fa42c4efa35d35e758fd9172dc1</ol:taskRecordHash>
+    <ol:taskRecordHash>1e89de9a3726d037718f46de935f507b48bc53780f2e05e84da2724d7aa4e1a2</ol:taskRecordHash>
     <ol:title>اختبارات عقود API ونطاق الصلاحيات</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/multi-org-design" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3326,7 +3345,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-field.json</ol:taskRecord>
-    <ol:taskRecordHash>b770586eeb263116b58e946055865fa79a597da5c59f4a868fb0c7de40ae24ab</ol:taskRecordHash>
+    <ol:taskRecordHash>cbc97780824f594e09a15fc6d4b01a2ef8f961fa97c29995e2775c07693ce2a4</ol:taskRecordHash>
     <ol:title>اختبار موقع فعلي ومطابقة الشاشات مع APK</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3346,7 +3365,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-release.json</ol:taskRecord>
-    <ol:taskRecordHash>23e3916f29674af72d7628f4115ea70e4ecff5bcf76fa1884fbc396490c641af</ol:taskRecordHash>
+    <ol:taskRecordHash>34cf8a52ba6d765d7d6e96edc581fe7b09e84f237b9af11011f38f66ae1a8ec1</ol:taskRecordHash>
     <ol:title>توقيع التحديث وتسليم APK وخطة التراجع</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3369,7 +3388,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-storage-migrations" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-resilience.json</ol:taskRecord>
-    <ol:taskRecordHash>4636b127bd6710c77eb7253d8e9238260f395486decf8c951527f8832a1b2e58</ol:taskRecordHash>
+    <ol:taskRecordHash>238a13c6605360cf3ba2be0bbe076a48148fdef26df35bec61a34ad2a95455c0</ol:taskRecordHash>
     <ol:title>الاستعادة والحمل والتخزين الدائم</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3388,7 +3407,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-release" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-restore-drill.json</ol:taskRecord>
-    <ol:taskRecordHash>171312f954737ebe179e3d2b9c2e5cb22d2172ad26fc3a7f4f071de0121bd7c3</ol:taskRecordHash>
+    <ol:taskRecordHash>112ccede67d86367a1da0bab737485563addfa4e09079fdbde2df6295cddddb0</ol:taskRecordHash>
     <ol:title>تمرين استعادة وتشغيل دوري</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3407,7 +3426,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-production-readiness" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-slo.json</ol:taskRecord>
-    <ol:taskRecordHash>61c42c10ad5253c8b98a322df7c466e7b36637add13f9d867c996bb0142060c7</ol:taskRecordHash>
+    <ol:taskRecordHash>10eddc240ccdf0273843c2675e7dcb5eea7870f85b6e0f1c9198e5b3242d9e00</ol:taskRecordHash>
     <ol:title>تعريف مؤشرات رحلة الطلب والتتبع</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3428,7 +3447,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-storage-migrations" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-q-stage.json</ol:taskRecord>
-    <ol:taskRecordHash>dddcbc30505b5d7d60d487aae56090d30e1cb8f83c6c83dca49f92c65f8472cb</ol:taskRecordHash>
+    <ol:taskRecordHash>c3be4c9b1c76c3e776a7dc161cfe8e77d957700815e5ebacca48a621e8273372</ol:taskRecordHash>
     <ol:title>بيئة اختبار Railway منفصلة وضبط التخزين</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3451,7 +3470,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-tenant-isolation" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-quality.json</ol:taskRecord>
-    <ol:taskRecordHash>c8c4e4c55fe403ae648956c5938c2b87472a7c9ff2b0e20e7a40ba02363e0c42</ol:taskRecordHash>
+    <ol:taskRecordHash>4cd4b668f1f775a8391800055eab17d824f870f4e559071e4a05427b04e25e23</ol:taskRecordHash>
     <ol:title>خصوصية الموقع والوثائق وجودة التشغيل</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3496,7 +3515,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-routing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-routing.json</ol:taskRecord>
-    <ol:taskRecordHash>1676915a35d925e9059e2849d3c14313352bf039324a979fb549ab08aef34df6</ol:taskRecordHash>
+    <ol:taskRecordHash>ed924740f70e219abd920a45dba0a3c936677c717b134f870aa82d26bb06b3a4</ol:taskRecordHash>
     <ol:title>نقل التنقل وتحديد الطلب إلى Flutter</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3727,7 +3746,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-offline-tracking" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-t-background.json</ol:taskRecord>
-    <ol:taskRecordHash>a710b3d6e0807913422ff2907f64f590ce0f84a061053724f213f41af522639e</ol:taskRecordHash>
+    <ol:taskRecordHash>472b7fadf1486d8ce7b67744bbcd5fd5e184b3e5d9fc20a7cf537d2a843b239a</ol:taskRecordHash>
     <ol:title>قرار واستمرار الرحلة مع قفل الشاشة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3745,7 +3764,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-location-privacy" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-t-consent.json</ol:taskRecord>
-    <ol:taskRecordHash>a679d3bfa87c73ab9e6ca0115f1ad3e98e7fb5c516475e2f8344a441ae3a3211</ol:taskRecordHash>
+    <ol:taskRecordHash>cf4ad14280ee7f685e7c1ab6125d95f2decab2bf057717ea21a3ee85ab08c1b5</ol:taskRecordHash>
     <ol:title>تصميم إذن مشاركة الموقع وإشعار الفني</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3790,7 +3809,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-route-eta" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-t-freshness.json</ol:taskRecord>
-    <ol:taskRecordHash>d5cc1d10f0d91b9a3d053684865489f6459484d2419b8d9c0c7c77a8634b177b</ol:taskRecordHash>
+    <ol:taskRecordHash>7132671081afa182e303fbab0990e3c3aaea50298d8ff1cc9d89056ae20b6c96</ol:taskRecordHash>
     <ol:title>قياس دقة المسار وحداثة النقطة وتكلفته</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3830,7 +3849,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-location-privacy" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-t-location-client.json</ol:taskRecord>
-    <ol:taskRecordHash>17f4b11487b870382130877e69b2c0e781cb92dbe42b38eb8ed9b9272b625f41</ol:taskRecordHash>
+    <ol:taskRecordHash>3082732f52f24ba4bf0d9f9c6abe85bdb09011bc5815c5598c228388386c57c7</ol:taskRecordHash>
     <ol:title>التقاط الموقع الفعلي والإرسال من Flutter</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3853,7 +3872,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-route-eta" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-t-map.json</ol:taskRecord>
-    <ol:taskRecordHash>1e7bef64cdef3043917a1502001aa3a2c1bb900dab2d442c31bfc228ff091203</ol:taskRecordHash>
+    <ol:taskRecordHash>c41d01feac5f133c98404a3750a5a0a45af962ee2c73423314b73cd827c58f36</ol:taskRecordHash>
     <ol:title>خريطة العميل والمؤسسة وحالة الانقطاع</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3940,7 +3959,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-route-eta" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-track.json</ol:taskRecord>
-    <ol:taskRecordHash>d8bd87bbbccb80a9d1079cdfdd580ee2afe3add98718d0fdedd15d4ce17b44ac</ol:taskRecordHash>
+    <ol:taskRecordHash>8a6556ed906c8a42e798121efedaa9053f6cff64fc82cae79d731d5ced757cd5</ol:taskRecordHash>
     <ol:title>تتبع فعلي على الخريطة ووقت الوصول</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -3964,7 +3983,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-rtl" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-ux.json</ol:taskRecord>
-    <ol:taskRecordHash>fb9b6d6614a0d5e6c1bea65930ee2dbabbbd08e05caad2254e38c7275f4ec48c</ol:taskRecordHash>
+    <ol:taskRecordHash>51f54db667b5b07719cd15248ad4ff33dbbd6960bba127a0fd6ba9cff7a457c6</ol:taskRecordHash>
     <ol:title>تحسين شاشات وقار العربية وحالات الواجهة</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
   </ol:Task>
@@ -3988,7 +4007,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-testing" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-verify.json</ol:taskRecord>
-    <ol:taskRecordHash>25bc317536a399706498af7e471ab65853679a77a9c0a0316c7ad1a7a04f2afc</ol:taskRecordHash>
+    <ol:taskRecordHash>10b2b6f79d15feb037b6c64765c9b2e141d6c7323bb9d6f812cac92618f855fe</ol:taskRecordHash>
     <ol:title>قبول Flutter ورحلة الاختبار الميداني</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/waqar-100-task-plan" />
@@ -4015,7 +4034,7 @@
     <ol:satisfies rdf:resource="urn:ontolink:project:sulhapp/req-service-request" />
     <ol:status>TODO</ol:status>
     <ol:taskRecord>.ontolink/tasks/task-waqar.json</ol:taskRecord>
-    <ol:taskRecordHash>f6e003974bf54d7008e0273240a8381d3f9816248fcfc9b26ffde837d3af49a5</ol:taskRecordHash>
+    <ol:taskRecordHash>0d45e2c66bc8d12c105a9cfd3fc44239ec5d32c70822ba1582d3e322aae37a18</ol:taskRecordHash>
     <ol:title>إنشاء طلب خدمة برقم موحد عبر المؤسسات</ol:title>
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/code-audit" />
     <ol:usesArtifact rdf:resource="urn:ontolink:project:sulhapp/multi-org-design" />

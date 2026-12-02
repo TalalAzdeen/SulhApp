@@ -43,8 +43,8 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 521,
+  "revision": 525,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:51:25.587506+00:00",
+  "updatedAt": "2026-12-02T17:53:15.187192+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-location-client"
 }
