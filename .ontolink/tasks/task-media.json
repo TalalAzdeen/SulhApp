@@ -51,7 +51,7 @@
       "id": "req-photos"
     }
   ],
-  "revision": 1191,
+  "revision": 1232,
   "risks": [
     {
       "id": "gap-media"
@@ -72,9 +72,14 @@
       "name": "Verified existing backend and Flutter behavior after separating account workspaces",
       "outcome": "PASS",
       "path": "docs/ontolink/authenticated-workspaces-evidence.txt"
+    },
+    {
+      "name": "Verified connected role workspaces and prior behavior after session invalidation handling",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-session-revocation-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:48:25.823536+00:00",
+  "updatedAt": "2026-12-03T08:51:49.140716+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

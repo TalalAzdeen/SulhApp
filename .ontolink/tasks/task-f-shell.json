@@ -62,7 +62,7 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 1218,
+  "revision": 1231,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -78,9 +78,14 @@
       "name": "Flutter authenticated role switch and PostgreSQL role and organization isolation",
       "outcome": "PASS",
       "path": "docs/ontolink/authenticated-workspaces-evidence.txt"
+    },
+    {
+      "name": "Verified connected role workspaces and prior behavior after session invalidation handling",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-session-revocation-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:48:28.906273+00:00",
+  "updatedAt": "2026-12-03T08:51:49.037344+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }

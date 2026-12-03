@@ -19,12 +19,18 @@ class ApiFailure implements Exception {
 }
 
 class SulhApi {
-  SulhApi(this.origin, this._sessionToken, {http.Client? client})
-    : _client = client ?? http.Client();
+  SulhApi(
+    this.origin,
+    this._sessionToken, {
+    http.Client? client,
+    this.expiresAt,
+  }) : _client = client ?? http.Client();
 
   final Uri origin;
   final String _sessionToken;
   final http.Client _client;
+  final DateTime? expiresAt;
+  void Function()? onSessionExpired;
 
   static Future<SulhApi> exchange(Uri origin, String providerToken) async {
     final client = http.Client();
@@ -37,7 +43,12 @@ class SulhApi {
         '/v1/auth/session',
       );
       final data = jsonDecode(response.body) as Map<String, dynamic>;
-      return SulhApi(origin, data['token'] as String, client: client);
+      return SulhApi(
+        origin,
+        data['token'] as String,
+        client: client,
+        expiresAt: DateTime.parse(data['expires_at'] as String),
+      );
     } catch (_) {
       client.close();
       rethrow;
@@ -80,15 +91,26 @@ class SulhApi {
     String path, {
     Uint8List? content,
     String? contentType,
-  }) => _send(
-    _client,
-    origin,
-    _sessionToken,
-    method,
-    path,
-    content: content,
-    contentType: contentType,
-  );
+  }) async {
+    try {
+      return await _send(
+        _client,
+        origin,
+        _sessionToken,
+        method,
+        path,
+        content: content,
+        contentType: contentType,
+      );
+    } on ApiFailure catch (error) {
+      if (error.status == 401) {
+        final expired = onSessionExpired;
+        onSessionExpired = null;
+        expired?.call();
+      }
+      rethrow;
+    }
+  }
 
   Future<Map<String, dynamic>> _object(String method, String path) async =>
       jsonDecode((await _request(method, path)).body) as Map<String, dynamic>;
@@ -198,5 +220,8 @@ class SulhApi {
     }
   }
 
-  void close() => _client.close();
+  void close() {
+    onSessionExpired = null;
+    _client.close();
+  }
 }

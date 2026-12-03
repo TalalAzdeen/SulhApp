@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:intl/intl.dart';
@@ -49,10 +51,41 @@ class ConnectedWorkspace extends StatefulWidget {
   State<ConnectedWorkspace> createState() => _ConnectedWorkspaceState();
 }
 
-class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
+class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
+    with WidgetsBindingObserver {
   SulhApi? _api;
+  Timer? _expiration;
   bool _busy = false;
   String? _message;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _api?.accountId().ignore();
+  }
+
+  void _expire(SulhApi api) {
+    if (!mounted || !identical(_api, api)) return;
+    _discardWorkspace(message: 'انتهت الجلسة. سجّل الدخول من جديد.');
+    api.close();
+  }
+
+  void _discardWorkspace({required String? message, bool signingOut = false}) {
+    _expiration?.cancel();
+    imageCache.clear();
+    imageCache.clearLiveImages();
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() {
+      _api = null;
+      _busy = signingOut;
+      _message = message;
+    });
+  }
 
   Future<void> _login() async {
     setState(() {
@@ -73,6 +106,11 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
       final api = await SulhApi.exchange(widget.origin, token);
       if (mounted) {
         setState(() => _api = api);
+        api.onSessionExpired = () => _expire(api);
+        _expiration = Timer(
+          api.expiresAt!.difference(DateTime.now()),
+          () => _expire(api),
+        );
       } else {
         await api.signOut();
       }
@@ -87,11 +125,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
 
   Future<void> _logout() async {
     final api = _api;
-    setState(() {
-      _api = null;
-      _busy = true;
-      _message = null;
-    });
+    _discardWorkspace(message: null, signingOut: true);
     try {
       await api?.signOut();
     } catch (_) {
@@ -105,6 +139,8 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _expiration?.cancel();
     _api?.close();
     super.dispose();
   }
@@ -296,11 +332,6 @@ class _OrganizationWorkspaceState extends State<_OrganizationWorkspace> {
   @override
   Widget build(BuildContext context) {
     final organization = _organization;
-    final memberships = widget.organizations[organization]!;
-    final roles = memberships.map((row) => row['role_key']).toSet();
-    final catalog = roles.contains('owner') || roles.contains('operations');
-    final finance = roles.contains('owner') || roles.contains('finance');
-    final initial = memberships.first;
 
     return Column(
       children: [
@@ -317,27 +348,50 @@ class _OrganizationWorkspaceState extends State<_OrganizationWorkspace> {
                 ),
             ],
             onChanged: (selected) {
-              if (selected != null) setState(() => _organization = selected);
+              if (selected != null && selected != _organization) {
+                imageCache.clear();
+                imageCache.clearLiveImages();
+                setState(() => _organization = selected);
+              }
             },
           ),
         ),
         Expanded(
           child: _LoadPanel(
             key: ValueKey(organization),
-            load: () async => (
-              settings: catalog
-                  ? await widget.api.organizationSettings(organization)
-                  : null,
-              orders: catalog
-                  ? await widget.api.orders(organization: organization)
-                  : <_Record>[],
-              payments: finance
-                  ? await widget.api.organizationFinance(organization)
-                  : <_Record>[],
-            ),
+            load: () async {
+              final records = await widget.api.memberships();
+              final memberships = records
+                  .where((row) => row['organization_id'] == organization)
+                  .toList();
+              final activeRoles = memberships
+                  .map((row) => row['role_key'])
+                  .toSet();
+              final canOperate =
+                  activeRoles.contains('owner') ||
+                  activeRoles.contains('operations');
+              final canFinance =
+                  activeRoles.contains('owner') ||
+                  activeRoles.contains('finance');
+              if (!canOperate && !canFinance) throw const ApiFailure(404);
+              return (
+                canOperate: canOperate,
+                canFinance: canFinance,
+                identity: memberships.first,
+                settings: canOperate
+                    ? await widget.api.organizationSettings(organization)
+                    : null,
+                orders: canOperate
+                    ? await widget.api.orders(organization: organization)
+                    : <_Record>[],
+                payments: canFinance
+                    ? await widget.api.organizationFinance(organization)
+                    : <_Record>[],
+              );
+            },
             children: (context, data) {
               final identity =
-                  data.settings?['identity'] as _Record? ?? initial;
+                  data.settings?['identity'] as _Record? ?? data.identity;
               final services =
                   data.settings?['services'] as List<dynamic>? ?? const [];
               final logo = Uri.tryParse(identity['logo_url'] as String? ?? '');
@@ -361,7 +415,7 @@ class _OrganizationWorkspaceState extends State<_OrganizationWorkspace> {
                         )
                       : const Icon(Icons.business_outlined),
                 ),
-                if (catalog) ...[
+                if (data.canOperate) ...[
                   const ListTile(title: Text('كتالوج الخدمات')),
                   if (!services.any((row) => row['active'] == true))
                     const ListTile(title: Text('لا توجد خدمات نشطة.')),
@@ -372,7 +426,7 @@ class _OrganizationWorkspaceState extends State<_OrganizationWorkspace> {
                   const ListTile(title: Text('طلبات المؤسسة')),
                   ..._orderTiles(widget.api, data.orders),
                 ],
-                if (finance) ...[
+                if (data.canFinance) ...[
                   const ListTile(title: Text('الحركات المالية')),
                   if (data.payments.isEmpty)
                     const ListTile(title: Text('لا توجد حركات مالية.')),
@@ -416,9 +470,12 @@ class _LoadPanelState<T> extends State<_LoadPanel<T>> {
   late Future<T> _data = widget.load();
 
   Future<void> _refresh() async {
-    setState(() => _data = widget.load());
+    final refreshed = widget.load();
+    setState(() {
+      _data = refreshed;
+    });
     try {
-      await _data;
+      await refreshed;
     } catch (_) {
       // The future builder displays the request error.
     }

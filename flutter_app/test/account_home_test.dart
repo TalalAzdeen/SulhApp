@@ -8,15 +8,33 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('an invalidated session notifies its workspace once', () async {
+    var status = 403;
+    var expirations = 0;
+    final api = SulhApi(
+      Uri.parse('https://field.example'),
+      'fixture-session',
+      client: MockClient((_) async => http.Response('', status)),
+    )..onSessionExpired = () => expirations++;
+    addTearDown(api.close);
+    await expectLater(api.accountId(), throwsA(isA<ApiFailure>()));
+    expect(expirations, 0);
+    status = 401;
+    await expectLater(api.accountId(), throwsA(isA<ApiFailure>()));
+    await expectLater(api.accountId(), throwsA(isA<ApiFailure>()));
+    expect(expirations, 1);
+  });
+
   testWidgets('switches authenticated roles and scoped organization catalogs', (
     tester,
   ) async {
     final requests = <Uri>[];
+    var secondRevoked = false;
     final api = SulhApi(
       Uri.parse('https://field.example'),
       'fixture-session',
       client: MockClient((request) async {
-        expect(request.headers['authorization'], 'Bearer fixture-session');
+        expectSync(request.headers['authorization'], 'Bearer fixture-session');
         final path = request.url.path;
         requests.add(request.url);
         Object data;
@@ -28,11 +46,12 @@ void main() {
                 'role_key': 'operations',
                 'display_name': 'مؤسسة النور',
               },
-              {
-                'organization_id': 'second',
-                'role_key': 'operations',
-                'display_name': 'مؤسسة السهل',
-              },
+              if (!secondRevoked)
+                {
+                  'organization_id': 'second',
+                  'role_key': 'operations',
+                  'display_name': 'مؤسسة السهل',
+                },
               {
                 'organization_id': 'tech',
                 'role_key': 'technician',
@@ -154,5 +173,14 @@ void main() {
         {'scope': 'organization', 'organization': 'second'},
       ],
     );
+    secondRevoked = true;
+    final refresh = tester
+        .state<RefreshIndicatorState>(find.byType(RefreshIndicator))
+        .show();
+    await tester.pumpAndSettle();
+    await refresh;
+    expect(find.text('الكهرباء'), findsNothing);
+    expect(find.text('الطلب SECOND'), findsNothing);
+    expect(find.text('إعادة المحاولة'), findsOneWidget);
   });
 }

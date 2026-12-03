@@ -41,8 +41,8 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1218,
+  "revision": 1231,
   "type": "Task",
-  "updatedAt": "2026-12-03T08:48:28.910538+00:00",
+  "updatedAt": "2026-12-03T08:51:49.042077+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-consent"
 }

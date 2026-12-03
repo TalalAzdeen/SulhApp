@@ -1,0 +1,18 @@
+SulhApp Flutter session expiry and organization revocation verification
+
+Flutter 3.50.1 reported no analysis findings and passed all 7 tests.
+With a synthetic server response, a 403 preserved the session and two
+successive 401 responses notified the workspace only once. A widget
+test revoked the selected organization's membership while its catalog
+and orders were open. Refresh then removed both the previous catalog
+and orders and showed the retry action.
+
+The Android app uses the server's expires_at deadline, returns to the
+login screen on expiry, closes the HTTP client and clears displayed
+data on expiry and explicit sign-out. On resume, it asks the server to
+validate the account. Organization loads re-read the membership before
+requesting the relevant views. No live service was contacted during
+these tests.
+
+Process-death recovery on Android with a configured identity provider
+and a stored server order remains to be exercised.

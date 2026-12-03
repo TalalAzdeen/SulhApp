@@ -9,7 +9,7 @@
   },
   "formatVersion": 4,
   "id": "task-f-session",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "أضيف الإغلاق عند انتهاء الجلسة أو رفضها، ومسح بيانات العرض وفحص العضوية عند فتح سياق المؤسسة. يبقى اختبار استعادة طلب بعد إعادة تشغيل تطبيق Android متصل بالخادم ومزود الهوية.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -35,6 +35,8 @@
       "urn:ontolink:project:sulhapp/req-tenant-isolation"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/flutter-expiration-and-membership-refresh",
+      "urn:ontolink:project:sulhapp/flutter-expiration-api-notification",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -50,8 +52,15 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 1218,
+  "revision": 1237,
+  "testResults": [
+    {
+      "name": "Flutter 401 session invalidation and organization membership revocation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-session-revocation-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:48:28.906002+00:00",
+  "updatedAt": "2026-12-03T08:51:49.795868+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-session"
 }
