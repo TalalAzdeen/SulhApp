@@ -48,7 +48,7 @@
       "id": "req-settings"
     }
   ],
-  "revision": 504,
+  "revision": 585,
   "testResults": [
     {
       "name": "test_cancellation_race_and_account_order_pagination",
@@ -64,9 +64,14 @@
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:11.085972+00:00",
+  "updatedAt": "2026-12-03T06:51:04.782521+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-preferences"
 }

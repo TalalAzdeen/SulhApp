@@ -49,7 +49,7 @@
       "id": "req-payment"
     }
   ],
-  "revision": 513,
+  "revision": 594,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -70,9 +70,14 @@
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:11.705309+00:00",
+  "updatedAt": "2026-12-03T06:51:05.500721+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-extras"
 }

@@ -43,7 +43,7 @@
       "id": "req-offline-tracking"
     }
   ],
-  "revision": 521,
+  "revision": 597,
   "testResults": [
     {
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
@@ -54,9 +54,14 @@
       "name": "استكشاف جلسة الفني واستعادة آخر تسلسل",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-session-discovery-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:51:25.587274+00:00",
+  "updatedAt": "2026-12-03T06:51:05.754295+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-ingest"
 }

@@ -259,13 +259,19 @@ def order_router(settings):
         return info
 
     @router.get("/orders/{order}/events")
-    def events(order: UUID, after: Annotated[int, Query(ge=0)] = 0, auth=context):
+    def events(
+        order: UUID,
+        after: Annotated[int, Query(ge=0, le=2**31 - 1)] = 0,
+        last_event_id: Annotated[int | None, Header(alias="Last-Event-ID", ge=0, le=2**31 - 1)] = None,
+        auth=context,
+    ):
         db, user, _ = auth
-        order_subject(db,order,user)
+        order_subject(db,order,user,lock=True)
+        cursor = max(after, last_event_id or 0)
         rows = db.execute("""
             SELECT version,state,occurred_at FROM order_events
             WHERE order_id=%s AND version>%s ORDER BY version LIMIT 100
-        """, (order,after)).fetchall()
+        """, (order,cursor)).fetchall()
         # Each bounded feed request rechecks membership and assignment before it
         # returns events. Clients reconnect with the last version.
         data = "".join(

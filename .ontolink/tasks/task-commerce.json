@@ -51,13 +51,13 @@
       "id": "req-no-plans"
     }
   ],
-  "revision": 525,
+  "revision": 595,
   "risks": [
     {
       "id": "gap-payment"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:53:15.179110+00:00",
+  "updatedAt": "2026-12-03T06:51:05.571523+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-commerce"
 }

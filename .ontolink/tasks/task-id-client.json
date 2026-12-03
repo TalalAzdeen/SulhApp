@@ -48,7 +48,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 498,
+  "revision": 579,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -64,9 +64,14 @@
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:10.530118+00:00",
+  "updatedAt": "2026-12-03T06:51:04.352790+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-client"
 }

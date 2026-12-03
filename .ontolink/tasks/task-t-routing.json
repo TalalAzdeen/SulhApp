@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-t-routing",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يعرض API المسافة والمدة والمسار أو حالة التعذر. نجح الاختبار بقيمة مزود محاكاة، وبقي التحقق بمحرك توجيه فعلي.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
@@ -31,6 +31,7 @@
       "urn:ontolink:project:sulhapp/req-route-eta"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/order-tracking-route-provider",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +43,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 521,
+  "revision": 606,
+  "testResults": [
+    {
+      "name": "اختبار محول التوجيه مع واجهة HTTP محلية مطابقة لعقد OSRM",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:51:25.587873+00:00",
+  "updatedAt": "2026-12-03T06:51:06.358968+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-routing"
 }

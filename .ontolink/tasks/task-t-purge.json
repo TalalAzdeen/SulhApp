@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-purge",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "يحذف العامل آخر نقطة بعد انتهاء الجلسة أو إغلاقها ويحتفظ بسجل حالة الطلب. ثبتت النتيجة وإعادة التشغيل دون حذف مكرر في PostgreSQL.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "حذف إحداثيات الرحلة وحماية السجلات"
   },
   "relationships": {
@@ -32,6 +32,7 @@
       "urn:ontolink:project:sulhapp/req-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/order-tracking-retention-worker",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +44,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 515,
+  "revision": 605,
+  "testResults": [
+    {
+      "name": "تنظيف العامل لنقاط الجلسات المغلقة والمنتهية",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:11.844073+00:00",
+  "updatedAt": "2026-12-03T06:51:06.284399+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-purge"
 }

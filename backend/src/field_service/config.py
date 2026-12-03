@@ -15,6 +15,7 @@ class Settings:
     requests_per_minute: int = 120
     oidc_issuer: str | None = None
     oidc_audience: str | None = None
+    osrm_origin: str | None = None
 
     @classmethod
     def load(cls, environ: Mapping[str, str] | None = None) -> "Settings":
@@ -51,11 +52,26 @@ class Settings:
                 or parsed.query or parsed.fragment or issuer.endswith("/")
             ):
                 raise ValueError("OIDC_ISSUER must be a trusted HTTPS issuer URL")
+        osrm = env.get("OSRM_ORIGIN") or None
+        if osrm:
+            try:
+                origin = urlsplit(osrm)
+                allowed_origin = (
+                    origin.scheme == "https" or (origin.scheme == "http" and environment in {"local", "test"}
+                    and origin.hostname in {"localhost", "127.0.0.1", "::1"})
+                ) and origin.hostname and (origin.port is None or origin.port > 0)
+            except ValueError:
+                allowed_origin = False
+            if (
+                not allowed_origin or origin.username is not None or origin.password is not None
+                or origin.path not in {"", "/"} or origin.query or origin.fragment
+            ):
+                raise ValueError("OSRM_ORIGIN must be a trusted HTTPS origin")
         return cls(
             environment, database_url,
             _integer(env, "BODY_LIMIT_BYTES", 1_048_576, 256, 16 * 1024 * 1024),
             _integer(env, "REQUESTS_PER_MINUTE", 120, 1, 100_000),
-            issuer, audience,
+            issuer, audience, osrm.rstrip("/") if osrm else None,
         )
 
 

@@ -45,13 +45,13 @@
       "id": "req-services"
     }
   ],
-  "revision": 510,
+  "revision": 591,
   "risks": [
     {
       "id": "gap-service-input"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:11.486090+00:00",
+  "updatedAt": "2026-12-03T06:51:05.228821+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

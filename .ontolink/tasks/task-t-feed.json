@@ -8,13 +8,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-feed",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "استعاد الاتصال الأحداث برقم آخر حدث. توقفت الدفعات عند إبطال العضوية والجلسة، وحُجبت نقطة الإسناد السابق عند نقل الطلب.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "قناة الأحداث المصرح بها لكل طلب"
   },
   "relationships": {
@@ -36,6 +36,7 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/multi-org-design",
+      "urn:ontolink:project:sulhapp/order-tracking-visible-feed",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -50,8 +51,15 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 521,
+  "revision": 604,
+  "testResults": [
+    {
+      "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:51:25.586822+00:00",
+  "updatedAt": "2026-12-03T06:51:06.212984+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

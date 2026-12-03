@@ -49,8 +49,8 @@
       "id": "req-storage-migrations"
     }
   ],
-  "revision": 525,
+  "revision": 606,
   "type": "Task",
-  "updatedAt": "2026-12-02T17:53:15.184790+00:00",
+  "updatedAt": "2026-12-03T06:51:06.357682+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-resilience"
 }

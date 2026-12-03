@@ -305,6 +305,8 @@ class DatabaseTests(unittest.TestCase):
         self.rejects(psycopg.errors.UniqueViolation, "INSERT INTO payment_events VALUES ('gateway','sandbox','a',%s)", (payment,))
 
     def test_retention_and_query_plans(self):
+        from field_service.worker import purge_tracking
+
         org, member, visit, order, _ = self.trip()
         offer = self.offer(org, member, visit)
         assignment = self.insert("""
@@ -316,11 +318,22 @@ class DatabaseTests(unittest.TestCase):
             VALUES (%s,%s,now()+interval '30 minutes') RETURNING id
         """, (org, assignment))
         self.assertTrue(self.insert("SELECT save_latest_location(%s,1,now(),24.7,46.7,15)", (session,)))
-        self.assertEqual(self.insert("SELECT purge_latest_locations(now(),1)"), 0)
+        self.assertEqual(purge_tracking(self.db), 0)
         self.db.execute("UPDATE tracking_sessions SET ended_at=now() WHERE id=%s", (session,))
-        self.assertEqual(self.insert("SELECT purge_latest_locations(now(),1)"), 1)
+        self.assertEqual(purge_tracking(self.db), 1)
         self.assertEqual(self.insert("SELECT count(*) FROM tracking_sessions WHERE id=%s", (session,)), 1)
         self.assertEqual(self.insert("SELECT count(*) FROM latest_locations WHERE session_id=%s", (session,)), 0)
+        expired = self.insert("""
+            INSERT INTO tracking_sessions (organization_id,assignment_id,started_at,expires_at)
+            VALUES (%s,%s,now()-interval '2 hours',now()+interval '1 minute') RETURNING id
+        """, (org, assignment))
+        self.assertTrue(self.insert("SELECT save_latest_location(%s,1,now()-interval '1 hour',24.7,46.7,15)", (expired,)))
+        self.db.execute("UPDATE tracking_sessions SET expires_at=now()-interval '1 second' WHERE id=%s", (expired,))
+        events_before = self.insert("SELECT count(*) FROM order_events WHERE order_id=%s", (order,))
+        self.assertEqual(purge_tracking(self.db), 1)
+        self.assertEqual(purge_tracking(self.db), 0)
+        self.assertEqual(self.insert("SELECT count(*) FROM order_events WHERE order_id=%s", (order,)), events_before)
+        self.assertEqual(self.insert("SELECT count(*) FROM latest_locations WHERE session_id=%s", (expired,)), 0)
         customer = self.insert("SELECT customer_id FROM service_orders WHERE id=%s", (order,))
         self.db.execute("SET LOCAL enable_seqscan = off")
         customer_plan = self.db.execute("""

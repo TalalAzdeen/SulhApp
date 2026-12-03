@@ -57,7 +57,7 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 510,
+  "revision": 591,
   "risks": [
     {
       "id": "gap-organization"
@@ -73,9 +73,14 @@
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:11.490298+00:00",
+  "updatedAt": "2026-12-03T06:51:05.234117+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

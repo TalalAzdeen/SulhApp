@@ -57,15 +57,20 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 353,
+  "revision": 575,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-02-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:34:23.637734+00:00",
+  "updatedAt": "2026-12-03T06:51:04.032483+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-authz"
 }

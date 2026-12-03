@@ -1,0 +1,26 @@
+SulhApp tracking feed, point visibility, retention, and route verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: 31 tests passed with isolated PostgreSQL and Keycloak.
+
+The order event test resumed from a previously received event ID and returned
+only the newer status. It checked that a customer could use the original query
+cursor, a different customer was denied, a revoked organization membership
+could no longer reconnect, and a revoked technician session received HTTP 401.
+The bounded event response contained no coordinates.
+
+During transfer, the previous organization's latest point disappeared from
+authorized views and the former organization and technician were denied access.
+The new organization saw an inactive trip without a previous point. A write
+to the replaced technician's session was denied.
+
+The normal worker cleanup preserved the active test point, removed points for
+both closed and expired sessions, and preserved the order's status event count.
+Repeating the cleanup removed no further records. Status event queries do not
+return coordinates.
+
+Route tests used a local HTTP fixture that implemented the OSRM route contract.
+They verified the request coordinate order, provider geometry, duration and
+distance, the unavailable response when the fixture reported no route, and
+rejection when authorization was revoked during the provider call. This test
+exercised the adapter using synthetic response data.

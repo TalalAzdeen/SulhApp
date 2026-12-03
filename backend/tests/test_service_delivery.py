@@ -3,8 +3,9 @@ import secrets
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Barrier
+from threading import Barrier, Thread
 
 import psycopg
 from fastapi.testclient import TestClient
@@ -287,6 +288,13 @@ class ServiceDeliveryTests(unittest.TestCase):
             SELECT s.id FROM tracking_sessions s JOIN technician_assignments a ON a.id=s.assignment_id
             WHERE a.offer_id=%s AND s.ended_at IS NULL
         """,(accepted,))["id"]
+        tracking_path = f"/v1/orders/{order_id}/tracking/location"
+        self.call("POST", f"/v1/orders/{order_id}/tracking/{session}/points", third, 204, {
+            "sequence": 1, "captured_at": datetime.now(timezone.utc).isoformat(),
+            "latitude": 24.7, "longitude": 46.7, "accuracy_meters": 10,
+        })
+        self.assertEqual(self.call("GET", tracking_path, owner, 200)["point"]["sequence"], 1)
+        self.call("GET", tracking_path, other_owner, 404)
         proposal = self.call("POST",f"/v1/organizations/{other}/orders/{order_id}/provider-offers",self.customer,201,
                              {"service_id":str(other_svc)})["id"]
         self.call("POST",f"/v1/orders/{order_id}/reassign",self.customer,409,{
@@ -302,6 +310,10 @@ class ServiceDeliveryTests(unittest.TestCase):
             "latitude": 24.7, "longitude": 46.7, "accuracy_meters": 10,
         })
         self.call("GET",f"/v1/orders/{order_id}/events",third,404)
+        self.call("GET", tracking_path, owner, 404)
+        self.call("GET", tracking_path, third, 404)
+        self.assertEqual(self.call("GET", tracking_path, other_owner, 200),
+                         {"status": "inactive", "session_id": None, "point": None})
         self.call("GET",f"/v1/orders/{order_id}",owner,404)
         self.assertEqual(self.execute("""
             SELECT count(*) FROM order_events WHERE order_id=%s AND reason='transfer'
@@ -373,6 +385,97 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.assertEqual((latest["sequence"], latest["latitude"]), (2, 24.72))
         self.assertEqual(self.call("GET", active_route, technician, 200),
                          {"session_id": str(session["id"]), "last_sequence": 2})
+
+    def test_order_feed_resumes_and_rechecks_membership_before_returning_events(self):
+        org, owner, service, area = self.organization("order-feed")
+        technician, membership = self.technician(org, owner, service, area, 24.71)
+        dispatcher = self.actor("Operations")
+        operations = self.member(org, owner, dispatcher, "operations")
+        unrelated = self.actor("Unrelated customer")
+        order = self.make_order("feed", self.make_quote(org, service)["id"])
+        path = f"/v1/orders/{order['id']}/events"
+        before = self.call("GET", path, dispatcher, 200)
+        self.assertIn(f"id: {order['version']}\n", before)
+        self.call("GET", path, unrelated, 404)
+
+        offer = self.offer(order["id"], owner, membership)
+        assigned = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        resumed = self.call("GET", path, dispatcher, 200, **{"Last-Event-ID": str(order["version"])})
+        self.assertIn(f"id: {assigned['version']}\n", resumed)
+        self.assertNotIn(f"id: {order['version']}\n", resumed)
+        self.assertNotIn("latitude", resumed)
+        self.assertEqual(self.call("GET", f"{path}?after={assigned['version']}", self.customer, 200), "")
+
+        self.call("DELETE", f"/v1/organizations/{org}/memberships/{operations}", owner, 204)
+        self.call("GET", path, dispatcher, 404, **{"Last-Event-ID": str(assigned["version"])})
+        self.call("DELETE", "/v1/auth/session", technician, 204)
+        self.call("GET", path, technician, 401, **{"Last-Event-ID": str(assigned["version"])})
+
+    def test_trip_route_returns_provider_geometry_and_fails_closed(self):
+        fixture = self
+        calls = []
+        provider_code = "Ok"
+        revoke = False
+
+        class RoutingFixture(BaseHTTPRequestHandler):
+            def do_GET(self):
+                calls.append(self.path)
+                if revoke:
+                    fixture.execute("UPDATE app_sessions SET revoked_at=now() WHERE token_hash=%s",
+                                    (_session_digest(fixture.customer[1]),))
+                body = json.dumps({"code": provider_code, "routes": [{
+                    "distance": 950, "duration": 186,
+                    "geometry": {"type": "LineString", "coordinates": [[46.71, 24.71], [46.7, 24.7]]},
+                }]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *_):
+                pass
+
+        provider = ThreadingHTTPServer(("127.0.0.1", 0), RoutingFixture)
+        worker = Thread(target=provider.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(provider.server_close)
+        self.addCleanup(worker.join, 5)
+        self.addCleanup(provider.shutdown)
+        self.app = create_service_app(Settings("test", self.url, requests_per_minute=10_000,
+            osrm_origin=f"http://127.0.0.1:{provider.server_port}"))
+        self.client = self.enterContext(TestClient(self.app))
+
+        org, owner, service, area = self.organization("routing")
+        technician, membership = self.technician(org, owner, service, area, 24.71)
+        order = self.make_order("route", self.make_quote(org, service)["id"])
+        offer = self.offer(order["id"], owner, membership)
+        assigned = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        base = f"/v1/orders/{order['id']}/tracking"
+        self.call("POST", f"/v1/orders/{order['id']}/transitions", technician, 200,
+                  {"status": "en_route", "expected_version": assigned["version"]})
+        self.assertEqual(self.call("GET", f"{base}/route", self.customer, 200)["status"], "awaiting_location")
+        self.assertEqual(calls, [])
+        session = self.call("GET", base, technician, 200)["session_id"]
+        self.call("POST", f"{base}/{session}/points", technician, 204, {
+            "sequence": 1, "captured_at": datetime.now(timezone.utc).isoformat(),
+            "latitude": 24.71, "longitude": 46.71, "accuracy_meters": 10,
+        })
+        self.call("GET", f"{base}/route", self.actor("unrelated"), 404)
+        self.assertEqual(calls, [])
+        route = self.call("GET", f"{base}/route", self.customer, 200)
+        self.assertEqual(route["status"], "available")
+        estimate = route["estimate"]
+        self.assertEqual((estimate["provider"], estimate["duration_seconds"], estimate["distance_meters"]),
+                         ("osrm", 186, 950))
+        self.assertEqual(estimate["geometry"]["coordinates"], [[46.71, 24.71], [46.7, 24.7]])
+        self.assertEqual(calls, ["/route/v1/driving/46.710000,24.710000;46.700000,24.700000?overview=simplified&geometries=geojson"])
+
+        provider_code = "NoRoute"
+        self.assertEqual(self.call("GET", f"{base}/route", self.customer, 200),
+                         {"status": "unavailable", "estimate": None})
+        provider_code = "Ok"
+        revoke = True
+        self.call("GET", f"{base}/route", self.customer, 401)
 
     def test_cancellation_race_and_account_order_pagination(self):
         org, owner, service, area = self.organization("race")

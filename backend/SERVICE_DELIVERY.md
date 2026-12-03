@@ -33,12 +33,24 @@ The earlier contract remains a regression check for the API foundation.
   time zone, an increasing sequence, coordinates and accuracy. An exact retry
   returns HTTP 204 without altering the stored point. A stale or conflicting
   sample returns HTTP 409.
+- Authorized order participants can read the active trip's latest point through
+  `GET /v1/orders/{order}/tracking/location`. An inactive trip has no point.
+  After reassignment the former organization and technician lose access to that
+  location. The worker removes stored points after a session ends or expires.
+  It checks every minute and drains full batches of 500 once per second.
+  Run `python -m field_service.worker --purge-tracking` for one cleanup batch.
+- `GET /v1/orders/{order}/tracking/route` estimates distance, duration, and
+  geometry through the configured `OSRM_ORIGIN`. Set it to an approved HTTPS
+  provider origin. HTTP loopback is allowed in local and test environments.
+  A missing or older-than-two-minute point yields `awaiting_location`. A
+  missing provider or invalid route yields `unavailable` without an estimate.
 - A transfer uses a target provider's authorization and the customer's
   confirmation. An internal requeue uses operations authorization. Closing the
   old assignment and tracking sessions, applying changes to the order, and
   recording the event happen in the same database transaction.
 - The authorized order event endpoint returns a bounded SSE batch. Reconnect
-  with `after=<version>` to check current access and resume. Attachments return
+  with `Last-Event-ID` or `after=<version>` to check current access and resume.
+  An unauthorized reconnect receives no events. Attachments return
   metadata. Object delivery and mobile location sharing have their own tasks.
 - The finance read endpoint is role scoped. Payment capture, billing and
   withdrawal remain independent capabilities.

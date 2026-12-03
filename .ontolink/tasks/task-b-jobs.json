@@ -49,15 +49,20 @@
       "id": "req-production-readiness"
     }
   ],
-  "revision": 332,
+  "revision": 572,
   "testResults": [
     {
       "name": "test_idempotency_scope_and_worker_retry_dead_replay",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:31.491407+00:00",
+  "updatedAt": "2026-12-03T06:51:03.791211+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-jobs"
 }

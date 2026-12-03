@@ -66,11 +66,20 @@ def replay_dead(db: psycopg.Connection, event_id: int) -> bool:
         """, (event_id,)).rowcount)
 
 
+def purge_tracking(db: psycopg.Connection) -> int:
+    with db.transaction():
+        count = db.execute("SELECT purge_latest_locations(statement_timestamp(), 500)").fetchone()[0]
+    if count:
+        logger.info("tracking_locations_purged count=%s", count)
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description="Process durable field-service events")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--once", action="store_true")
     mode.add_argument("--replay-dead", type=int)
+    mode.add_argument("--purge-tracking", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     with psycopg.connect(Settings.load().database_url, autocommit=True) as db:
@@ -78,7 +87,14 @@ def main():
             if not replay_dead(db, args.replay_dead):
                 parser.exit(1, "Event is missing or is not in the dead queue\n")
             return
+        if args.purge_tracking:
+            purge_tracking(db)
+            return
+        next_purge = 0.0
         while True:
+            if time.monotonic() >= next_purge:
+                count = purge_tracking(db)
+                next_purge = time.monotonic() + (1 if count == 500 else 60)
             worked = process_next(db)
             if args.once:
                 return

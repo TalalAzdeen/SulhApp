@@ -61,7 +61,7 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 497,
+  "revision": 577,
   "risks": [
     {
       "id": "gap-identity"
@@ -77,9 +77,14 @@
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-point-ingest-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
+      "outcome": "PASS",
+      "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:49:10.414838+00:00",
+  "updatedAt": "2026-12-03T06:51:04.197835+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

@@ -11,20 +11,24 @@ from .http_support import request_id
 from .identity import _credential, _session_digest, bearer
 
 
+def active_session_user(db, digest):
+    session = db.execute("""
+        SELECT u.id FROM app_sessions s JOIN users u ON u.id=s.user_id
+        WHERE token_hash=%s AND s.expires_at>statement_timestamp()
+        AND s.revoked_at IS NULL AND u.disabled_at IS NULL
+    """, (digest,)).fetchone()
+    if not session:
+        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+    return session["id"]
+
+
 def authenticated_exchange(settings: Settings) -> Callable:
     def authenticated(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
         digest = _session_digest(_credential(auth))
         try:
             with psycopg.connect(settings.database_url, row_factory=dict_row, connect_timeout=2) as db:
                 db.execute("SELECT set_config('field_service.request_id', %s, true)", (request_id.get() or "",))
-                session = db.execute("""
-                    SELECT u.id FROM app_sessions s JOIN users u ON u.id=s.user_id
-                    WHERE token_hash=%s AND s.expires_at>statement_timestamp()
-                    AND s.revoked_at IS NULL AND u.disabled_at IS NULL
-                """, (digest,)).fetchone()
-                if not session:
-                    raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-                yield db, session["id"], digest
+                yield db, active_session_user(db, digest), digest
         except (psycopg.errors.UniqueViolation, psycopg.errors.SerializationFailure,
                 psycopg.errors.DeadlockDetected, psycopg.errors.ForeignKeyViolation):
             raise HTTPException(409) from None
