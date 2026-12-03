@@ -105,7 +105,25 @@ jobs:
         run: |
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdk_root="$RUNNER_TEMP/sulh-android-sdk"
+            archive="$RUNNER_TEMP/commandlinetools.zip"
+            url=https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
+            curl --fail --silent --show-error --location --retry 2 --output "$archive" "$url"
+            echo "4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583  $archive" | sha256sum --check
+            unzip -q "$archive" -d "$RUNNER_TEMP/sulh-android-tools"
+            mkdir -p "$sdk_root/cmdline-tools"
+            mv "$RUNNER_TEMP/sulh-android-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
+            sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+            (set +o pipefail; yes | "$sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null)
+          fi
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          "$sdkmanager" --sdk_root="$sdk_root" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
       - name: Analyze, test and build Flutter
         working-directory: flutter_app
         env:
