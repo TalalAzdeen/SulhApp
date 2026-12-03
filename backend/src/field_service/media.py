@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Body, Depends, Header, HTTPException, Path, Response
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .access import authenticated_exchange, order_subject
+from .access import authenticated_exchange, order_subject, require_reviewer
 from .identity import _session_digest
 
 IMAGE_FORMATS = {"image/jpeg": ("JPEG", "jpg"), "image/png": ("PNG", "png")}
@@ -100,16 +100,18 @@ def media_router(settings):
     @router.get("/orders/{order}/attachments")
     def list_visit_images(order: UUID, response: Response, auth=context):
         db, user, _ = auth
-        _, engagement, role = order_subject(db, order, user, lock=True)
+        order_row, engagement, role = order_subject(db, order, user, lock=True)
         if not engagement:
             raise HTTPException(404)
         response.headers["Cache-Control"] = "no-store"
         return db.execute("""
-            SELECT a.id,a.purpose,a.phase,p.media_type,octet_length(p.content) AS size_bytes
+            SELECT a.id,a.purpose,a.phase,p.media_type,octet_length(p.content) AS size_bytes,
+                a.owner_id=%s AND %s AS can_remove
             FROM attachments a JOIN attachment_payloads p ON p.attachment_id=a.id
             WHERE a.order_id=%s AND a.engagement_id=%s AND (%s<>'technician' OR a.owner_id=%s)
             ORDER BY a.id
-        """, (order, engagement["id"], role, user)).fetchall()
+        """, (user, order_row["state"] not in {"cancelled", "completed"},
+              order, engagement["id"], role, user)).fetchall()
 
     @router.post("/technician-profile/documents", status_code=201, responses={415: {"description": "Unsupported media type"}})
     def upload_verification_document(content: RAW_FILE, content_type: MEDIA_TYPE, auth=context):
@@ -124,10 +126,48 @@ def media_router(settings):
         verification_access(db, technician, user)
         response.headers["Cache-Control"] = "no-store"
         return db.execute("""
-            SELECT a.id,a.purpose,p.media_type,octet_length(p.content) AS size_bytes
+            SELECT a.id,a.purpose,p.media_type,octet_length(p.content) AS size_bytes,
+                a.owner_id=%s AND t.state='pending' AS can_remove
             FROM attachments a JOIN attachment_payloads p ON p.attachment_id=a.id
+            JOIN technician_profiles t ON t.user_id=a.owner_id
             WHERE a.owner_id=%s AND a.purpose='verification' ORDER BY a.id
-        """, (technician,)).fetchall()
+        """, (user, technician)).fetchall()
+
+    @router.get("/review/technicians/pending-documents")
+    def pending_documents(response: Response, auth=context):
+        db, user, _ = auth
+        require_reviewer(db, user)
+        response.headers["Cache-Control"] = "no-store"
+        return db.execute("""
+            SELECT t.user_id,u.display_name FROM technician_profiles t JOIN users u ON u.id=t.user_id
+            WHERE t.state='pending' AND u.disabled_at IS NULL AND EXISTS (
+                SELECT 1 FROM attachments a JOIN attachment_payloads p ON p.attachment_id=a.id
+                WHERE a.owner_id=t.user_id AND a.purpose='verification'
+            )
+            ORDER BY t.user_id LIMIT 100
+        """).fetchall()
+
+    @router.delete("/attachments/{attachment}", status_code=204)
+    def remove_attachment(attachment: UUID, auth=context):
+        db, user, _ = auth
+        attachment_access(db, attachment, user)
+        owned = db.execute("""
+            SELECT purpose,order_id FROM attachments WHERE id=%s AND owner_id=%s
+        """, (attachment, user)).fetchone()
+        if not owned:
+            raise HTTPException(404)
+        if owned["purpose"] == "verification":
+            approved = db.execute("""
+                SELECT state FROM technician_profiles WHERE user_id=%s FOR SHARE
+            """, (user,)).fetchone()
+            if not approved or approved["state"] != "pending":
+                raise HTTPException(409)
+        else:
+            state = db.execute("SELECT state FROM service_orders WHERE id=%s", (owned["order_id"],)).fetchone()
+            if state["state"] in {"cancelled", "completed"}:
+                raise HTTPException(409)
+        db.execute("DELETE FROM attachments WHERE id=%s AND owner_id=%s", (attachment, user))
+        return Response(status_code=204)
 
     @router.post("/attachments/{attachment}/download-link", status_code=201)
     def issue_download_link(attachment: UUID, response: Response, auth=context):
@@ -159,6 +199,8 @@ def media_router(settings):
         attachment_access(db, attachment, user)
         blob = db.execute("SELECT media_type,content FROM attachment_payloads WHERE attachment_id=%s",
                           (attachment,)).fetchone()
+        if not blob:
+            raise HTTPException(404)
         extension = IMAGE_FORMATS[blob["media_type"]][1]
         return Response(blob["content"], media_type=blob["media_type"], headers={
             "Cache-Control": "no-store",

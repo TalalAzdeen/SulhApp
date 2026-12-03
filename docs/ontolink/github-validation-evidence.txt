@@ -1,0 +1,17 @@
+SulhApp GitHub validation and main branch protection
+
+Successful hosted run:
+https://github.com/TalalAzdeen/SulhApp/actions/runs/47058516051
+Commit a45f5fcada0fc2ca07cdce6cd6f0e90767345b05
+
+GitHub reported success for Backend migrations and tests, Flutter analysis,
+tests and debug APK, and SulhApp required checks. The run published the
+SulhApp-debug artifact. An earlier run returned a failed gate when the
+Android job failed to locate the SDK manager.
+
+The main branch protection API lists SulhApp required checks with app ID
+15368, which matches the GitHub Actions check on the successful commit.
+The branch protection keeps administrator direct pushes available to honor
+the single-main-branch workflow. Force pushes and deletion are disabled
+under the protection. The workflow runs on main pushes and on pull requests
+targeting main. A test pull request was not created.

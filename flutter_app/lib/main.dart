@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'connected_workspace.dart';
 import 'preview.dart';
 
 void main() => runApp(const FieldServiceApp());
@@ -23,6 +24,6 @@ class FieldServiceApp extends StatelessWidget {
         border: OutlineInputBorder(),
       ),
     ),
-    home: const PreviewDirectory(),
+    home: ConnectedWorkspace.configured() ?? const PreviewDirectory(),
   );
 }

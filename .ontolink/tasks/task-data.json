@@ -47,7 +47,7 @@
       "id": "req-services"
     }
   ],
-  "revision": 1001,
+  "revision": 1071,
   "risks": [
     {
       "id": "gap-service-input"
@@ -83,9 +83,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:07.566708+00:00",
+  "updatedAt": "2026-12-03T07:38:47.484081+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

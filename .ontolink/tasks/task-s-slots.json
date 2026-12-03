@@ -44,7 +44,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1006,
+  "revision": 1076,
   "testResults": [
     {
       "name": "حجز متزامن بسعة واحدة واقتراح وقت بديل وإتاحة الموعد بعد الإلغاء",
@@ -70,9 +70,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:08.092737+00:00",
+  "updatedAt": "2026-12-03T07:38:47.991379+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-slots"
 }

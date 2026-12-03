@@ -319,7 +319,7 @@ class ServiceDeliveryTests(unittest.TestCase):
         upload(f"{scope}?phase=before", owner, 413, b"x" * 1_048_577)
         customer_image = upload(f"{scope}?phase=before", self.customer, 201)
         technician_image = upload(f"{scope}?phase=after", technician, 201)
-        self.assertEqual(self.call("GET", scope, technician, 200), [technician_image])
+        self.assertEqual(self.call("GET", scope, technician, 200), [{**technician_image, "can_remove": True}])
         self.assertEqual({item["id"] for item in self.call("GET", scope, self.customer, 200)},
                          {customer_image["id"], technician_image["id"]})
         self.call("GET", scope, foreign_owner, 404)
@@ -355,6 +355,26 @@ class ServiceDeliveryTests(unittest.TestCase):
         doc_link = self.call("POST", link_route, technician, 201)["download_path"]
         self.call("DELETE", "/v1/auth/session", technician, 204)
         self.call("GET", doc_link, technician, 401)
+
+        applicant = self.actor("Verification applicant")
+        self.call("POST", "/v1/technician-profile", applicant, 201)
+        self.assertEqual(self.call("GET", "/v1/technician-profile", applicant, 200)["state"], "pending")
+        disposable = upload("/v1/technician-profile/documents", applicant, 201)
+        disposable_link = f"/v1/attachments/{disposable['id']}"
+        granted = self.call("POST", f"{disposable_link}/download-link", applicant, 201)["download_path"]
+        self.call("DELETE", disposable_link, self.reviewer, 404)
+        self.call("DELETE", disposable_link, applicant, 204)
+        self.call("GET", granted, applicant, 404)
+        pending_document = upload("/v1/technician-profile/documents", applicant, 201)
+        review_queue = "/v1/review/technicians/pending-documents"
+        self.call("GET", review_queue, owner, 403)
+        queue = self.call("GET", review_queue, self.reviewer, 200)
+        self.assertIn(str(applicant[0]), {item["user_id"] for item in queue})
+        approval = f"/v1/review/technicians/{applicant[0]}/approve"
+        self.call("POST", approval, applicant, 403)
+        self.call("POST", approval, self.reviewer, 200)
+        self.assertEqual(self.call("GET", "/v1/technician-profile", applicant, 200)["state"], "approved")
+        self.call("DELETE", f"/v1/attachments/{pending_document['id']}", applicant, 409)
 
     def test_reschedule_replaces_reminder_once_across_worker_restarts(self):
         self.when = datetime.now(timezone.utc) + timedelta(minutes=20)

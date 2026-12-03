@@ -51,7 +51,7 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 1011,
+  "revision": 1081,
   "testResults": [
     {
       "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
@@ -97,9 +97,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:08.619718+00:00",
+  "updatedAt": "2026-12-03T07:38:48.522138+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

@@ -54,7 +54,7 @@
       "id": "req-account-lifecycle"
     }
   ],
-  "revision": 995,
+  "revision": 1065,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -115,9 +115,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:06.944760+00:00",
+  "updatedAt": "2026-12-03T07:38:46.934882+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-lifecycle"
 }

@@ -58,7 +58,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 988,
+  "revision": 1058,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -124,9 +124,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:06.232037+00:00",
+  "updatedAt": "2026-12-03T07:38:46.237267+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

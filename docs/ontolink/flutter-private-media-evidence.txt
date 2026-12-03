@@ -1,0 +1,22 @@
+SulhApp Flutter private media implementation verification
+
+Commands:
+  flutter analyze --no-pub
+  flutter test --no-pub
+  python -m unittest discover -s backend/tests -v
+
+Flutter analysis passed with no findings and all five widget tests passed.
+The new tests selected PNG bytes and inspected the authenticated HTTP upload,
+reopened the result using a grant returned by the server, and deleted it
+after confirmation. The reviewer widget only sent its approval request after
+an explicit confirmation. These Flutter tests used a simulated HTTP client.
+
+All 39 server tests passed with isolated PostgreSQL and Keycloak. The server
+test uploaded actual PNG bytes, rejected an unsupported type and excessive
+size, restricted access by order and account, and rejected a grant after
+deletion. Only the platform reviewer could approve the applicant, and the
+owner could not delete a document retained after approval.
+
+The native connection uses an HTTPS API origin, OIDC Authorization Code
+with PKCE, and an in-memory application session. Testing the application's
+login with a deployed issuer and a physical device remains a separate step.

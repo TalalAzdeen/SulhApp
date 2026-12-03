@@ -48,7 +48,7 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 985,
+  "revision": 1056,
   "testResults": [
     {
       "name": "test_memberships_reviews_shops_and_account_disable",
@@ -109,9 +109,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:05.890393+00:00",
+  "updatedAt": "2026-12-03T07:38:46.019550+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-org"
 }

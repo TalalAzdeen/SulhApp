@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-q-ci",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "شغّل GitHub ترحيل PostgreSQL واختبارات الخادم وتحليل Flutter واختباراته وبناء Debug. رُبط فحص البوابة بحماية main مع إبقاء صلاحية الرفع المباشر لمدير المستودع.",
   "properties": {
     "kind": "delivery",
     "owner": "quality",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "بوابة دمج للتحليل والبناء واختبارات الخادم"
   },
   "relationships": {
@@ -31,6 +31,7 @@
       "urn:ontolink:project:sulhapp/req-testing"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/github-main-validation",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +43,15 @@
       "id": "req-testing"
     }
   ],
-  "revision": 525,
+  "revision": 1092,
+  "testResults": [
+    {
+      "name": "نجاح فحوص GitHub Actions وبناء APK وتحقق قاعدة الحماية",
+      "outcome": "PASS",
+      "path": "docs/ontolink/github-validation-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:53:15.183629+00:00",
+  "updatedAt": "2026-12-03T07:38:49.453349+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-ci"
 }

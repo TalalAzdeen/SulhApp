@@ -37,7 +37,7 @@
       "id": "req-rtl"
     }
   ],
-  "revision": 525,
+  "revision": 1054,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -51,6 +51,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T17:53:15.181237+00:00",
+  "updatedAt": "2026-12-03T07:38:45.830266+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-rtl"
 }

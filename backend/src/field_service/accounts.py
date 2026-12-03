@@ -104,6 +104,14 @@ def account_router(settings):
         db.execute("INSERT INTO technician_profiles (user_id) VALUES (%s) ON CONFLICT DO NOTHING", (user,))
         return db.execute("SELECT user_id,state FROM technician_profiles WHERE user_id=%s", (user,)).fetchone()
 
+    @router.get("/technician-profile")
+    def read_technician(auth=context):
+        db, user, _ = auth
+        profile = db.execute("SELECT user_id,state FROM technician_profiles WHERE user_id=%s", (user,)).fetchone()
+        if not profile:
+            raise HTTPException(404)
+        return profile
+
     @router.post("/review/technicians/{technician}/approve")
     def approve_technician(technician: UUID, auth=context):
         db, actor, _ = auth

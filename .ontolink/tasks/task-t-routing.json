@@ -43,7 +43,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1012,
+  "revision": 1082,
   "testResults": [
     {
       "name": "اختبار محول التوجيه مع واجهة HTTP محلية مطابقة لعقد OSRM",
@@ -89,9 +89,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:08.714544+00:00",
+  "updatedAt": "2026-12-03T07:38:48.613794+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-routing"
 }

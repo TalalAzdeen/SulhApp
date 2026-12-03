@@ -53,8 +53,8 @@
       "id": "req-tenant-finance"
     }
   ],
-  "revision": 1020,
+  "revision": 1073,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:09.436164+00:00",
+  "updatedAt": "2026-12-03T07:38:47.714661+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-wallet-ledger"
 }

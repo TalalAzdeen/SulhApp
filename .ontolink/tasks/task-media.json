@@ -11,12 +11,12 @@
   },
   "formatVersion": 4,
   "id": "task-media",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "نُفّذت شاشات رفع صور الطلب ووثائق الفني في Flutter. اجتاز الرفع والاسترجاع والحذف والمراجعة اختبارات الواجهة والخادم، ويظل ربط حساب فعلي على جهاز اختبار ضمن قبول الجلسة.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "نقل توثيق الوسائط وملفات التحقق إلى Flutter"
   },
   "relationships": {
@@ -36,6 +36,10 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/flutter-connected-media-api",
+      "urn:ontolink:project:sulhapp/flutter-mobile-oidc-shell",
+      "urn:ontolink:project:sulhapp/flutter-private-media",
+      "urn:ontolink:project:sulhapp/private-media-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -47,13 +51,20 @@
       "id": "req-photos"
     }
   ],
-  "revision": 991,
+  "revision": 1091,
   "risks": [
     {
       "id": "gap-media"
     }
   ],
+  "testResults": [
+    {
+      "name": "اختبارات Flutter للإرفاق والمعاينة والحذف وقرار المراجع مع تحقق API من الصلاحيات",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:06.527507+00:00",
+  "updatedAt": "2026-12-03T07:38:49.366861+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }
