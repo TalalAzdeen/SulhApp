@@ -49,8 +49,8 @@
       "id": "req-offline-tracking"
     }
   ],
-  "revision": 930,
+  "revision": 974,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:57.537532+00:00",
+  "updatedAt": "2026-12-03T07:26:01.074881+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-map"
 }

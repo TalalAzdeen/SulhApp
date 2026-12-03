@@ -51,7 +51,7 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 929,
+  "revision": 973,
   "testResults": [
     {
       "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
@@ -87,9 +87,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:57.454122+00:00",
+  "updatedAt": "2026-12-03T07:26:00.983856+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

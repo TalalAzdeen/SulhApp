@@ -41,13 +41,13 @@
       "id": "req-routing"
     }
   ],
-  "revision": 919,
+  "revision": 962,
   "risks": [
     {
       "id": "gap-wrong-order"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:56.467526+00:00",
+  "updatedAt": "2026-12-03T07:25:59.841522+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-routing"
 }

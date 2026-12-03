@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-notify",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تحقق تسليم تنبيه داخلي واحد لكل جهاز مخول عند إعادة معالجة الحدث. احترمت التنبيهات تفضيلات كل تثبيت وألغى الخروج التسجيل. لم تظهر عناوين الخدمة. تحقق تنبيه الدفع من تأكيد اصطناعي في بيئة اختبار.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "تنبيهات الدفع والطلب وأجهزة المستخدم"
   },
   "relationships": {
@@ -32,6 +32,8 @@
       "urn:ontolink:project:sulhapp/req-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/device-notification-migration",
+      "urn:ontolink:project:sulhapp/device-notification-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +45,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 922,
+  "revision": 979,
+  "testResults": [
+    {
+      "name": "تنبيه واحد لكل حدث وجهاز مخول وعزل التنبيهات وحذف الاشتراك بعد الخروج",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:56.790753+00:00",
+  "updatedAt": "2026-12-03T07:26:01.560194+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-notify"
 }

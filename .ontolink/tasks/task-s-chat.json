@@ -43,7 +43,7 @@
       "id": "req-client"
     }
   ],
-  "revision": 916,
+  "revision": 959,
   "testResults": [
     {
       "name": "مصفوفة مشاركة المحادثة وتذكرة الطلب والتقييم بعد الإكمال",
@@ -74,9 +74,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:56.045680+00:00",
+  "updatedAt": "2026-12-03T07:25:59.563265+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-chat"
 }

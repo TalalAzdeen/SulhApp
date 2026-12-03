@@ -48,7 +48,7 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 906,
+  "revision": 949,
   "testResults": [
     {
       "name": "test_email_verification_reset_and_local_session",
@@ -89,9 +89,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:55.062429+00:00",
+  "updatedAt": "2026-12-03T07:25:58.593185+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-recover"
 }

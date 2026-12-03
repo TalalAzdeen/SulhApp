@@ -6,6 +6,7 @@ from collections.abc import Callable
 import psycopg
 
 from .config import Settings
+from .notifications import queue_device_notifications
 from .reminders import publish_next_reminder
 
 logger = logging.getLogger("field_service.worker")
@@ -13,13 +14,25 @@ Handler = Callable[[psycopg.Connection, str, str, dict], None]
 
 
 def project_order_event(db: psycopg.Connection, key: str, event_type: str, payload: dict):
-    if event_type != "order.changed" or not {"order_id", "version", "state"} <= payload.keys():
+    if event_type == "order.changed" and {"order_id", "version", "state"} <= payload.keys():
+        state = payload["state"]
+    elif event_type == "payment.confirmed" and {"order_id", "payment_id"} <= payload.keys():
+        confirmed = db.execute("""
+            SELECT 1 FROM payment_confirmations c JOIN payment_references p ON p.id=c.payment_id
+            WHERE c.payment_id=%s AND p.order_id=%s
+        """, (payload["payment_id"], payload["order_id"])).fetchone()
+        if not confirmed:
+            raise ValueError("Payment confirmation is missing")
+        state = None
+    else:
         raise ValueError("Unsupported order event")
-    db.execute(
+    inserted = db.execute(
         """INSERT INTO worker_events (event_key, event_type) VALUES (%s, %s)
            ON CONFLICT (event_key) DO NOTHING""",
         (key, event_type),
-    )
+    ).rowcount
+    if inserted:
+        queue_device_notifications(db, key, event_type, payload["order_id"], state)
 
 
 def process_next(db: psycopg.Connection, handler: Handler = project_order_event, *, max_attempts=5) -> bool:

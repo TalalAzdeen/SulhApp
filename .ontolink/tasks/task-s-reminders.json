@@ -44,15 +44,20 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 935,
+  "revision": 969,
   "testResults": [
     {
       "name": "إعادة الجدولة وإلغاء التذكير السابق ونشر تذكير واحد عبر تشغيلين مستقلين للعامل",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:57.965872+00:00",
+  "updatedAt": "2026-12-03T07:26:00.528568+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-reminders"
 }

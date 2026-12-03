@@ -11,6 +11,7 @@ from io import BytesIO
 from pathlib import Path
 from threading import Barrier, Thread
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
+from uuid import uuid4
 
 import psycopg
 from fastapi.testclient import TestClient
@@ -22,6 +23,7 @@ from field_service.config import Settings
 from field_service.identity import _session_digest
 from field_service.migrate import migrate, migration_directory
 from field_service.service_app import create_service_app
+from field_service.worker import process_next
 from test_database import DATABASE, isolated_schema
 
 
@@ -399,6 +401,79 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.call("POST", f"/v1/orders/{order['id']}/transitions", self.customer, 200,
                   {"status": "cancelled", "expected_version": moved["version"]})
         self.assertEqual(self.call("GET", reminders, self.customer, 200), [])
+
+    def test_device_notifications_are_private_idempotent_and_revoke_on_logout(self):
+        org, owner, service, area = self.organization("device-notices")
+        self.technician(org, owner, service, area, 24.7)
+        dispatcher = self.actor("Notification operations")
+        member = self.member(org, owner, dispatcher, "operations")
+        alternate = self.actor("Second customer session", user=self.customer[0])
+        outsider = self.actor("Unrelated device")
+        all_events = {"order_events": True, "payment_events": True}
+        order_only = {"order_events": True, "payment_events": False}
+        root = "/v1/notification-devices"
+        first = f"{root}/{uuid4()}"
+        second = f"{root}/{uuid4()}"
+        operations = f"{root}/{uuid4()}"
+        foreign = f"{root}/{uuid4()}"
+        notices = "/notifications"
+        for device, actor, preferences in (
+            (first, self.customer, all_events), (second, alternate, order_only),
+            (operations, dispatcher, all_events), (foreign, outsider, all_events),
+        ):
+            self.call("PUT", device, actor, 200, preferences)
+        self.call("PUT", first, self.customer, 200, all_events)
+        order = self.make_order("notify-order", self.make_quote(org, service)["id"])
+        with psycopg.connect(self.url, autocommit=True) as db:
+            self.assertTrue(process_next(db))
+            db.execute("""
+                UPDATE outbox_events SET state='pending',processed_at=NULL WHERE event_key=%s
+            """, (f"order:{order['id']}:1",))
+            self.assertTrue(process_next(db))
+            self.assertFalse(process_next(db))
+        first_order = self.call("GET", first + notices, self.customer, 200)
+        second_order = self.call("GET", second + notices, alternate, 200)
+        self.assertEqual(len(first_order), 1)
+        self.assertEqual(len(second_order), 1)
+        self.assertEqual(set(first_order[0]), {"id", "order_id", "order_state", "event_type", "created_at"})
+        self.assertEqual(first_order[0]["order_id"], order["id"])
+        self.assertEqual(self.call("GET", foreign + notices, outsider, 200), [])
+        self.call("GET", first + notices, outsider, 404)
+        self.call("POST", f"{second}{notices}/{first_order[0]['id']}/ack", alternate, 404)
+        for _ in range(2):
+            self.call("POST", f"{first}{notices}/{first_order[0]['id']}/ack", self.customer, 204)
+        self.assertEqual(self.call("GET", first + notices, self.customer, 200), [])
+
+        payment = self.execute("""
+            INSERT INTO payment_references (order_id,provider,environment,provider_reference,amount_minor,currency)
+            VALUES (%s,'test-gateway','sandbox','fixture-payment',9000,'SAR') RETURNING id
+        """, (order["id"],))["id"]
+        self.execute("""
+            INSERT INTO payment_events (provider,environment,provider_event_id,payment_id)
+            VALUES ('test-gateway','sandbox','fixture-event',%s)
+        """, (payment,))
+        with psycopg.connect(self.url, autocommit=True) as db:
+            self.assertFalse(process_next(db))
+        for _ in range(2):
+            self.execute("""
+                INSERT INTO payment_confirmations (payment_id,provider,environment,provider_event_id)
+                VALUES (%s,'test-gateway','sandbox','fixture-event') ON CONFLICT DO NOTHING
+            """, (payment,))
+        with psycopg.connect(self.url, autocommit=True) as db:
+            self.assertTrue(process_next(db))
+            self.assertFalse(process_next(db))
+        paid = self.call("GET", first + notices, self.customer, 200)
+        self.assertEqual([(item["event_type"], item["order_id"]) for item in paid],
+                         [("payment.confirmed", order["id"])])
+        self.assertEqual(self.call("GET", second + notices, alternate, 200), second_order)
+        self.call("DELETE", f"/v1/organizations/{org}/memberships/{member}", owner, 204)
+        self.assertEqual(self.call("GET", operations + notices, dispatcher, 200), [])
+
+        self.call("DELETE", "/v1/auth/session", self.customer, 204)
+        self.call("GET", first + notices, self.customer, 401)
+        self.assertEqual(self.execute("SELECT count(*) AS total FROM notification_devices WHERE session_hash=%s",
+                                      (_session_digest(self.customer[1]),))["total"], 0)
+        self.assertEqual(self.call("GET", second + notices, alternate, 200), second_order)
 
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")

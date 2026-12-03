@@ -54,7 +54,7 @@
       "id": "req-account-lifecycle"
     }
   ],
-  "revision": 915,
+  "revision": 958,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -105,9 +105,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/device-notification-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:55.953937+00:00",
+  "updatedAt": "2026-12-03T07:25:59.471940+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-lifecycle"
 }

@@ -1,0 +1,21 @@
+SulhApp in-app device notification verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 38 tests passed with isolated PostgreSQL and Keycloak.
+
+Two sessions for the same customer registered separate test installations.
+Replaying a processed order event produced one notification per authorized
+installation. Acknowledging a notification twice worked and it did not
+reappear. The second installation could not acknowledge the first one's
+notification. The response contained no service address or coordinates.
+
+A raw sandbox payment event did not create a notification. Recording the
+associated synthetic confirmation twice produced one payment notification.
+An installation with payment notifications disabled did not receive it.
+An unrelated account could not read another session's installation and an
+operations account lost access to queued order notifications when its
+membership was revoked. Logout removed the first device registration and
+left the customer's independent session and its device intact.
+
+These notifications are fetched and acknowledged through the authenticated
+in-app feed. The fixture does not charge, refund or contact a payment provider.
