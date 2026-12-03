@@ -1,0 +1,19 @@
+SulhApp scheduling, working hours and organization capacity verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 35 tests passed with isolated PostgreSQL and Keycloak.
+
+The organization owner saved working hours and capacity one in Asia/Riyadh.
+A technician could not change those settings, and overlapping hours were
+rejected. A request 15 minutes before opening returned the opening time as
+the first alternative.
+
+Two clients tried to reserve the same start with separate valid quotes and
+idempotency keys. Exactly one booking returned HTTP 201. The other returned
+HTTP 409. The visit retained its booked end time and Asia/Riyadh timezone.
+The next offered start coincided with the end of the booking, and the API
+confirmed it was available. Cancelling the first booking released its slot.
+
+The booking policy applies when an organization configures it. Alternatives
+are searched at 15-minute intervals for seven days and depend on service
+coverage, technician availability, working hours and remaining capacity.

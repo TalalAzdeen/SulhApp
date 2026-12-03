@@ -61,7 +61,7 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 674,
+  "revision": 791,
   "risks": [
     {
       "id": "gap-identity"
@@ -92,9 +92,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث إعدادات المؤسسات والكتالوج",
       "outcome": "PASS",
       "path": "docs/ontolink/organization-catalog-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/booking-capacity-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:59:40.066515+00:00",
+  "updatedAt": "2026-12-03T07:16:22.558293+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-platform"
 }

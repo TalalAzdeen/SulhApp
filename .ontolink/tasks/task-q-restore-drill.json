@@ -42,8 +42,8 @@
       "id": "req-release"
     }
   ],
-  "revision": 753,
+  "revision": 822,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:02:20.354786+00:00",
+  "updatedAt": "2026-12-03T07:16:25.721085+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-restore-drill"
 }

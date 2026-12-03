@@ -1,4 +1,5 @@
 from .accounts import account_router
+from .booking import booking_router
 from .catalog_admin import catalog_admin_router
 from .communications import communications_router
 from .config import Settings
@@ -13,6 +14,7 @@ def create_service_app(settings: Settings | None = None):
     app = create_app(settings)
     errors = {status: {"model": ErrorResponse} for status in (401,403,404,409,422,503)}
     app.include_router(account_router(settings), responses=errors)
+    app.include_router(booking_router(settings), responses=errors)
     app.include_router(catalog_admin_router(settings), responses=errors)
     app.include_router(order_router(settings), responses=errors)
     app.include_router(recovery_router(settings), responses=errors)

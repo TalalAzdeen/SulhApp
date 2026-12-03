@@ -47,7 +47,7 @@
       "id": "req-services"
     }
   ],
-  "revision": 753,
+  "revision": 809,
   "risks": [
     {
       "id": "gap-service-input"
@@ -58,9 +58,14 @@
       "name": "اختبار استرجاع الكتالوج وفترات التوفر بعد إعادة تشغيل الخادم",
       "outcome": "PASS",
       "path": "docs/ontolink/persistent-availability-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/booking-capacity-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:02:20.352672+00:00",
+  "updatedAt": "2026-12-03T07:16:24.447945+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

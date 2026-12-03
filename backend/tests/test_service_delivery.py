@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Barrier, Thread
+from urllib.parse import urlencode
 
 import psycopg
 from fastapi.testclient import TestClient
@@ -235,6 +236,51 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.call("PUT", preferences, technician, 404, window)
         self.call("PUT", preferences, technician, 200, {**window, "available": False})
         self.assertFalse(self.call("GET", preferences, technician, 200)["windows"][0]["active"])
+
+    def test_booking_hours_alternatives_and_concurrent_capacity(self):
+        self.when = (self.when + timedelta(days=1)).replace(hour=6, minute=0, second=0, microsecond=0)
+        org, owner, service, area = self.organization("booking-capacity")
+        technician, _ = self.technician(org, owner, service, area, 24.7)
+        booking = f"/v1/organizations/{org}/booking-settings"
+        hours = {"weekday": self.when.isoweekday(), "opens_minute": 540, "closes_minute": 720}
+        policy = {"timezone": "Asia/Riyadh", "capacity": 1, "hours": [hours]}
+        self.call("PUT", booking, technician, 404, policy)
+        self.call("PUT", booking, owner, 422, {**policy, "hours": [hours, {**hours, "opens_minute": 600}]})
+        self.call("PUT", booking, owner, 200, policy)
+        self.assertEqual(self.call("GET", booking, owner, 200), policy)
+
+        def catalog(start):
+            query = urlencode({"district": "north", "scheduled_at": start.isoformat(), "service_id": str(service)})
+            return self.call("GET", f"/v1/organizations/{org}/catalog?{query}", self.customer, 200)
+
+        closed = catalog(self.when - timedelta(minutes=15))
+        self.assertEqual((closed["status"], closed["timezone"]), ("no_availability", "Asia/Riyadh"))
+        self.assertEqual(datetime.fromisoformat(closed["alternatives"][0]["scheduled_at"]), self.when)
+        quotes = [self.make_quote(org, service), self.make_quote(org, service)]
+        barrier = Barrier(2)
+
+        def reserve(index):
+            with TestClient(self.app) as client:
+                barrier.wait(timeout=10)
+                return client.post("/v1/orders", json=self.order_payload(quotes[index]["id"]), headers={
+                    "Authorization": f"Bearer {self.customer[1]}", "Idempotency-Key": f"booking-race-{index}",
+                })
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            replies = sorted(pool.map(reserve, range(2)), key=lambda response: response.status_code)
+        self.assertEqual([reply.status_code for reply in replies], [201, 409])
+        order = replies[0].json()
+        visit = self.execute("SELECT scheduled_until,booking_timezone FROM visits WHERE order_id=%s", (order["id"],))
+        self.assertEqual(visit, {"scheduled_until": self.when + timedelta(minutes=45), "booking_timezone": "Asia/Riyadh"})
+        full = catalog(self.when)
+        self.assertEqual(full["status"], "no_availability")
+        alternative = datetime.fromisoformat(full["alternatives"][0]["scheduled_at"])
+        self.assertEqual(alternative, self.when + timedelta(minutes=45))
+        self.assertEqual(catalog(alternative)["status"], "available")
+        self.call("POST", f"/v1/orders/{order['id']}/transitions", self.customer, 200,
+                  {"status": "cancelled", "expected_version": order["version"]})
+        self.assertEqual(catalog(self.when)["status"], "available")
+        self.assertEqual(self.make_order("capacity-after-cancel", self.make_quote(org, service)["id"])["status"], "requested")
 
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")

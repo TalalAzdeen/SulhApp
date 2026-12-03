@@ -49,7 +49,7 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 743,
+  "revision": 810,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -90,9 +90,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إتاحة استرجاع فترات توفر الفني",
       "outcome": "PASS",
       "path": "docs/ontolink/persistent-availability-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/booking-capacity-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:02:19.610651+00:00",
+  "updatedAt": "2026-12-03T07:16:24.565357+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-state"
 }

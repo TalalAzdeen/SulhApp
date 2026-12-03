@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-slots",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "اجتاز الحجز المتزامن قيد السعة. أعاد الكتالوج مواعيد بديلة بعد الإغلاق أو الامتلاء وحُفظت المنطقة الزمنية والمدة مع الزيارة.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "ساعات العمل وسعة الحجز والموعد البديل"
   },
   "relationships": {
@@ -31,6 +31,8 @@
       "urn:ontolink:project:sulhapp/req-geo"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/booking-capacity-migration",
+      "urn:ontolink:project:sulhapp/booking-policy-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +44,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 743,
+  "revision": 822,
+  "testResults": [
+    {
+      "name": "حجز متزامن بسعة واحدة واقتراح وقت بديل وإتاحة الموعد بعد الإلغاء",
+      "outcome": "PASS",
+      "path": "docs/ontolink/booking-capacity-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:02:19.616557+00:00",
+  "updatedAt": "2026-12-03T07:16:25.722198+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-slots"
 }

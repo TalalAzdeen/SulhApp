@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Annotated
 from uuid import UUID
 
@@ -8,34 +8,58 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
 from psycopg.types.json import Jsonb
 
 from .access import authenticated_exchange, close_assignments, order_reply, order_subject, require_role
+from .booking import lock_booking
 from .service_models import Extra, ExtraDecision, NewOrder, Offer, OrderResult, Quote, Reassign, TechnicianOffer, Transition
 
 
 def _eligible_services(db, organization, district, when):
+    return [
+        {key: value for key, value in row.items() if key != "scheduled_at"}
+        for row in _available_services(db, organization, district, [when])
+    ]
+
+
+def _available_services(db, organization, district, times, *, service=None, limit=None):
     return db.execute("""
-        SELECT s.id,s.service_type_id,s.amount_minor,s.currency,s.duration_minutes,a.id AS area_id
+        SELECT s.id,s.service_type_id,s.amount_minor,s.currency,s.duration_minutes,a.id AS area_id,slot.scheduled_at
         FROM service_areas a JOIN service_coverage c ON c.area_id=a.id AND c.organization_id=a.organization_id
         JOIN organization_services s ON s.id=c.service_id AND s.organization_id=c.organization_id
-        WHERE a.organization_id=%s AND a.code=%s AND c.active AND s.active AND EXISTS (
+        CROSS JOIN unnest(%s::timestamptz[]) AS slot(scheduled_at)
+        WHERE a.organization_id=%s AND a.code=%s AND s.id=coalesce(%s::uuid,s.id) AND c.active AND s.active
+          AND EXISTS (
             SELECT 1 FROM availability_windows w JOIN memberships m ON m.id=w.membership_id
             JOIN technician_profiles t ON t.user_id=m.user_id
             JOIN technician_preferences p ON p.organization_id=m.organization_id AND p.membership_id=m.id
             JOIN users u ON u.id=m.user_id
             WHERE w.organization_id=s.organization_id AND w.service_id=s.id AND w.area_id=a.id
               AND m.state='active' AND t.state='approved' AND p.available AND u.disabled_at IS NULL
-              AND w.starts_at<=%s AND w.ends_at>=%s + s.duration_minutes * interval '1 minute'
-        ) ORDER BY s.id
-    """, (organization, district, when, when)).fetchall()
+              AND w.starts_at<=slot.scheduled_at
+              AND w.ends_at>=slot.scheduled_at + s.duration_minutes * interval '1 minute'
+        ) AND booking_time_available(s.organization_id,slot.scheduled_at,
+            slot.scheduled_at + s.duration_minutes * interval '1 minute')
+        ORDER BY slot.scheduled_at,s.id LIMIT %s
+    """, (times, organization, district, service, limit)).fetchall()
 
 
 def _engage(db, order, organization, service, amount, currency, scheduled_at):
+    lock_booking(db, organization)
+    timing = db.execute("""
+        SELECT %s::timestamptz + s.duration_minutes * interval '1 minute' AS scheduled_until,b.timezone
+        FROM organization_services s LEFT JOIN organization_booking_settings b USING (organization_id)
+        WHERE s.organization_id=%s AND s.id=%s AND s.active
+          AND booking_time_available(s.organization_id,%s,%s + s.duration_minutes * interval '1 minute')
+        FOR SHARE OF s
+    """, (scheduled_at, organization, service, scheduled_at, scheduled_at)).fetchone()
+    if not timing:
+        raise HTTPException(409)
     engagement = db.execute("""
         INSERT INTO provider_engagements (organization_id,order_id,service_id,amount_minor,currency)
         VALUES (%s,%s,%s,%s,%s) RETURNING *
     """, (organization, order, service, amount, currency)).fetchone()
     db.execute("""
-        INSERT INTO visits (organization_id,order_id,engagement_id,scheduled_at) VALUES (%s,%s,%s,%s)
-    """, (organization, order, engagement["id"], scheduled_at))
+        INSERT INTO visits (organization_id,order_id,engagement_id,scheduled_at,scheduled_until,booking_timezone)
+        VALUES (%s,%s,%s,%s,%s,%s)
+    """, (organization, order, engagement["id"], scheduled_at, timing["scheduled_until"], timing["timezone"]))
     return engagement
 
 
@@ -100,7 +124,7 @@ def order_router(settings):
     context = Depends(authenticated_exchange(settings), scope="function")
 
     @router.get("/organizations/{organization}/catalog")
-    def catalog(organization: UUID, district: str, scheduled_at: datetime, auth=context):
+    def catalog(organization: UUID, district: str, scheduled_at: datetime, service_id: UUID | None = None, auth=context):
         db, _, _ = auth
         org = db.execute("SELECT state FROM organizations WHERE id=%s", (organization,)).fetchone()
         if not org:
@@ -112,8 +136,25 @@ def order_router(settings):
         if not db.execute("SELECT 1 FROM service_areas WHERE organization_id=%s AND code=%s",
                           (organization,district)).fetchone():
             return {"status": "district_not_covered", "services": []}
-        results = _eligible_services(db,organization,district,scheduled_at)
-        return {"status": "available" if results else "no_availability", "services": results}
+        results = _available_services(db, organization, district, [scheduled_at], service=service_id)
+        if results:
+            return {"status": "available", "services": [
+                {key: value for key, value in row.items() if key != "scheduled_at"} for row in results
+            ]}
+        reply = {"status": "no_availability", "services": []}
+        policy = db.execute("SELECT timezone FROM organization_booking_settings WHERE organization_id=%s",
+                            (organization,)).fetchone()
+        base = max(scheduled_at.astimezone(timezone.utc), datetime.now(timezone.utc))
+        interval = timedelta(minutes=15)
+        if policy and base < datetime.max.replace(tzinfo=timezone.utc) - timedelta(days=7, minutes=15):
+            next_quarter = base.replace(second=0, microsecond=0) + timedelta(minutes=15 - base.minute % 15)
+            upcoming = [next_quarter + interval * index for index in range(7 * 24 * 4)]
+            reply["timezone"] = policy["timezone"]
+            reply["alternatives"] = [
+                {"scheduled_at": row["scheduled_at"], "service_id": row["id"]}
+                for row in _available_services(db, organization, district, upcoming, service=service_id, limit=5)
+            ]
+        return reply
 
     @router.post("/quotes", status_code=201)
     def quote(payload: Quote, auth=context):

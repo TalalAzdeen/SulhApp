@@ -13,7 +13,7 @@
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "مهام التذكير وإلغاء التذكير القديم"
   },
   "relationships": {
@@ -42,8 +42,8 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 743,
+  "revision": 822,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:02:19.616385+00:00",
+  "updatedAt": "2026-12-03T07:16:25.721975+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-reminders"
 }
