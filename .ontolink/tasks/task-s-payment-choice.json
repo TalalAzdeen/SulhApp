@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-payment-choice",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "نُشرت سياسة الاختبار المؤرخة وطُبّقت الرسوم على التأكيد الاصطناعي مرة واحدة. تبقى تجربة حساب Moyasar التجريبي وإشعار الدفع والتسوية والاسترداد شرطًا للإغلاق.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "BLOCKED",
     "title": "سياسة رسم الدفع الناجح وتفعيل المزود"
   },
   "relationships": {
@@ -33,6 +33,9 @@
       "urn:ontolink:project:sulhapp/req-wallet-ledger"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/sandbox-fee-migration",
+      "urn:ontolink:project:sulhapp/sandbox-fee-router",
+      "urn:ontolink:project:sulhapp/sandbox-payment-policy-document",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -47,8 +50,15 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 903,
+  "revision": 1020,
+  "testResults": [
+    {
+      "name": "تحقق الحساب المجمد محليًا من دفع تجريبي مؤكد دون تكرار",
+      "outcome": "PASS",
+      "path": "docs/ontolink/payment-fee-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:54.786350+00:00",
+  "updatedAt": "2026-12-03T07:30:09.439957+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
 }

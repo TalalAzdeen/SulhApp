@@ -45,15 +45,20 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 979,
+  "revision": 1005,
   "testResults": [
     {
       "name": "تنبيه واحد لكل حدث وجهاز مخول وعزل التنبيهات وحذف الاشتراك بعد الخروج",
       "outcome": "PASS",
       "path": "docs/ontolink/device-notification-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
+      "outcome": "PASS",
+      "path": "docs/ontolink/payment-fee-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:26:01.560194+00:00",
+  "updatedAt": "2026-12-03T07:30:07.985052+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-notify"
 }

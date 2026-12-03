@@ -475,6 +475,54 @@ class ServiceDeliveryTests(unittest.TestCase):
                                       (_session_digest(self.customer[1]),))["total"], 0)
         self.assertEqual(self.call("GET", second + notices, alternate, 200), second_order)
 
+    def test_sandbox_fee_is_published_frozen_and_applied_only_after_confirmation(self):
+        org, owner, service, area = self.organization("sandbox-fees")
+        self.technician(org, owner, service, area, 24.7)
+        self.execute("UPDATE organization_services SET amount_minor=105 WHERE id=%s", (service,))
+        order = self.make_order("fee-test", self.make_quote(org, service)["id"])
+        engagement = self.execute("SELECT id FROM provider_engagements WHERE order_id=%s", (order["id"],))["id"]
+        result = self.client.get("/v1/payments/fee-policy")
+        self.assertEqual(result.status_code, 200)
+        policy = result.json()
+        self.assertEqual((policy["provider"], policy["environment"], policy["currency"], policy["rate_basis_points"]),
+                         ("moyasar", "sandbox", "SAR", 1000))
+
+        def payment_in(environment):
+            return self.execute("""
+                INSERT INTO payment_references (order_id,provider,environment,provider_reference,
+                    amount_minor,currency,organization_id,engagement_id)
+                VALUES (%s,'moyasar',%s,%s,105,'SAR',%s,%s) RETURNING id
+            """, (order["id"], environment, str(uuid4()), org, engagement))["id"]
+
+        sandbox = payment_in("sandbox")
+        live = payment_in("live")
+        for payment, environment in ((sandbox, "sandbox"), (live, "live")):
+            self.execute("""
+                INSERT INTO payment_events (provider,environment,provider_event_id,payment_id)
+                VALUES ('moyasar',%s,'paid-fixture',%s)
+            """, (environment, payment))
+        self.assertEqual(self.execute("SELECT count(*) AS total FROM payment_fee_results")["total"], 0)
+        self.execute("""
+            INSERT INTO payment_fee_policies VALUES ('later-sandbox-policy','moyasar','sandbox','SAR',2000,now())
+        """)
+        for _ in range(2):
+            self.execute("""
+                INSERT INTO payment_confirmations (payment_id,provider,environment,provider_event_id)
+                VALUES (%s,'moyasar','sandbox','paid-fixture') ON CONFLICT DO NOTHING
+            """, (sandbox,))
+        self.execute("""
+            INSERT INTO payment_confirmations (payment_id,provider,environment,provider_event_id)
+            VALUES (%s,'moyasar','live','paid-fixture')
+        """, (live,))
+        totals = self.execute("""
+            SELECT s.policy_id,s.rate_basis_points,s.amount_minor,f.platform_fee_minor,f.recipient_net_minor
+            FROM payment_fee_terms s JOIN payment_fee_results f USING (payment_id) WHERE s.payment_id=%s
+        """, (sandbox,))
+        self.assertEqual(totals, {"policy_id": policy["id"], "rate_basis_points": 1000,
+                                  "amount_minor": 105, "platform_fee_minor": 11, "recipient_net_minor": 94})
+        self.assertEqual(self.execute("SELECT count(*) AS total FROM payment_fee_results")["total"], 1)
+        self.assertIsNone(self.execute("SELECT payment_id FROM payment_fee_terms WHERE payment_id=%s", (live,)))
+
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")
         snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"

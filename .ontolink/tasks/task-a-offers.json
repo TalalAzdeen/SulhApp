@@ -54,7 +54,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 961,
+  "revision": 998,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
@@ -115,9 +115,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة إشعارات الأجهزة",
       "outcome": "PASS",
       "path": "docs/ontolink/device-notification-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة سياسة رسوم الدفع التجريبية",
+      "outcome": "PASS",
+      "path": "docs/ontolink/payment-fee-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:25:59.747528+00:00",
+  "updatedAt": "2026-12-03T07:30:07.244483+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-offers"
 }

@@ -1,0 +1,17 @@
+SulhApp sandbox fee policy verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 39 tests passed with isolated PostgreSQL and Keycloak.
+
+The public fee endpoint served the dated sandbox policy. A 105-halalah
+payment reference saved the 1000-basis-point policy. A subsequent policy
+version raised the sandbox rate to 2000 basis points in the test database.
+The original reference retained its own version and rate. A raw provider
+event did not produce a fee result. After a synthetic confirmation, the
+stored result was 11 halalas in fees and 94 halalas net. Repeated confirmation
+produced one fee result. A parallel fixture marked live produced no fee terms
+or fee result under the sandbox policy.
+
+This test exercises the local confirmation, fee and rounding logic. Provider
+account activation, signed event acceptance, settlements and refunds require
+the separate provider sandbox acceptance run.
