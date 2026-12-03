@@ -1,0 +1,17 @@
+SulhApp order chat, support and review verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 32 tests passed with isolated PostgreSQL and Keycloak.
+
+The integration tests verified message pagination, access for an assigned
+technician and denial before assignment. After provider transfer the original
+technician was denied access and the replacement organization saw an empty
+thread. Its request with a previous conversation cursor was denied as well.
+
+The customer opened a support ticket whose response included the order ID.
+The requester retrieved it, the organization could not list it, and an unrelated
+account could not create a ticket for that order.
+
+The customer could submit a review only after completion. The suite retrieved
+the same review, checked that an organization cannot submit one, and confirmed
+that a repeat returns HTTP 409 without modifying the stored rating.

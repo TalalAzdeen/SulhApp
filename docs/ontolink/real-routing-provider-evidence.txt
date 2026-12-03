@@ -1,0 +1,20 @@
+SulhApp route verification on the OSRM engine
+
+The test used the Debian amd64 build of OSRM v26.6.0 and an isolated loopback
+service. It built a synthetic road network from four ordered nodes at
+latitude/longitude 24.700/46.700, 24.700/46.708, 24.708/46.710 and 24.710/46.710.
+A single residential way joined the nodes with a 30 km/h speed limit.
+
+Setup used osrm-extract with the bundled car.lua profile, osrm-contract, and
+osrm-routed with the CH algorithm. SulhApp used OSRM_ORIGIN on loopback in the
+test environment. PostgreSQL held a quoted order for the first node and an
+active courier point at the final node. An authorized customer requested
+GET /v1/orders/{order}/tracking/route through the running FastAPI application.
+
+PASS: the real engine produced a route with 1940.2 meters, 291 seconds and four
+geometry vertices. SulhApp returned the values and identified OSRM as its provider.
+The separate 32-test suite exercised provider failure, revoked-session handling,
+OpenAPI compatibility and the other tracking and service scenarios.
+
+This test used synthetic coordinates and a loopback routing provider. Android
+map rendering and a deployed routing service have separate acceptance work.

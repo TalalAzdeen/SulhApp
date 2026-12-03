@@ -52,6 +52,13 @@ The earlier contract remains a regression check for the API foundation.
   with `Last-Event-ID` or `after=<version>` to check current access and resume.
   An unauthorized reconnect receives no events. Attachments return
   metadata. Object delivery and mobile location sharing have their own tasks.
+- The customer, assigned technician and current organization can use
+  `GET` and `POST /v1/orders/{order}/messages`. A provider transfer starts a
+  separate thread for the replacement organization. Message creation stops
+  when work ends. An order participant can open a support ticket through
+  `POST /v1/orders/{order}/support-tickets` and read their own tickets there.
+  The customer can submit one review after completion through
+  `POST /v1/orders/{order}/review` and retrieve it with `GET` on the same path.
 - The finance read endpoint is role scoped. Payment capture, billing and
   withdrawal remain independent capabilities.
 

@@ -51,15 +51,20 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 604,
+  "revision": 631,
   "testResults": [
     {
       "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث المحادثة والتقييم",
+      "outcome": "PASS",
+      "path": "docs/ontolink/order-communications-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:06.212984+00:00",
+  "updatedAt": "2026-12-03T06:54:56.116768+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

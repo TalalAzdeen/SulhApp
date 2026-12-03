@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-routing",
-  "lastUpdate": "يعرض API المسافة والمدة والمسار أو حالة التعذر. نجح الاختبار بقيمة مزود محاكاة، وبقي التحقق بمحرك توجيه فعلي.",
+  "lastUpdate": "أعاد محرك OSRM الفعلي مسارًا ومسافة 1940.2 مترًا ومدة 291 ثانية للرحلة الاصطناعية. ثبت ظهور التعذر عند غياب المسار ورفض النتائج عند سحب صلاحية الحساب. فحص عرض الخريطة في التطبيق مستقل.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "ربط مزود المسار ووقت الوصول"
   },
   "relationships": {
@@ -43,15 +43,20 @@
       "id": "req-geo"
     }
   ],
-  "revision": 606,
+  "revision": 636,
   "testResults": [
     {
       "name": "اختبار محول التوجيه مع واجهة HTTP محلية مطابقة لعقد OSRM",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "اختبار مسافة ومسار ومدة الرحلة بمحرك OSRM على شبكة اصطناعية",
+      "outcome": "PASS",
+      "path": "docs/ontolink/real-routing-provider-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:06.358968+00:00",
+  "updatedAt": "2026-12-03T06:54:56.477417+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-routing"
 }

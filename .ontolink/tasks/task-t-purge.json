@@ -44,15 +44,20 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 605,
+  "revision": 630,
   "testResults": [
     {
       "name": "تنظيف العامل لنقاط الجلسات المغلقة والمنتهية",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث المحادثة والتقييم",
+      "outcome": "PASS",
+      "path": "docs/ontolink/order-communications-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:06.284399+00:00",
+  "updatedAt": "2026-12-03T06:54:55.987659+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-purge"
 }

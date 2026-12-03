@@ -1,4 +1,5 @@
 from .accounts import account_router
+from .communications import communications_router
 from .config import Settings
 from .main import ErrorResponse, create_app
 from .orders import order_router
@@ -14,4 +15,5 @@ def create_service_app(settings: Settings | None = None):
     app.include_router(order_router(settings), responses=errors)
     app.include_router(recovery_router(settings), responses=errors)
     app.include_router(tracking_router(settings), responses=errors)
+    app.include_router(communications_router(settings), responses=errors)
     return app

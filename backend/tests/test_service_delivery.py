@@ -295,6 +295,8 @@ class ServiceDeliveryTests(unittest.TestCase):
         })
         self.assertEqual(self.call("GET", tracking_path, owner, 200)["point"]["sequence"], 1)
         self.call("GET", tracking_path, other_owner, 404)
+        conversation = f"/v1/orders/{order_id}/messages"
+        previous_message = self.call("POST", conversation, third, 201, {"body": "Old engagement"})
         proposal = self.call("POST",f"/v1/organizations/{other}/orders/{order_id}/provider-offers",self.customer,201,
                              {"service_id":str(other_svc)})["id"]
         self.call("POST",f"/v1/orders/{order_id}/reassign",self.customer,409,{
@@ -312,6 +314,9 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.call("GET",f"/v1/orders/{order_id}/events",third,404)
         self.call("GET", tracking_path, owner, 404)
         self.call("GET", tracking_path, third, 404)
+        self.call("GET", conversation, third, 404)
+        self.assertEqual(self.call("GET", conversation, other_owner, 200)["items"], [])
+        self.call("GET", f"{conversation}?after={previous_message['id']}", other_owner, 404)
         self.assertEqual(self.call("GET", tracking_path, other_owner, 200),
                          {"status": "inactive", "session_id": None, "point": None})
         self.call("GET",f"/v1/orders/{order_id}",owner,404)
@@ -476,6 +481,45 @@ class ServiceDeliveryTests(unittest.TestCase):
         provider_code = "Ok"
         revoke = True
         self.call("GET", f"{base}/route", self.customer, 401)
+
+    def test_scoped_order_messages_tickets_and_single_completion_review(self):
+        org, owner, service, area = self.organization("communication")
+        technician, membership = self.technician(org, owner, service, area, 24.71)
+        outsider = self.actor("Outside account")
+        order = self.make_order("communication", self.make_quote(org, service)["id"])
+        base = f"/v1/orders/{order['id']}"
+        messages, tickets, review = (f"{base}/{name}" for name in ("messages", "support-tickets", "review"))
+        self.call("GET", messages, outsider, 404)
+        self.call("POST", tickets, outsider, 404, {"subject": "Test"})
+        self.call("POST", review, self.customer, 409, {"rating": 5})
+        first = self.call("POST", messages, self.customer, 201, {"body": "موعد الزيارة"})
+        second = self.call("POST", messages, owner, 201, {"body": "تم التأكيد"})
+        self.assertEqual(first["sender_role"], "customer")
+        self.assertEqual(second["sender_role"], "operations")
+        page = self.call("GET", messages+"?limit=1", owner, 200)
+        self.assertEqual(page["items"], [first])
+        self.assertEqual(page["after"], first["id"])
+        self.assertEqual(self.call("GET", messages+f"?after={page['after']}", self.customer, 200)["items"], [second])
+        self.call("GET", messages, technician, 404)
+
+        offer = self.offer(order["id"], owner, membership)
+        state = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        self.assertEqual(self.call("GET", messages, technician, 200)["items"], [first, second])
+        ticket = self.call("POST", tickets, self.customer, 201, {"subject": "متابعة الخدمة"})
+        self.assertEqual(ticket["order_id"], order["id"])
+        self.assertEqual(self.call("GET", tickets, self.customer, 200), [ticket])
+        self.assertEqual(self.call("GET", tickets, owner, 200), [])
+
+        for transition in ("en_route", "arrived", "in_progress", "completed"):
+            state = self.call("POST", f"{base}/transitions", technician, 200,
+                              {"status": transition, "expected_version": state["version"]})
+        self.call("POST", review, owner, 404, {"rating": 5})
+        rating = self.call("POST", review, self.customer, 201, {"rating": 5, "comment": "شكرًا"})
+        self.assertEqual(self.call("GET", review, self.customer, 200), rating)
+        self.assertEqual(self.call("GET", review, owner, 200), rating)
+        self.call("POST", review, self.customer, 409, {"rating": 4})
+        self.assertEqual(self.call("GET", review, self.customer, 200)["rating"], 5)
+        self.call("POST", messages, self.customer, 409, {"body": "بعد الإكمال"})
 
     def test_cancellation_race_and_account_order_pagination(self):
         org, owner, service, area = self.organization("race")

@@ -60,7 +60,7 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 587,
+  "revision": 619,
   "testResults": [
     {
       "name": "test_memberships_reviews_shops_and_account_disable",
@@ -81,9 +81,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد تحديث المحادثة والتقييم",
+      "outcome": "PASS",
+      "path": "docs/ontolink/order-communications-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:04.927034+00:00",
+  "updatedAt": "2026-12-03T06:54:54.904257+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-roles"
 }
