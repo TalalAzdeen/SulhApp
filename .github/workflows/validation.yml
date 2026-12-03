@@ -1,0 +1,128 @@
+name: SulhApp validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend migrations and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: field_test
+          POSTGRES_PASSWORD: test_only
+          POSTGRES_DB: field_test
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U field_test -d field_test"
+          --health-interval 2s --health-timeout 2s --health-retries 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://field_test:test_only@127.0.0.1:55433/field_test
+      TEST_DATABASE_URL: postgresql://field_test:test_only@127.0.0.1:55433/field_test
+      PG_TEST_BIN: /usr/lib/postgresql/16/bin
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install test dependencies
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/sulh-venv"
+          "$RUNNER_TEMP/sulh-venv/bin/pip" install './backend[test]' 'aiosmtpd==1.4.6'
+          echo "$RUNNER_TEMP/sulh-venv/bin" >> "$GITHUB_PATH"
+          if [ ! -x "$PG_TEST_BIN/pg_dump" ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client-16
+          fi
+      - name: Apply database migrations
+        run: python -m field_service.migrate
+      - name: Run server suite with isolated identity provider
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          work="$RUNNER_TEMP/sulh-keycloak"
+          mkdir -p "$work"
+          curl --fail --silent --show-error --location --retry 2 +            https://github.com/keycloak/keycloak/releases/download/26.6.3/keycloak-26.6.3.tar.gz +            --output "$work/keycloak.tar.gz"
+          echo "db21d044cc1190b83cd70bdf9a9256455b90058bccd37a1b88411ea0fd218e44  $work/keycloak.tar.gz" | sha256sum --check
+          tar -xzf "$work/keycloak.tar.gz" -C "$work"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=127.0.0.1 +            -addext subjectAltName=IP:127.0.0.1 -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
+          export KEYCLOAK_TEST_URL=https://127.0.0.1:18080
+          export KEYCLOAK_TEST_ADMIN=field-test-admin
+          export KEYCLOAK_TEST_PASSWORD="$(openssl rand -hex 24)"
+          export KC_BOOTSTRAP_ADMIN_USERNAME="$KEYCLOAK_TEST_ADMIN"
+          export KC_BOOTSTRAP_ADMIN_PASSWORD="$KEYCLOAK_TEST_PASSWORD"
+          export KEYCLOAK_TEST_CA="$work/cert.pem" SSL_CERT_FILE="$work/cert.pem"
+          "$work/keycloak-26.6.3/bin/kc.sh" start-dev --http-enabled=false --http-host=127.0.0.1 +            --https-port=18080 --https-certificate-file="$work/cert.pem" +            --https-certificate-key-file="$work/key.pem" --db=dev-mem > "$work/identity.log" 2>&1 &
+          identity_pid=$!
+          trap 'kill "$identity_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --cacert "$KEYCLOAK_TEST_CA" --fail --silent --max-time 2 +              "$KEYCLOAK_TEST_URL/realms/master/.well-known/openid-configuration" >/dev/null; then
+              break
+            fi
+            if ! kill -0 "$identity_pid" 2>/dev/null || [ "$attempt" -eq 60 ]; then
+              tail -20 "$work/identity.log"
+              exit 1
+            fi
+            sleep 1
+          done
+          python -m unittest discover -s backend/tests -v
+
+  flutter:
+    name: Flutter analysis, tests and debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install verified Flutter SDK
+        run: |
+          archive="$RUNNER_TEMP/flutter.tar.xz"
+          curl --fail --silent --show-error --location --retry 2 +            https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz +            --output "$archive"
+          echo "4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678  $archive" | sha256sum --check
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Set up Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+      - name: Analyze, test and build Flutter
+        working-directory: flutter_app
+        env:
+          FLUTTER_SUPPRESS_ANALYTICS: "true"
+        run: |
+          flutter --no-version-check pub get --enforce-lockfile
+          flutter --no-version-check analyze --no-pub
+          flutter --no-version-check test --no-pub
+          flutter --no-version-check build apk --debug --no-pub --target-platform android-arm64,android-x64
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: SulhApp-debug
+          path: flutter_app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  gate:
+    name: SulhApp required checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    needs: [backend, flutter]
+    if: ${{ always() }}
+    steps:
+      - name: Require both validation jobs
+        env:
+          BACKEND: ${{ needs.backend.result }}
+          FLUTTER: ${{ needs.flutter.result }}
+        run: test "$BACKEND" = success && test "$FLUTTER" = success
