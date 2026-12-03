@@ -53,21 +53,28 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           work="$RUNNER_TEMP/sulh-keycloak"
           mkdir -p "$work"
-          curl --fail --silent --show-error --location --retry 2 +            https://github.com/keycloak/keycloak/releases/download/26.6.3/keycloak-26.6.3.tar.gz +            --output "$work/keycloak.tar.gz"
+          keycloak_url=https://github.com/keycloak/keycloak/releases/download/26.6.3/keycloak-26.6.3.tar.gz
+          curl --fail --silent --show-error --location --retry 2 --output "$work/keycloak.tar.gz" "$keycloak_url"
           echo "db21d044cc1190b83cd70bdf9a9256455b90058bccd37a1b88411ea0fd218e44  $work/keycloak.tar.gz" | sha256sum --check
           tar -xzf "$work/keycloak.tar.gz" -C "$work"
-          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=127.0.0.1 +            -addext subjectAltName=IP:127.0.0.1 -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
+          cert_args=(-subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1)
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 "${cert_args[@]}" -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
           export KEYCLOAK_TEST_URL=https://127.0.0.1:18080
           export KEYCLOAK_TEST_ADMIN=field-test-admin
           export KEYCLOAK_TEST_PASSWORD="$(openssl rand -hex 24)"
           export KC_BOOTSTRAP_ADMIN_USERNAME="$KEYCLOAK_TEST_ADMIN"
           export KC_BOOTSTRAP_ADMIN_PASSWORD="$KEYCLOAK_TEST_PASSWORD"
           export KEYCLOAK_TEST_CA="$work/cert.pem" SSL_CERT_FILE="$work/cert.pem"
-          "$work/keycloak-26.6.3/bin/kc.sh" start-dev --http-enabled=false --http-host=127.0.0.1 +            --https-port=18080 --https-certificate-file="$work/cert.pem" +            --https-certificate-key-file="$work/key.pem" --db=dev-mem > "$work/identity.log" 2>&1 &
+          keycloak_args=(
+            start-dev --http-enabled=false --http-host=127.0.0.1 --https-port=18080
+            --https-certificate-file="$work/cert.pem" --https-certificate-key-file="$work/key.pem" --db=dev-mem
+          )
+          "$work/keycloak-26.6.3/bin/kc.sh" "${keycloak_args[@]}" > "$work/identity.log" 2>&1 &
           identity_pid=$!
           trap 'kill "$identity_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
-            if curl --cacert "$KEYCLOAK_TEST_CA" --fail --silent --max-time 2 +              "$KEYCLOAK_TEST_URL/realms/master/.well-known/openid-configuration" >/dev/null; then
+            discovery="$KEYCLOAK_TEST_URL/realms/master/.well-known/openid-configuration"
+            if curl --cacert "$KEYCLOAK_TEST_CA" --fail --silent --max-time 2 "$discovery" >/dev/null; then
               break
             fi
             if ! kill -0 "$identity_pid" 2>/dev/null || [ "$attempt" -eq 60 ]; then
@@ -89,7 +96,8 @@ jobs:
       - name: Install verified Flutter SDK
         run: |
           archive="$RUNNER_TEMP/flutter.tar.xz"
-          curl --fail --silent --show-error --location --retry 2 +            https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz +            --output "$archive"
+          flutter_url=https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz
+          curl --fail --silent --show-error --location --retry 2 --output "$archive" "$flutter_url"
           echo "4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678  $archive" | sha256sum --check
           tar -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
