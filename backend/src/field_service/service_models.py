@@ -93,6 +93,11 @@ class Reassign(Payload):
     provider_offer_id: UUID | None = None
 
 
+class Reschedule(Payload):
+    scheduled_at: AwareDatetime
+    expected_version: Annotated[int, Field(gt=0)]
+
+
 class Extra(Payload):
     item_key: Code
     amount_minor: Annotated[int, Field(ge=0, le=100_000_000)]

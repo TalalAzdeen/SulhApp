@@ -58,7 +58,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 831,
+  "revision": 908,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -109,9 +109,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
       "outcome": "PASS",
       "path": "docs/ontolink/private-attachment-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:06.580396+00:00",
+  "updatedAt": "2026-12-03T07:22:55.255691+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

@@ -44,7 +44,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 847,
+  "revision": 925,
   "testResults": [
     {
       "name": "حجز متزامن بسعة واحدة واقتراح وقت بديل وإتاحة الموعد بعد الإلغاء",
@@ -55,9 +55,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
       "outcome": "PASS",
       "path": "docs/ontolink/private-attachment-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.973184+00:00",
+  "updatedAt": "2026-12-03T07:22:57.078533+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-slots"
 }

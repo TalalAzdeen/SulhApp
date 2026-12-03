@@ -6,6 +6,7 @@ from collections.abc import Callable
 import psycopg
 
 from .config import Settings
+from .reminders import publish_next_reminder
 
 logger = logging.getLogger("field_service.worker")
 Handler = Callable[[psycopg.Connection, str, str, dict], None]
@@ -95,7 +96,8 @@ def main():
             if time.monotonic() >= next_purge:
                 count = purge_tracking(db)
                 next_purge = time.monotonic() + (1 if count == 500 else 60)
-            worked = process_next(db)
+            reminder_published = publish_next_reminder(db)
+            worked = process_next(db) or reminder_published
             if args.once:
                 return
             if not worked:

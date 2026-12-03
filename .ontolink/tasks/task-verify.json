@@ -55,13 +55,13 @@
       "id": "req-ci-gate"
     }
   ],
-  "revision": 857,
+  "revision": 935,
   "risks": [
     {
       "id": "gap-verification"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:08.851938+00:00",
+  "updatedAt": "2026-12-03T07:22:57.966648+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-verify"
 }

@@ -48,8 +48,8 @@
       "id": "req-production-readiness"
     }
   ],
-  "revision": 852,
+  "revision": 930,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:08.427420+00:00",
+  "updatedAt": "2026-12-03T07:22:57.537325+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-freshness"
 }

@@ -1,0 +1,19 @@
+SulhApp appointment rescheduling and reminder verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 37 tests passed with isolated PostgreSQL and Keycloak.
+
+The integration test booked an appointment, assigned a technician, and moved
+the appointment as the customer. The technician could not change the booking.
+A move outside the availability windows returned HTTP 409 and preserved the
+original appointment. The accepted move returned the order to requested,
+advanced the version once and retained the new appointment on an API retry.
+
+The old reminder was cancelled and exactly one pending reminder was stored
+for the new appointment. The test then invoked the worker CLI in two separate
+processes against the same PostgreSQL schema. Exactly one published reminder
+was returned to the customer and the organization's owner could not read it.
+Cancelling the order removed the reminder from the customer's list.
+
+The worker publishes reminders to the authenticated in-app reminder endpoint.
+The job becomes due one hour before the appointment.

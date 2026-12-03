@@ -44,7 +44,7 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 848,
+  "revision": 926,
   "testResults": [
     {
       "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
@@ -85,9 +85,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
       "outcome": "PASS",
       "path": "docs/ontolink/private-attachment-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:08.074336+00:00",
+  "updatedAt": "2026-12-03T07:22:57.178525+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-session"
 }

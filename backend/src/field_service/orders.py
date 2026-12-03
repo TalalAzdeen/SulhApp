@@ -9,7 +9,9 @@ from psycopg.types.json import Jsonb
 
 from .access import authenticated_exchange, close_assignments, order_reply, order_subject, require_role
 from .booking import lock_booking
-from .service_models import Extra, ExtraDecision, NewOrder, Offer, OrderResult, Quote, Reassign, TechnicianOffer, Transition
+from .service_models import (
+    Extra, ExtraDecision, NewOrder, Offer, OrderResult, Quote, Reassign, Reschedule, TechnicianOffer, Transition,
+)
 
 
 def _eligible_services(db, organization, district, when):
@@ -41,8 +43,7 @@ def _available_services(db, organization, district, times, *, service=None, limi
     """, (times, organization, district, service, limit)).fetchall()
 
 
-def _engage(db, order, organization, service, amount, currency, scheduled_at):
-    lock_booking(db, organization)
+def _booking_timing(db, organization, service, scheduled_at):
     timing = db.execute("""
         SELECT %s::timestamptz + s.duration_minutes * interval '1 minute' AS scheduled_until,b.timezone
         FROM organization_services s LEFT JOIN organization_booking_settings b USING (organization_id)
@@ -52,6 +53,12 @@ def _engage(db, order, organization, service, amount, currency, scheduled_at):
     """, (scheduled_at, organization, service, scheduled_at, scheduled_at)).fetchone()
     if not timing:
         raise HTTPException(409)
+    return timing
+
+
+def _engage(db, order, organization, service, amount, currency, scheduled_at):
+    lock_booking(db, organization)
+    timing = _booking_timing(db, organization, service, scheduled_at)
     engagement = db.execute("""
         INSERT INTO provider_engagements (organization_id,order_id,service_id,amount_minor,currency)
         VALUES (%s,%s,%s,%s,%s) RETURNING *
@@ -535,6 +542,44 @@ def order_router(settings):
                 WHERE s.assignment_id=a.id AND v.order_id=%s AND s.ended_at IS NULL
             """, (order,))
         return order_reply(_update_state(db,order,actor,status,None),engagement)
+
+    @router.post("/orders/{order}/reschedule", response_model=OrderResult)
+    def reschedule(order: UUID, payload: Reschedule, auth=context):
+        db, actor, _ = auth
+        row, engagement, role = order_subject(db, order, actor, lock=True)
+        if role not in {"customer", "operations"}:
+            raise HTTPException(404)
+        if payload.scheduled_at <= datetime.now(timezone.utc):
+            raise HTTPException(422)
+        if row["state"] not in {"requested", "assigned"}:
+            raise HTTPException(409)
+        if row["scheduled_at"] == payload.scheduled_at:
+            return order_reply(row, engagement)
+        if row["version"] != payload.expected_version:
+            raise HTTPException(409)
+        if engagement:
+            organization = engagement["organization_id"]
+            service = engagement["service_id"]
+            lock_booking(db, organization)
+            # Ignore this visit's old reservation in the capacity check. A rejected
+            # change rolls back the temporary release in the same transaction.
+            visits = db.execute("UPDATE visits SET scheduled_until=NULL WHERE engagement_id=%s",
+                                (engagement["id"],)).rowcount
+            if visits != 1 or not _available_services(
+                db, organization, row["district_code"], [payload.scheduled_at], service=service, limit=1,
+            ):
+                raise HTTPException(409)
+            timing = _booking_timing(db, organization, service, payload.scheduled_at)
+            db.execute("""
+                UPDATE visits SET scheduled_at=%s,scheduled_until=%s,booking_timezone=%s WHERE engagement_id=%s
+            """, (payload.scheduled_at, timing["scheduled_until"], timing["timezone"], engagement["id"]))
+        close_assignments(db, order)
+        _cancel_provider_offers(db, order)
+        updated = db.execute("""
+            UPDATE service_orders SET state='requested',scheduled_at=%s,version=version+1,
+                changed_by=%s,change_reason='rescheduled' WHERE id=%s RETURNING *
+        """, (payload.scheduled_at, actor, order)).fetchone()
+        return order_reply(updated, engagement)
 
     @router.post("/orders/{order}/reassign", response_model=OrderResult)
     def reassign(order: UUID, payload: Reassign, auth=context):

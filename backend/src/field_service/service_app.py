@@ -7,6 +7,7 @@ from .main import ErrorResponse, create_app
 from .media import media_router
 from .orders import order_router
 from .recovery import recovery_router
+from .reminders import reminder_router
 from .tracking import tracking_router
 
 
@@ -22,4 +23,5 @@ def create_service_app(settings: Settings | None = None):
     app.include_router(tracking_router(settings), responses=errors)
     app.include_router(communications_router(settings), responses=errors)
     app.include_router(media_router(settings), responses=errors)
+    app.include_router(reminder_router(settings), responses=errors)
     return app

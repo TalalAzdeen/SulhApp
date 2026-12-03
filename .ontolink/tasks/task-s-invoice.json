@@ -47,8 +47,8 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 845,
+  "revision": 923,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.810034+00:00",
+  "updatedAt": "2026-12-03T07:22:56.896268+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-invoice"
 }

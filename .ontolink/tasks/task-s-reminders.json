@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-reminders",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "تحقق أن التعديل المصرح به يحفظ الموعد الجديد ويلغي التذكير السابق، ويظهر تذكير واحد للعميل بعد إعادة تشغيل العامل مرتين. رفض الخادم تعديل الفني والموعد خارج التوفر.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "مهام التذكير وإلغاء التذكير القديم"
   },
   "relationships": {
@@ -31,6 +31,8 @@
       "urn:ontolink:project:sulhapp/req-order-notify"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/appointment-reminder-migration",
+      "urn:ontolink:project:sulhapp/appointment-reminder-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +44,15 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 847,
+  "revision": 935,
+  "testResults": [
+    {
+      "name": "إعادة الجدولة وإلغاء التذكير السابق ونشر تذكير واحد عبر تشغيلين مستقلين للعامل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.972892+00:00",
+  "updatedAt": "2026-12-03T07:22:57.965872+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-reminders"
 }

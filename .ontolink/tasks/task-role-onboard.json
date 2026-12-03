@@ -57,7 +57,7 @@
       "id": "req-role-org"
     }
   ],
-  "revision": 841,
+  "revision": 919,
   "risks": [
     {
       "id": "gap-organization"
@@ -103,9 +103,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
       "outcome": "PASS",
       "path": "docs/ontolink/private-attachment-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.423175+00:00",
+  "updatedAt": "2026-12-03T07:22:56.466924+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-role-onboard"
 }

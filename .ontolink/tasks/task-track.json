@@ -62,13 +62,13 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 852,
+  "revision": 935,
   "risks": [
     {
       "id": "gap-live-map"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:08.428414+00:00",
+  "updatedAt": "2026-12-03T07:22:57.966175+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-track"
 }

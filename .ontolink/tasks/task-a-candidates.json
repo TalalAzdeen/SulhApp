@@ -55,7 +55,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 836,
+  "revision": 914,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
@@ -106,9 +106,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
       "outcome": "PASS",
       "path": "docs/ontolink/private-attachment-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
+      "outcome": "PASS",
+      "path": "docs/ontolink/appointment-reminder-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.021259+00:00",
+  "updatedAt": "2026-12-03T07:22:55.856735+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
 }

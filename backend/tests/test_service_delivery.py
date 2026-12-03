@@ -1,5 +1,8 @@
 import json
+import os
 import secrets
+import subprocess
+import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -7,11 +10,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
 from threading import Barrier, Thread
-from urllib.parse import urlencode
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
 import psycopg
 from fastapi.testclient import TestClient
 from PIL import Image, PngImagePlugin
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from field_service.config import Settings
@@ -349,6 +353,52 @@ class ServiceDeliveryTests(unittest.TestCase):
         doc_link = self.call("POST", link_route, technician, 201)["download_path"]
         self.call("DELETE", "/v1/auth/session", technician, 204)
         self.call("GET", doc_link, technician, 401)
+
+    def test_reschedule_replaces_reminder_once_across_worker_restarts(self):
+        self.when = datetime.now(timezone.utc) + timedelta(minutes=20)
+        org, owner, service, area = self.organization("rescheduled-reminder")
+        technician, member = self.technician(org, owner, service, area, 24.71)
+        order = self.make_order("reminder", self.make_quote(org, service)["id"])
+        original = order["scheduled_at"]
+        after = self.when + timedelta(minutes=15)
+        route = f"/v1/orders/{order['id']}/reschedule"
+        reminders = "/v1/appointments/reminders"
+        offer = self.offer(order["id"], owner, member)
+        assigned = self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        changed = {"scheduled_at": after.isoformat(), "expected_version": assigned["version"]}
+        self.call("POST", route, technician, 404, changed)
+        self.call("POST", route, self.customer, 409, {
+            **changed, "scheduled_at": (self.when + timedelta(days=1)).isoformat(),
+        })
+        self.assertEqual(self.call("GET", f"/v1/orders/{order['id']}", self.customer, 200)["scheduled_at"], original)
+        moved = self.call("POST", route, self.customer, 200, changed)
+        self.assertEqual(moved["version"], assigned["version"] + 1)
+        self.assertEqual(moved["status"], "requested")
+        self.assertEqual(self.call("POST", route, self.customer, 200, changed), moved)
+        self.assertEqual(self.call("GET", reminders, self.customer, 200), [])
+        state = self.execute("""
+            SELECT count(*) FILTER (WHERE state='cancelled') AS cancelled,
+                   count(*) FILTER (WHERE state='pending') AS pending FROM appointment_reminders WHERE order_id=%s
+        """, (order["id"],))
+        self.assertEqual(state, {"cancelled": 1, "pending": 1})
+        db_url = urlsplit(DATABASE)
+        query = dict(parse_qsl(db_url.query))
+        query["options"] = conninfo_to_dict(self.url)["options"]
+        worker_url = db_url._replace(query=urlencode(query, quote_via=quote)).geturl()
+        for _ in range(2):
+            result = subprocess.run(
+                [sys.executable, "-m", "field_service.worker", "--once"], timeout=10, capture_output=True, text=True,
+                env={**os.environ, "APP_ENV": "test", "DATABASE_URL": worker_url},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+        notices = self.call("GET", reminders, self.customer, 200)
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["order_id"], order["id"])
+        self.assertEqual(datetime.fromisoformat(notices[0]["scheduled_at"]), after)
+        self.assertEqual(self.call("GET", reminders, owner, 200), [])
+        self.call("POST", f"/v1/orders/{order['id']}/transitions", self.customer, 200,
+                  {"status": "cancelled", "expected_version": moved["version"]})
+        self.assertEqual(self.call("GET", reminders, self.customer, 200), [])
 
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")

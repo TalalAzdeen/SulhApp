@@ -56,8 +56,8 @@
       "id": "req-tenant-finance"
     }
   ],
-  "revision": 845,
+  "revision": 923,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:19:07.810670+00:00",
+  "updatedAt": "2026-12-03T07:22:56.896714+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-withdraw"
 }
