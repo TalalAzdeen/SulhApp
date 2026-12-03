@@ -62,7 +62,7 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 1265,
+  "revision": 1298,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -88,9 +88,14 @@
       "name": "Regression suite passed after adding foreground location consent and session cancellation",
       "outcome": "PASS",
       "path": "docs/ontolink/trip-location-consent-evidence.txt"
+    },
+    {
+      "name": "Flutter and backend checks passed after adding explicit sign-in and scoped order navigation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/connected-order-navigation-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T09:24:12.200461+00:00",
+  "updatedAt": "2026-12-03T09:34:24.863802+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }

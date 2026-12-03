@@ -1,0 +1,13 @@
+Connected Flutter order navigation
+
+Flutter analysis returned no findings and all 13 widget tests passed.
+The tests check invalid links, a valid link held until login, a denied
+2nd-order request with no fallback, and opening the same second order
+from the customer list and order inbox. The acknowledgement, when the
+order opens, is sent to the scoped notification API. Widget authentication
+and HTTP responses are test doubles.
+
+GitHub Actions run 47075727935 succeeded on 83574ca and built the Android
+APK for the foreground location consent implementation. The widget
+consent and PostgreSQL tracking coverage are recorded separately in
+trip-location-consent-evidence.txt.

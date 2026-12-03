@@ -45,7 +45,7 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 1276,
+  "revision": 1305,
   "testResults": [
     {
       "name": "Widget point format and sequencing with mocked device readings and server cancellation checks",
@@ -54,6 +54,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T09:24:13.474633+00:00",
+  "updatedAt": "2026-12-03T09:34:25.663444+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-location-client"
 }

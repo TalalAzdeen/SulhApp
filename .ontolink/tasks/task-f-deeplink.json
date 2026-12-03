@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-f-deeplink",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "نُفّذ فتح معرّف الطلب من رابط Android ومن الإشعار بعد تسجيل الدخول. نجحت اختبارات الواجهة ويظل القبول تابعًا لإغلاق مهمة جلسة Flutter.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
@@ -31,6 +31,8 @@
       "urn:ontolink:project:sulhapp/req-routing"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/sulh-connected-order-link-handler",
+      "urn:ontolink:project:sulhapp/sulh-linked-order-and-inbox",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -42,8 +44,15 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 1265,
+  "revision": 1306,
+  "testResults": [
+    {
+      "name": "Flutter queues authenticated links, hides unauthorized orders and preserves the requested ID",
+      "outcome": "PASS",
+      "path": "docs/ontolink/connected-order-navigation-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T09:24:12.199387+00:00",
+  "updatedAt": "2026-12-03T09:34:25.769040+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-deeplink"
 }

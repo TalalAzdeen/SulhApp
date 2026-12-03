@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'media_screen.dart';
+import 'order_navigation.dart';
 import 'sulh_api.dart';
 import 'trip_location.dart';
 
@@ -14,6 +16,7 @@ class ConnectedWorkspace extends StatefulWidget {
     required this.origin,
     required this.issuer,
     required this.clientId,
+    this.exchangeSession = SulhApi.exchange,
     super.key,
   });
 
@@ -47,6 +50,7 @@ class ConnectedWorkspace extends StatefulWidget {
   final Uri origin;
   final Uri issuer;
   final String clientId;
+  final Future<SulhApi> Function(Uri, String) exchangeSession;
 
   @override
   State<ConnectedWorkspace> createState() => _ConnectedWorkspaceState();
@@ -54,7 +58,9 @@ class ConnectedWorkspace extends StatefulWidget {
 
 class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
     with WidgetsBindingObserver {
+  static const _links = MethodChannel('sulh/order_links');
   SulhApi? _api;
+  String? _pendingOrder;
   Timer? _expiration;
   bool _busy = false;
   String? _message;
@@ -63,6 +69,37 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _links.setMethodCallHandler((call) async {
+      if (call.method == 'linkPending') await _readOrderLink();
+    });
+    unawaited(_readOrderLink());
+  }
+
+  Future<void> _readOrderLink() async {
+    try {
+      final id = orderIdFromLink(await _links.invokeMethod<String>('takeLink'));
+      if (!mounted || id == null) return;
+      _pendingOrder = id;
+      _openPendingOrder();
+    } on MissingPluginException {
+      // The Android bridge owns incoming links.
+    }
+  }
+
+  void _openPendingOrder() {
+    final id = _pendingOrder;
+    final api = _api;
+    if (id == null || api == null) return;
+    _pendingOrder = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !identical(_api, api)) return;
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => LinkedOrder(api: api, id: id),
+        ),
+      );
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
@@ -83,6 +120,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
     Navigator.of(context).popUntil((route) => route.isFirst);
     setState(() {
       _api = null;
+      _pendingOrder = null;
       _busy = signingOut;
       _message = message;
     });
@@ -100,13 +138,15 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
           'com.sulhapp.fieldservice:/oauth/callback',
           issuer: widget.issuer.toString(),
           scopes: const ['openid', 'profile', 'email'],
+          promptValues: const ['login'],
         ),
       );
       final token = provider.accessToken;
       if (token == null || token.isEmpty) throw const ApiFailure(401);
-      final api = await SulhApi.exchange(widget.origin, token);
+      final api = await widget.exchangeSession(widget.origin, token);
       if (mounted) {
         setState(() => _api = api);
+        _openPendingOrder();
         api.onSessionExpired = () => _expire(api);
         _expiration = Timer(
           api.expiresAt!.difference(DateTime.now()),
@@ -141,6 +181,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _links.setMethodCallHandler(null);
     _expiration?.cancel();
     _api?.close();
     super.dispose();
@@ -200,6 +241,15 @@ class AccountHome extends StatelessWidget {
     appBar: AppBar(
       title: const Text('اختيار واجهة الحساب'),
       actions: [
+        Builder(
+          builder: (context) => IconButton(
+            tooltip: 'إشعارات الطلبات',
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => OrderInbox(api: api)),
+            ),
+          ),
+        ),
         IconButton(
           tooltip: 'تسجيل الخروج',
           onPressed: onSignOut,
@@ -318,16 +368,12 @@ List<Widget> _orderTiles(
       builder: (context) => ListTile(
         title: Text('الطلب ${(order['reference'] as String).split('-').first}'),
         leading: const Icon(Icons.assignment_outlined),
-        trailing: const Icon(Icons.image_outlined),
-        subtitle: const Text('صور الطلب'),
+        trailing: const Icon(Icons.chevron_right),
+        subtitle: Text(orderStatusLabel(order['status'] as String?)),
         onTap: () => Navigator.push<void>(
           context,
           MaterialPageRoute(
-            builder: (_) => MediaScreen(
-              api: api,
-              order: order['id'] as String,
-              canUpload: !{'completed', 'cancelled'}.contains(order['status']),
-            ),
+            builder: (_) => LinkedOrder(api: api, id: order['id'] as String),
           ),
         ),
       ),

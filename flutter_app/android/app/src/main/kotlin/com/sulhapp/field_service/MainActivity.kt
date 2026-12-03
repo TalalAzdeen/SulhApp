@@ -2,6 +2,7 @@ package com.sulhapp.field_service
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
@@ -16,6 +17,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var orderLinks: MethodChannel? = null
+    private var pendingLink: String? = null
     private val locations by lazy { requireNotNull(getSystemService(LocationManager::class.java)) }
     private val handler = Handler(Looper.getMainLooper())
     private var pendingPermission: MethodChannel.Result? = null
@@ -25,6 +28,17 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        stashLink(intent)
+        orderLinks = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sulh/order_links")
+        orderLinks?.setMethodCallHandler { call, result ->
+            if (call.method == "takeLink") {
+                val link = pendingLink
+                pendingLink = null
+                result.success(link)
+            } else {
+                result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sulh/location")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -38,6 +52,20 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        stashLink(intent)
+    }
+
+    private fun stashLink(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if (intent.action == Intent.ACTION_VIEW && uri.scheme == "sulhapp" && uri.host == "orders") {
+            pendingLink = uri.toString()
+            orderLinks?.invokeMethod("linkPending", null)
+        }
     }
 
     private fun has(permission: String) =

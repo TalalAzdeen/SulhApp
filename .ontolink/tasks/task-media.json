@@ -51,7 +51,7 @@
       "id": "req-photos"
     }
   ],
-  "revision": 1266,
+  "revision": 1299,
   "risks": [
     {
       "id": "gap-media"
@@ -82,9 +82,14 @@
       "name": "Regression suite passed after adding foreground location consent and session cancellation",
       "outcome": "PASS",
       "path": "docs/ontolink/trip-location-consent-evidence.txt"
+    },
+    {
+      "name": "Flutter and backend checks passed after adding explicit sign-in and scoped order navigation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/connected-order-navigation-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T09:24:12.308873+00:00",
+  "updatedAt": "2026-12-03T09:34:24.969325+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-t-consent",
-  "lastUpdate": "أضيف إذن مشاركة الموقع وتوقيت بداية المشاركة وزر إيقافها. نجحت اختبارات الواجهة والخادم وجارٍ تحقق تجميع Android.",
+  "lastUpdate": "نجح بناء Android، واجتازت اختبارات الرفض والدقة التقريبية وتعطيل الموقع وإظهار بدء المشاركة وإيقافها. اختبر الخادم منع إرسال النقاط بعد الإيقاف.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "تصميم إذن مشاركة الموقع وإشعار الفني"
   },
   "relationships": {
@@ -43,15 +43,20 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1275,
+  "revision": 1305,
   "testResults": [
     {
       "name": "Widget permission and cancellation scenarios and authenticated PostgreSQL tracking integration",
       "outcome": "PASS",
       "path": "docs/ontolink/trip-location-consent-evidence.txt"
+    },
+    {
+      "name": "Android build success plus permission and cancellation tests",
+      "outcome": "PASS",
+      "path": "docs/ontolink/connected-order-navigation-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T09:24:13.370159+00:00",
+  "updatedAt": "2026-12-03T09:34:25.662865+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-consent"
 }

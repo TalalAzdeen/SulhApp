@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -172,6 +173,47 @@ class SulhApi {
       path,
       content: Uint8List.fromList(utf8.encode(jsonEncode(body))),
       contentType: 'application/json',
+    );
+  }
+
+  String? _notificationInstallation;
+  Future<void>? _notificationRegistration;
+
+  String _newInstallation() {
+    final random = Random.secure();
+    final bytes = List.generate(16, (_) => random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final hex = bytes
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+        .join();
+    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
+  }
+
+  Future<List<Map<String, dynamic>>> orderNotifications() async {
+    final installation = _notificationInstallation ??= _newInstallation();
+    final path = '/v1/notification-devices/$installation';
+    final registration = _notificationRegistration ??= _json('PUT', path, {
+      'order_events': true,
+      'payment_events': true,
+    });
+    try {
+      await registration;
+    } catch (_) {
+      if (identical(_notificationRegistration, registration)) {
+        _notificationRegistration = null;
+      }
+      rethrow;
+    }
+    return _list('$path/notifications');
+  }
+
+  Future<void> acknowledgeNotification(int id) async {
+    final installation = _notificationInstallation;
+    if (installation == null) return;
+    await _request(
+      'POST',
+      '/v1/notification-devices/$installation/notifications/$id/ack',
     );
   }
 
