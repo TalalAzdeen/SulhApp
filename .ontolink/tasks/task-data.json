@@ -10,12 +10,12 @@
   },
   "formatVersion": 4,
   "id": "task-data",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "استرجعت نسخة جديدة من الخادم السعر والمدة والإحداثيات والفترة المحفوظة من قاعدة البيانات. رفض الخادم الأسعار والمدد والعملات والفترات غير الصالحة، وعزل تغطية المؤسسة ومنع التوفر الجديد في نطاق متوقف.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "إدارة الخدمات والتوفر ونطاق عمل الفني"
   },
   "relationships": {
@@ -34,6 +34,8 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/organization-catalog-settings-router",
+      "urn:ontolink:project:sulhapp/persistent-technician-availability",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -45,13 +47,20 @@
       "id": "req-services"
     }
   ],
-  "revision": 703,
+  "revision": 753,
   "risks": [
     {
       "id": "gap-service-input"
     }
   ],
+  "testResults": [
+    {
+      "name": "اختبار استرجاع الكتالوج وفترات التوفر بعد إعادة تشغيل الخادم",
+      "outcome": "PASS",
+      "path": "docs/ontolink/persistent-availability-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:59:42.362327+00:00",
+  "updatedAt": "2026-12-03T07:02:20.352672+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

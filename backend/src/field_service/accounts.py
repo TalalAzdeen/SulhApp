@@ -215,12 +215,14 @@ def account_router(settings):
         member = require_role(db, user, organization, ("technician",), lock=True)["id"]
         if not db.execute("SELECT 1 FROM technician_profiles WHERE user_id=%s AND state='approved'", (user,)).fetchone():
             raise HTTPException(403)
-        if payload.starts_at >= payload.ends_at or (payload.latitude is None) != (payload.longitude is None):
+        if (payload.latitude is None) != (payload.longitude is None):
             raise HTTPException(422)
         if not db.execute("""
             SELECT 1 FROM technician_skills k JOIN service_coverage c USING (organization_id,service_id)
+            JOIN organization_services s ON s.organization_id=k.organization_id AND s.id=k.service_id
             WHERE k.organization_id=%s AND k.membership_id=%s AND k.service_id=%s AND c.area_id=%s
-        """, (organization,member,payload.service_id,payload.area_id)).fetchone():
+            AND (NOT %s OR (c.active AND s.active))
+        """, (organization,member,payload.service_id,payload.area_id,payload.available)).fetchone():
             raise HTTPException(404)
         db.execute("""
             INSERT INTO technician_preferences
@@ -261,11 +263,24 @@ def account_router(settings):
         return Response(status_code=204)
 
     @router.get("/organizations/{organization}/technician-preferences")
-    def get_preferences(organization: UUID, auth=context):
+    def get_preferences(organization: UUID, response: Response, auth=context):
         db, user, _ = auth
-        member = require_role(db, user, organization, ("technician",))["id"]
-        return db.execute("""
-            SELECT available,location_at FROM technician_preferences WHERE membership_id=%s
-        """, (member,)).fetchone() or {"available": False, "location_at": None}
+        member = require_role(db, user, organization, ("technician",), lock=True)["id"]
+        preferences = db.execute("""
+            SELECT p.available,p.location_at,p.latitude,p.longitude,(
+                SELECT coalesce(jsonb_agg(jsonb_build_object(
+                    'service_id',w.service_id,'area_id',w.area_id,'starts_at',w.starts_at,'ends_at',w.ends_at,
+                    'active',c.active AND s.active
+                ) ORDER BY w.starts_at,w.service_id,w.area_id), '[]'::jsonb)
+                FROM availability_windows w JOIN service_coverage c USING (organization_id,service_id,area_id)
+                JOIN organization_services s ON s.organization_id=w.organization_id AND s.id=w.service_id
+                WHERE w.organization_id=p.organization_id AND w.membership_id=p.membership_id
+            ) AS windows
+            FROM technician_preferences p WHERE p.organization_id=%s AND p.membership_id=%s
+        """, (organization, member)).fetchone()
+        response.headers["Cache-Control"] = "no-store"
+        return preferences or {
+            "available": False, "location_at": None, "latitude": None, "longitude": None, "windows": [],
+        }
 
     return router

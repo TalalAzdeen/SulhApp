@@ -56,15 +56,20 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 703,
+  "revision": 739,
   "testResults": [
     {
       "name": "اختبار إدارة الكتالوج وعزل المؤسسات وتغطية الحجوزات",
       "outcome": "PASS",
       "path": "docs/ontolink/organization-catalog-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إتاحة استرجاع فترات توفر الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/persistent-availability-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:59:42.364856+00:00",
+  "updatedAt": "2026-12-03T07:02:19.290918+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-service-admin"
 }

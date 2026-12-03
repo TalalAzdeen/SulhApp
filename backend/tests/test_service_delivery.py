@@ -185,6 +185,57 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.assertIn({"service_id": new_service["id"], "area_id": district["id"], "active": True},
                       saved["coverage"])
 
+    def test_catalog_and_technician_availability_survive_app_restart(self):
+        org, owner, service, area = self.organization("persistent-catalog")
+        other_org, _, _, other_area = self.organization("isolated-catalog")
+        technician, _ = self.technician(org, owner, service, area, 24.7)
+        route = f"/v1/organizations/{org}"
+        preferences = f"{route}/technician-preferences"
+        start = self.when - timedelta(minutes=30)
+        end = self.when + timedelta(hours=2)
+        window = {"service_id": str(service), "area_id": str(area), "starts_at": start.isoformat(),
+                  "ends_at": end.isoformat(), "available": True, "latitude": 24.71, "longitude": 46.72}
+        service_path = f"{route}/services/{self.type}"
+        terms = {"amount_minor": 11750, "currency": "SAR", "duration_minutes": 55, "active": True}
+        settings = Settings("test", self.url, requests_per_minute=10_000)
+        owner_headers = {"Authorization": f"Bearer {owner[1]}"}
+        technician_headers = {"Authorization": f"Bearer {technician[1]}"}
+        with TestClient(create_service_app(settings)) as app:
+            self.assertEqual(app.put(service_path, json=terms, headers=owner_headers).status_code, 200)
+            self.assertEqual(app.put(preferences, json=window, headers=technician_headers).status_code, 200)
+            invalid = app.put(preferences, json={**window, "ends_at": start.isoformat()}, headers=technician_headers)
+            self.assertEqual(invalid.status_code, 422)
+            self.assertIn({"field": "body.ends_at", "code": "availability_end_before_start"},
+                          invalid.json()["error"]["fields"])
+            for field, value in (("amount_minor", -1), ("duration_minutes", 0), ("currency", "SR")):
+                invalid = app.put(service_path, json={**terms, field: value}, headers=owner_headers)
+                self.assertEqual(invalid.status_code, 422)
+                self.assertIn(f"body.{field}", {issue["field"] for issue in invalid.json()["error"]["fields"]})
+            self.assertEqual(app.put(preferences, json={**window, "area_id": str(other_area)},
+                                     headers=technician_headers).status_code, 404)
+        with TestClient(create_service_app(settings)) as restarted:
+            settings_response = restarted.get(f"{route}/settings", headers=owner_headers)
+            self.assertEqual(settings_response.status_code, 200)
+            saved_service = settings_response.json()["services"][0]
+            self.assertEqual({key: saved_service[key] for key in terms}, terms)
+            response = restarted.get(preferences, headers=technician_headers)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers["cache-control"], "no-store")
+            saved = response.json()
+            self.assertEqual((saved["available"], saved["latitude"], saved["longitude"]), (True, 24.71, 46.72))
+            self.assertEqual(len(saved["windows"]), 1)
+            entry = saved["windows"][0]
+            self.assertEqual((entry["service_id"], entry["area_id"], entry["active"]), (str(service), str(area), True))
+            self.assertEqual(datetime.fromisoformat(entry["starts_at"]), start)
+            self.assertEqual(datetime.fromisoformat(entry["ends_at"]), end)
+            self.assertEqual(restarted.get(f"/v1/organizations/{other_org}/technician-preferences",
+                                           headers=technician_headers).status_code, 404)
+        coverage = f"{route}/services/{service}/coverage/{area}"
+        self.call("PUT", coverage, owner, 200, {"active": False})
+        self.call("PUT", preferences, technician, 404, window)
+        self.call("PUT", preferences, technician, 200, {**window, "available": False})
+        self.assertFalse(self.call("GET", preferences, technician, 200)["windows"][0]["active"])
+
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")
         snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"

@@ -43,7 +43,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 698,
+  "revision": 750,
   "testResults": [
     {
       "name": "اختبار محول التوجيه مع واجهة HTTP محلية مطابقة لعقد OSRM",
@@ -59,9 +59,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث إعدادات المؤسسات والكتالوج",
       "outcome": "PASS",
       "path": "docs/ontolink/organization-catalog-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إتاحة استرجاع فترات توفر الفني",
+      "outcome": "PASS",
+      "path": "docs/ontolink/persistent-availability-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:59:42.047911+00:00",
+  "updatedAt": "2026-12-03T07:02:20.152963+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-routing"
 }

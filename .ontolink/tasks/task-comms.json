@@ -57,13 +57,13 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 693,
+  "revision": 745,
   "risks": [
     {
       "id": "gap-messages"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:59:41.690489+00:00",
+  "updatedAt": "2026-12-03T07:02:19.768794+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-comms"
 }

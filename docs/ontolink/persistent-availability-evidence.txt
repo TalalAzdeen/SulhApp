@@ -1,0 +1,20 @@
+SulhApp catalog and technician availability persistence verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 34 tests passed with isolated PostgreSQL and Keycloak.
+
+The integration test stored the service terms and the technician's availability
+through the API. It shut down that application instance and opened a new one
+against the same database. The owner read back the exact price, currency and
+duration. The technician read back the same area, service, coordinates and
+start and end times. The response included Cache-Control: no-store.
+
+The test rejected a negative amount, zero duration, invalid currency and a
+window whose end equaled its start. The responses identified the invalid
+fields, and the valid settings persisted despite the rejected requests.
+A different organization's area could not be selected for availability, and
+the technician could not retrieve preferences in that organization.
+
+After the owner disabled coverage, the technician could not enable availability
+there. The technician could still turn availability off and see which saved
+window belonged to inactive coverage.

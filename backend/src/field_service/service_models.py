@@ -2,7 +2,8 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, ValidationInfo, field_validator
+from pydantic_core import PydanticCustomError
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=180)]
 Code = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=60)]
@@ -49,6 +50,14 @@ class Preference(Payload):
     ends_at: AwareDatetime
     latitude: Latitude | None = None
     longitude: Longitude | None = None
+
+    @field_validator("ends_at")
+    @classmethod
+    def end_follows_start(cls, end: datetime, info: ValidationInfo) -> datetime:
+        start = info.data.get("starts_at")
+        if start is not None and end <= start:
+            raise PydanticCustomError("availability_end_before_start", "End time must be later than start time")
+        return end
 
 
 class Quote(Payload):
