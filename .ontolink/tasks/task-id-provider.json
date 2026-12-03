@@ -48,7 +48,7 @@
       "id": "req-account-lifecycle"
     }
   ],
-  "revision": 573,
+  "revision": 1107,
   "testResults": [
     {
       "name": "test_email_verification_reset_and_local_session",
@@ -59,9 +59,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:03.865804+00:00",
+  "updatedAt": "2026-12-03T08:27:32.361819+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-provider"
 }

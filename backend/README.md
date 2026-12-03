@@ -41,3 +41,21 @@ The HTTP request limiter uses a bounded, per-process client-IP counter pending
 application identity and deployment-level quotas. The sample PostgreSQL
 credentials are for loopback development. Set protected, environment-specific
 values for deployed services.
+
+## إشعارات Moyasar التجريبية
+
+يستقبل `POST /v1/payments/moyasar/test-webhook` حدث `payment_paid` في بيئة
+الاختبار. يقرأ الخادم `MOYASAR_TEST_SECRET_KEY` و`MOYASAR_TEST_WEBHOOK_SECRET`
+من البيئة. يتطلب الإشعار السر المطابق و`live: false`. تؤخذ حالة الدفع ومبلغه
+وعملته من استعلام مباشر لدى Moyasar. يجب أن يطابق معرّف الدفع مرجعًا مسجلًا
+مسبقًا للمؤسسة والطلب، وأن يطابق `metadata.order_id` في الدفعة معرّف ذلك الطلب.
+
+يسجل التحقق الناجح التأكيد والرسم والإشعار الداخلي ذريًا. تكرار حدث الدفع أو
+وصول حدث جديد للعملية نفسها يحفظ أثرًا ماليًا واحدًا. تظل نقطة الاستقبال معطلة
+قبل ضبط مفاتيح الاختبار، ويرفض إعداد الخادم مفاتيح الإنتاج لهذا المسار.
+عند مطالبة Moyasar بتوثيق نقطة الاستقبال، يتحقق الخادم من سر
+`webhook_verification` ثم يرسل رمز التوثيق إلى واجهة المزود باستخدام مفتاح الاختبار.
+
+[سياسة الرسوم التجريبية](../docs/ontolink/sandbox-payment-policy-ar.md) ·
+[مرجع الاستعلام عن الدفع](https://docs.moyasar.com/api/payments/02-fetch-payment) ·
+[توثيق نقطة الاستقبال](https://docs.moyasar.com/api/other/webhooks/verify-webhook)

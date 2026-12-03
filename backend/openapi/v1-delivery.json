@@ -404,6 +404,85 @@
         "title": "Message",
         "type": "object"
       },
+      "MoyasarNotification": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PaymentReference"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "live": {
+            "title": "Live",
+            "type": "boolean"
+          },
+          "secret_token": {
+            "format": "password",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Secret Token",
+            "type": "string",
+            "writeOnly": true
+          },
+          "type": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "secret_token",
+          "type",
+          "live",
+          "data"
+        ],
+        "title": "MoyasarNotification",
+        "type": "object"
+      },
+      "MoyasarVerification": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookChallenge"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "live": {
+            "default": false,
+            "title": "Live",
+            "type": "boolean"
+          },
+          "secret_token": {
+            "format": "password",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Secret Token",
+            "type": "string",
+            "writeOnly": true
+          },
+          "type": {
+            "const": "webhook_verification",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "secret_token",
+          "type",
+          "data"
+        ],
+        "title": "MoyasarVerification",
+        "type": "object"
+      },
       "NewOrder": {
         "additionalProperties": false,
         "properties": {
@@ -608,6 +687,20 @@
           "display_name"
         ],
         "title": "OrganizationSettings",
+        "type": "object"
+      },
+      "PaymentReference": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "PaymentReference",
         "type": "object"
       },
       "Point": {
@@ -1064,6 +1157,29 @@
           "status"
         ],
         "title": "VisibleLocation",
+        "type": "object"
+      },
+      "WebhookChallenge": {
+        "properties": {
+          "verification_code": {
+            "format": "password",
+            "maxLength": 6,
+            "minLength": 6,
+            "title": "Verification Code",
+            "type": "string",
+            "writeOnly": true
+          },
+          "webhook_id": {
+            "format": "uuid",
+            "title": "Webhook Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webhook_id",
+          "verification_code"
+        ],
+        "title": "WebhookChallenge",
         "type": "object"
       },
       "WorkingPeriod": {
@@ -9492,6 +9608,122 @@
           }
         },
         "summary": "Read Fee Policy"
+      }
+    },
+    "/v1/payments/moyasar/test-webhook": {
+      "post": {
+        "operationId": "verify_moyasar_test_payment_v1_payments_moyasar_test_webhook_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/MoyasarVerification"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MoyasarNotification"
+                  }
+                ],
+                "title": "Event"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request body limit exceeded"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Verify Moyasar Test Payment"
       }
     },
     "/v1/profile": {

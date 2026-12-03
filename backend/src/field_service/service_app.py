@@ -8,6 +8,7 @@ from .media import media_router
 from .notifications import notification_router
 from .orders import order_router
 from .payment_fees import payment_fee_router
+from .payment_verification import payment_verification_router
 from .recovery import recovery_router
 from .reminders import reminder_router
 from .tracking import tracking_router
@@ -28,4 +29,5 @@ def create_service_app(settings: Settings | None = None):
     app.include_router(reminder_router(settings), responses=errors)
     app.include_router(notification_router(settings), responses=errors)
     app.include_router(payment_fee_router(settings), responses=errors)
+    app.include_router(payment_verification_router(settings), responses=errors)
     return app

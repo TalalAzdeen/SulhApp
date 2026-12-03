@@ -49,7 +49,7 @@
       "id": "req-service-request"
     }
   ],
-  "revision": 903,
+  "revision": 1113,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -80,9 +80,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد إعادة الجدولة والتذكير",
       "outcome": "PASS",
       "path": "docs/ontolink/appointment-reminder-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:22:54.779502+00:00",
+  "updatedAt": "2026-12-03T08:27:33.269631+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-quote"
 }

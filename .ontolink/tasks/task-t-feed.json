@@ -51,7 +51,7 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 1081,
+  "revision": 1142,
   "testResults": [
     {
       "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
@@ -102,9 +102,14 @@
       "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:48.522138+00:00",
+  "updatedAt": "2026-12-03T08:27:36.776716+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

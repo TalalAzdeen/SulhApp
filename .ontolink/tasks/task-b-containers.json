@@ -49,15 +49,20 @@
       "id": "req-testing"
     }
   ],
-  "revision": 335,
+  "revision": 1105,
   "testResults": [
     {
       "name": "test_live_database_readiness",
       "outcome": "PASS",
       "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-02T08:24:31.689111+00:00",
+  "updatedAt": "2026-12-03T08:27:31.959661+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-containers"
 }

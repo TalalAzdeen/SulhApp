@@ -57,7 +57,7 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 575,
+  "revision": 1110,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -68,9 +68,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث التتبع",
       "outcome": "PASS",
       "path": "docs/ontolink/tracking-feed-and-retention-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:04.032483+00:00",
+  "updatedAt": "2026-12-03T08:27:32.813886+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-b-authz"
 }

@@ -1,0 +1,18 @@
+Moyasar sandbox webhook integration verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 40 tests passed against isolated PostgreSQL and Keycloak.
+
+The new integration test exercised the FastAPI webhook with simulated HTTPS
+responses from the documented Moyasar API. It checked the sandbox-only service
+configuration, secret authentication, rejection of live events, endpoint
+verification, and retrieval of the payment from the fixed Moyasar API host.
+It rejected mismatched payment IDs, order references, amounts and currencies,
+as well as live-only references, authorizations and refunded payments.
+
+Repeated delivery produced one confirmation, one fee result and one
+notification outbox entry. A repeated event ID could not be recorded for a
+different payment. A provider redirect did not result in a confirmation.
+
+No Moyasar test account key was configured. Account activation, real sandbox
+payment delivery, settlement and refund verification remain unverified.

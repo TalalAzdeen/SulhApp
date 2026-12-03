@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-s-payment-flow",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "نُفذ مسار استقبال الدفع التجريبي والتحقق من حالة الدفعة ومبلغها وعملتها ومرجعها ومنع تكرار الأثر. اجتاز اختبار خادم محلي باستخدام استجابات مزود محاكاة. ينتظر إغلاق متطلب تفعيل Moyasar.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
@@ -33,6 +33,7 @@
       "urn:ontolink:project:sulhapp/req-wallet-ledger"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/moyasar-test-webhook-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -44,8 +45,15 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 1073,
+  "revision": 1147,
+  "testResults": [
+    {
+      "name": "تحقق الإشعار ومبلغ وعملة ومرجع الطلب وتكرار الحدث",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:47.719765+00:00",
+  "updatedAt": "2026-12-03T08:27:37.515930+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-flow"
 }

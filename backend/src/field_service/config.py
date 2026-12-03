@@ -16,6 +16,21 @@ class Settings:
     oidc_issuer: str | None = None
     oidc_audience: str | None = None
     osrm_origin: str | None = None
+    moyasar_test_key: str | None = field(default=None, repr=False)
+    moyasar_webhook_secret: str | None = field(default=None, repr=False)
+
+    def __post_init__(self) -> None:
+        key, secret = self.moyasar_test_key, self.moyasar_webhook_secret
+        if key is None and secret is None:
+            return
+        if self.environment not in {"local", "test", "staging"}:
+            raise ValueError("Moyasar sandbox payments cannot run in production")
+        if (
+            not key or not key.isascii() or not key.startswith("sk_test_")
+            or not key.removeprefix("sk_test_").isalnum()
+            or not secret or not 16 <= len(secret) <= 256 or secret == key
+        ):
+            raise ValueError("Moyasar requires a test key and a distinct webhook secret")
 
     @classmethod
     def load(cls, environ: Mapping[str, str] | None = None) -> "Settings":
@@ -72,6 +87,7 @@ class Settings:
             _integer(env, "BODY_LIMIT_BYTES", 1_048_576, 256, 16 * 1024 * 1024),
             _integer(env, "REQUESTS_PER_MINUTE", 120, 1, 100_000),
             issuer, audience, osrm.rstrip("/") if osrm else None,
+            env.get("MOYASAR_TEST_SECRET_KEY"), env.get("MOYASAR_TEST_WEBHOOK_SECRET"),
         )
 
 

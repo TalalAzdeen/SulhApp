@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-s-payment-choice",
-  "lastUpdate": "نُشرت سياسة الاختبار المؤرخة وطُبّقت الرسوم على التأكيد الاصطناعي مرة واحدة. تبقى تجربة حساب Moyasar التجريبي وإشعار الدفع والتسوية والاسترداد شرطًا للإغلاق.",
+  "lastUpdate": "أضيف التحقق من إشعار Moyasar التجريبي وأثر الرسم والتأكيد، واجتاز الاختبار ببيانات مزود محاكاة. يبقى اختبار الحساب الفعلي والتسوية والاسترداد شرطًا للإغلاق.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
@@ -33,6 +33,7 @@
       "urn:ontolink:project:sulhapp/req-wallet-ledger"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/moyasar-test-webhook-router",
       "urn:ontolink:project:sulhapp/sandbox-fee-migration",
       "urn:ontolink:project:sulhapp/sandbox-fee-router",
       "urn:ontolink:project:sulhapp/sandbox-payment-policy-document",
@@ -50,15 +51,20 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 1020,
+  "revision": 1146,
   "testResults": [
     {
       "name": "تحقق الحساب المجمد محليًا من دفع تجريبي مؤكد دون تكرار",
       "outcome": "PASS",
       "path": "docs/ontolink/payment-fee-evidence.txt"
+    },
+    {
+      "name": "اختبار محلي لإشعار الدفعة والتحقق من الرسم دون تكرار",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:30:09.439957+00:00",
+  "updatedAt": "2026-12-03T08:27:37.378825+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
 }

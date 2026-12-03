@@ -43,7 +43,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1082,
+  "revision": 1143,
   "testResults": [
     {
       "name": "اختبار محول التوجيه مع واجهة HTTP محلية مطابقة لعقد OSRM",
@@ -94,9 +94,14 @@
       "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:48.613794+00:00",
+  "updatedAt": "2026-12-03T08:27:36.888059+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-routing"
 }

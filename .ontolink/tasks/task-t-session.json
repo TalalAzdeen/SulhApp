@@ -44,7 +44,7 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 1078,
+  "revision": 1139,
   "testResults": [
     {
       "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
@@ -105,9 +105,14 @@
       "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:48.218078+00:00",
+  "updatedAt": "2026-12-03T08:27:36.430586+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-session"
 }

@@ -58,7 +58,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 1058,
+  "revision": 1118,
   "testResults": [
     {
       "name": "test_customer_quote_expiry_snapshot_idempotency_and_reopened_session",
@@ -129,9 +129,14 @@
       "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:46.237267+00:00",
+  "updatedAt": "2026-12-03T08:27:33.827864+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-order-create"
 }

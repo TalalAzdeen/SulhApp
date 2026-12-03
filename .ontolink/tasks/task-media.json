@@ -51,7 +51,7 @@
       "id": "req-photos"
     }
   ],
-  "revision": 1091,
+  "revision": 1124,
   "risks": [
     {
       "id": "gap-media"
@@ -62,9 +62,14 @@
       "name": "اختبارات Flutter للإرفاق والمعاينة والحذف وقرار المراجع مع تحقق API من الصلاحيات",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:49.366861+00:00",
+  "updatedAt": "2026-12-03T08:27:34.492501+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

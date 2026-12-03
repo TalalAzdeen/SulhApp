@@ -49,7 +49,7 @@
       "id": "req-payment"
     }
   ],
-  "revision": 1073,
+  "revision": 1134,
   "testResults": [
     {
       "name": "test_state_extras_resources_and_revoked_membership",
@@ -120,9 +120,14 @@
       "name": "إعادة التحقق من توافق التطبيق والخادم بعد ربط وسائط Flutter وإدارة اعتماد الوثائق",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-private-media-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:47.713866+00:00",
+  "updatedAt": "2026-12-03T08:27:35.821342+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-extras"
 }

@@ -43,15 +43,20 @@
       "id": "req-testing"
     }
   ],
-  "revision": 1092,
+  "revision": 1108,
   "testResults": [
     {
       "name": "نجاح فحوص GitHub Actions وبناء APK وتحقق قاعدة الحماية",
       "outcome": "PASS",
       "path": "docs/ontolink/github-validation-evidence.txt"
+    },
+    {
+      "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
+      "outcome": "PASS",
+      "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:49.453349+00:00",
+  "updatedAt": "2026-12-03T08:27:32.537183+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-ci"
 }

@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
 from threading import Barrier, Thread
+from unittest.mock import patch
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 from uuid import uuid4
 
@@ -547,6 +548,97 @@ class ServiceDeliveryTests(unittest.TestCase):
         response = self.client.get("/openapi.json")
         snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"
         self.assertEqual(response.json(),json.loads(snapshot.read_text(encoding="utf-8")))
+
+    def test_moyasar_sandbox_notification_checks_provider_and_records_one_confirmation(self):
+        path = "/v1/payments/moyasar/test-webhook"
+        secret = "fixture-webhook-secret"
+        payment = uuid4()
+        event = {"id": "event-1", "type": "payment_paid", "secret_token": secret,
+                 "live": False, "data": {"id": str(payment), "amount": 1}}
+        self.assertEqual(self.client.post(path, json=event).status_code, 503)
+        with self.assertRaisesRegex(ValueError, "cannot run in production"):
+            Settings("production", self.url, moyasar_test_key="sk_test_fixture", moyasar_webhook_secret=secret)
+        with self.assertRaisesRegex(ValueError, "requires a test key"):
+            Settings("test", self.url, moyasar_test_key="sk_live_fixture", moyasar_webhook_secret=secret)
+
+        org, owner, service, area = self.organization("webhook-fees")
+        self.technician(org, owner, service, area, 24.7)
+        self.execute("UPDATE organization_services SET amount_minor=105 WHERE id=%s", (service,))
+        order = self.make_order("webhook-order", self.make_quote(org, service)["id"])
+        engagement = self.execute("SELECT id FROM provider_engagements WHERE order_id=%s", (order["id"],))["id"]
+
+        def register_payment(provider_id, environment="sandbox"):
+            return self.execute("""
+                INSERT INTO payment_references (order_id,provider,environment,provider_reference,
+                    amount_minor,currency,organization_id,engagement_id)
+                VALUES (%s,'moyasar',%s,%s,105,'SAR',%s,%s) RETURNING id
+            """, (order["id"], environment, str(provider_id), org, engagement))["id"]
+
+        local_id = register_payment(payment)
+        test_client = self.enterContext(TestClient(create_service_app(Settings(
+            "test", self.url, requests_per_minute=10_000,
+            moyasar_test_key="sk_test_fixture", moyasar_webhook_secret=secret,
+        ))))
+        provider = {"id": str(payment), "status": "paid", "amount": 105, "currency": "SAR",
+                    "refunded": 0, "metadata": {"order_id": order["id"]}}
+        with patch("field_service.payment_verification.http.client.HTTPSConnection") as connect:
+            response = connect.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(provider).encode()
+
+            self.assertEqual(test_client.post(path, json={**event, "secret_token": "wrong"}).status_code, 403)
+            self.assertEqual(test_client.post(path, json={**event, "live": True}).status_code, 403)
+            self.assertEqual(test_client.post(path, json={**event, "type": "payment_failed"}).status_code, 204)
+            connect.assert_not_called()
+
+            webhook_id = uuid4()
+            challenge = {"id": "verify-1", "type": "webhook_verification", "secret_token": secret,
+                         "data": {"webhook_id": str(webhook_id), "verification_code": "124530"}}
+            response.status = 204
+            response.read.return_value = b""
+            self.assertEqual(test_client.post(path, json=challenge).status_code, 204)
+            verification = connect.return_value.request.call_args
+            self.assertEqual(verification.args, ("POST", f"/v1/webhooks/{webhook_id}/verify"))
+            self.assertEqual(json.loads(verification.kwargs["body"]), {"code": "124530"})
+            response.status = 200
+
+            for mismatch in ({"amount": 1}, {"currency": "USD"}, {"status": "authorized"}, {"refunded": 1},
+                             {"metadata": {"order_id": str(uuid4())}}, {"id": str(uuid4())}, {"live": True}):
+                with self.subTest(mismatch=mismatch):
+                    response.read.return_value = json.dumps({**provider, **mismatch}).encode()
+                    self.assertEqual(test_client.post(path, json=event).status_code, 409)
+            response.status = 302
+            self.assertEqual(test_client.post(path, json=event).status_code, 503)
+            self.assertEqual(self.execute("SELECT count(*) AS total FROM payment_events")["total"], 0)
+
+            response.status = 200
+            response.read.return_value = json.dumps(provider).encode()
+            for event_id in ("event-1", "event-1", "event-2"):
+                accepted = test_client.post(path, json={**event, "id": event_id})
+                self.assertEqual(accepted.status_code, 204, accepted.text)
+            connect.assert_called_with("api.moyasar.com", timeout=5)
+            self.assertEqual(connect.return_value.request.call_args.args, ("GET", f"/v1/payments/{payment}"))
+
+            other_payment = uuid4()
+            register_payment(other_payment)
+            response.read.return_value = json.dumps({**provider, "id": str(other_payment)}).encode()
+            self.assertEqual(test_client.post(path, json={**event, "data": {"id": str(other_payment)}}).status_code, 409)
+
+            live_payment = uuid4()
+            register_payment(live_payment, "live")
+            response.read.return_value = json.dumps({**provider, "id": str(live_payment)}).encode()
+            self.assertEqual(test_client.post(path, json={
+                **event, "id": "live-reference", "data": {"id": str(live_payment)},
+            }).status_code, 409)
+
+        self.assertEqual(self.execute("SELECT count(*) AS total FROM payment_events")["total"], 2)
+        self.assertEqual(self.execute("SELECT count(*) AS total FROM payment_confirmations")["total"], 1)
+        self.assertEqual(self.execute("""
+            SELECT platform_fee_minor, recipient_net_minor FROM payment_fee_results WHERE payment_id=%s
+        """, (local_id,)), {"platform_fee_minor": 11, "recipient_net_minor": 94})
+        self.assertEqual(self.execute("""
+            SELECT count(*) AS total FROM outbox_events WHERE event_type='payment.confirmed'
+        """)["total"], 1)
 
     def test_memberships_reviews_shops_and_account_disable(self):
         org, owner, svc, area = self.organization("first")
