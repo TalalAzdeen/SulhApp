@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-t-location-client",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف إرسال نقطة الهاتف بتسلسل ودقة إلى جلسة الرحلة، مع إيقاف الإرسال عند إغلاق الجلسة. يحتاج اعتماد الالتقاط الفعلي إلى تجربة Android.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
@@ -32,6 +32,8 @@
       "urn:ontolink:project:sulhapp/req-location-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/sulh-android-location-bridge",
+      "urn:ontolink:project:sulhapp/sulh-trip-consent-view",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -43,8 +45,15 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 1240,
+  "revision": 1276,
+  "testResults": [
+    {
+      "name": "Widget point format and sequencing with mocked device readings and server cancellation checks",
+      "outcome": "PASS",
+      "path": "docs/ontolink/trip-location-consent-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:54:27.593952+00:00",
+  "updatedAt": "2026-12-03T09:24:13.474633+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-location-client"
 }

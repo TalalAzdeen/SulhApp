@@ -62,7 +62,7 @@
       "id": "req-flutter-android-build"
     }
   ],
-  "revision": 1240,
+  "revision": 1268,
   "risks": [
     {
       "id": "gap-flutter"
@@ -76,9 +76,14 @@
       "name": "Clean GitHub Android APK build and verified Arabic Flutter startup",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-foundation-acceptance.txt"
+    },
+    {
+      "name": "Regression suite passed after adding foreground location consent and session cancellation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/trip-location-consent-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:54:27.589491+00:00",
+  "updatedAt": "2026-12-03T09:24:12.528563+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-build"
 }

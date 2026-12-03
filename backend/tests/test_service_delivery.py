@@ -936,6 +936,15 @@ class ServiceDeliveryTests(unittest.TestCase):
         self.assertEqual(self.call("GET", active_route, technician, 200),
                          {"session_id": str(session["id"]), "last_sequence": 2})
 
+        stop = f"{active_route}/{visible_session['session_id']}"
+        for actor in (self.customer, owner):
+            self.call("DELETE", stop, actor, 404)
+        self.assertEqual(self.call("GET", f"{active_route}/location", self.customer, 200)["status"], "available")
+        self.call("DELETE", stop, technician, 204)
+        self.call("GET", active_route, technician, 404)
+        self.call("POST", route, technician, 404, {**point, "sequence": 3})
+        self.assertEqual(self.call("GET", f"{active_route}/location", self.customer, 200)["status"], "inactive")
+
     def test_order_feed_resumes_and_rechecks_membership_before_returning_events(self):
         org, owner, service, area = self.organization("order-feed")
         technician, membership = self.technician(org, owner, service, area, 24.71)

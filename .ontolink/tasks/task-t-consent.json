@@ -7,7 +7,7 @@
   },
   "formatVersion": 4,
   "id": "task-t-consent",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "أضيف إذن مشاركة الموقع وتوقيت بداية المشاركة وزر إيقافها. نجحت اختبارات الواجهة والخادم وجارٍ تحقق تجميع Android.",
   "properties": {
     "kind": "tracking",
     "owner": "tracking",
@@ -30,6 +30,8 @@
       "urn:ontolink:project:sulhapp/req-location-privacy"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/sulh-android-location-bridge",
+      "urn:ontolink:project:sulhapp/sulh-trip-consent-view",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -41,8 +43,15 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1240,
+  "revision": 1275,
+  "testResults": [
+    {
+      "name": "Widget permission and cancellation scenarios and authenticated PostgreSQL tracking integration",
+      "outcome": "PASS",
+      "path": "docs/ontolink/trip-location-consent-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:54:27.593531+00:00",
+  "updatedAt": "2026-12-03T09:24:13.370159+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-consent"
 }

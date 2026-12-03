@@ -129,6 +129,16 @@ def tracking_router(settings: Settings) -> APIRouter:
             return TripRoute(status="awaiting_location")
         return TripRoute(status="available" if estimate else "unavailable", estimate=estimate)
 
+    @router.delete("/orders/{order}/tracking/{session}", status_code=204)
+    def stop_tracking(order: UUID, session: UUID, auth=context):
+        db, user, _ = auth
+        _active_session(db, order, user, session, lock=True)
+        db.execute(
+            "UPDATE tracking_sessions SET ended_at=statement_timestamp() WHERE id=%s",
+            (session,),
+        )
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+
     @router.post("/orders/{order}/tracking/{session}/points", status_code=204)
     def record_point(order: UUID, session: UUID, point: Point, auth=context):
         db, user, _ = auth

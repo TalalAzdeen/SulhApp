@@ -1,0 +1,13 @@
+Foreground trip location consent and cancellation
+
+Flutter 3.50.1: analyze succeeded without findings and all ten widget tests
+passed. The consent tests exercise denied permission, disabled device
+location, approximate accuracy, visible sharing start after the first
+accepted point, and stopping the matching server session. Native permission
+responses and coordinates in widget tests are simulated.
+
+Backend: all 41 tests passed with isolated PostgreSQL and Keycloak. The
+tracking integration test verifies that neither the customer nor the
+organization owner can stop a technician's session, that stopping hides
+the location for the customer, and that points are rejected afterwards.
+The OpenAPI contract test includes the scoped DELETE route.

@@ -140,6 +140,41 @@ class SulhApi {
         .cast<Map<String, dynamic>>();
   }
 
+  Future<Map<String, dynamic>> order(String id) =>
+      _object('GET', '/v1/orders/$id');
+
+  Future<void> transitionOrder(String id, String status, int version) => _json(
+    'POST',
+    '/v1/orders/$id/transitions',
+    {'status': status, 'expected_version': version},
+  );
+
+  Future<Map<String, dynamic>> activeTracking(String id) =>
+      _object('GET', '/v1/orders/$id/tracking');
+
+  Future<void> publishLocation(
+    String id,
+    String session,
+    Map<String, Object> point,
+  ) => _json('POST', '/v1/orders/$id/tracking/$session/points', point);
+
+  Future<void> stopTracking(String id, String session) async {
+    await _request('DELETE', '/v1/orders/$id/tracking/$session');
+  }
+
+  Future<void> _json(
+    String method,
+    String path,
+    Map<String, Object> body,
+  ) async {
+    await _request(
+      method,
+      path,
+      content: Uint8List.fromList(utf8.encode(jsonEncode(body))),
+      contentType: 'application/json',
+    );
+  }
+
   Future<List<Map<String, dynamic>>> memberships() => _list('/v1/memberships');
 
   Future<List<Map<String, dynamic>>> technicianOffers() =>

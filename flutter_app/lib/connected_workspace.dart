@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'media_screen.dart';
 import 'sulh_api.dart';
+import 'trip_location.dart';
 
 class ConnectedWorkspace extends StatefulWidget {
   const ConnectedWorkspace({
@@ -268,7 +269,7 @@ class AccountHome extends StatelessWidget {
                       subtitle: Text(offer['scheduled_at'] as String),
                     ),
                   const ListTile(title: Text('الطلبات المسندة')),
-                  ..._orderTiles(api, profile.orders),
+                  ..._orderTiles(api, profile.orders, technician: true),
                 ],
               ),
             ),
@@ -290,9 +291,29 @@ class AccountHome extends StatelessWidget {
   );
 }
 
-List<Widget> _orderTiles(SulhApi api, List<_Record> orders) => [
+List<Widget> _orderTiles(
+  SulhApi api,
+  List<_Record> orders, {
+  bool technician = false,
+}) => [
   if (orders.isEmpty) const ListTile(title: Text('لا توجد طلبات.')),
-  for (final order in orders)
+  for (final order in orders) ...[
+    if (technician && const {'assigned', 'en_route'}.contains(order['status']))
+      Builder(
+        builder: (context) => ListTile(
+          leading: const Icon(Icons.location_on_outlined),
+          title: Text(
+            'موقع الزيارة ${(order['reference'] as String).split('-').first}',
+          ),
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  TripLocation(api: api, order: order['id'] as String),
+            ),
+          ),
+        ),
+      ),
     Builder(
       builder: (context) => ListTile(
         title: Text('الطلب ${(order['reference'] as String).split('-').first}'),
@@ -311,6 +332,7 @@ List<Widget> _orderTiles(SulhApi api, List<_Record> orders) => [
         ),
       ),
     ),
+  ],
 ];
 
 class _OrganizationWorkspace extends StatefulWidget {

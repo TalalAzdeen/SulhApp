@@ -62,7 +62,7 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 1239,
+  "revision": 1265,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -83,9 +83,14 @@
       "name": "Verified connected role workspaces and prior behavior after session invalidation handling",
       "outcome": "PASS",
       "path": "docs/ontolink/flutter-session-revocation-evidence.txt"
+    },
+    {
+      "name": "Regression suite passed after adding foreground location consent and session cancellation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/trip-location-consent-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:54:27.496753+00:00",
+  "updatedAt": "2026-12-03T09:24:12.200461+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }
