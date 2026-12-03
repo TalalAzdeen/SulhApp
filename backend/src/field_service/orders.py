@@ -1,7 +1,7 @@
 import hashlib
 import json
 from datetime import datetime, timedelta, timezone
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
@@ -246,17 +246,28 @@ def order_router(settings):
         return result
 
     @router.get("/orders")
-    def list_orders(after: UUID | None = None, limit: Annotated[int, Query(ge=1,le=100)] = 30, auth=context):
+    def list_orders(
+        after: UUID | None = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 30,
+        scope: Literal["all", "customer", "technician", "organization"] = "all",
+        organization: UUID | None = None,
+        auth=context,
+    ):
         db, user, _ = auth
+        if (scope == "organization") != (organization is not None):
+            raise HTTPException(422)
+        if organization is not None:
+            require_role(db, user, organization, ("owner", "operations"), lock=True)
         rows = db.execute("""
             SELECT o.id FROM service_orders o WHERE (%s::uuid IS NULL OR o.id>%s) AND (
-                o.customer_id=%s OR EXISTS (
+                (%s IN ('all','customer') AND o.customer_id=%s) OR EXISTS (
                     SELECT 1 FROM provider_engagements e JOIN organizations z ON z.id=e.organization_id
                     JOIN memberships m ON m.organization_id=e.organization_id
                     WHERE e.order_id=o.id AND e.ended_at IS NULL AND z.state='active'
+                      AND (%s::uuid IS NULL OR e.organization_id=%s)
                       AND m.user_id=%s AND m.state='active' AND (
-                        m.role_key IN ('owner','operations') OR (
-                           m.role_key='technician' AND EXISTS (
+                        (%s IN ('all','organization') AND m.role_key IN ('owner','operations')) OR (
+                           %s IN ('all','technician') AND m.role_key='technician' AND EXISTS (
                              SELECT 1 FROM visits v JOIN technician_assignments a ON a.visit_id=v.id
                              WHERE v.engagement_id=e.id AND a.membership_id=m.id AND a.ended_at IS NULL
                            )
@@ -264,7 +275,7 @@ def order_router(settings):
                       )
                 )
             ) ORDER BY o.id LIMIT %s
-        """, (after,after,user,user,limit)).fetchall()
+        """, (after, after, scope, user, organization, organization, user, scope, scope, limit)).fetchall()
         replies = []
         for item in rows:
             try:

@@ -15,7 +15,7 @@
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "ربط جلسة Flutter بالخادم"
   },
   "relationships": {
@@ -50,8 +50,8 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 1150,
+  "revision": 1218,
   "type": "Task",
-  "updatedAt": "2026-12-03T08:40:24.267827+00:00",
+  "updatedAt": "2026-12-03T08:48:28.906002+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-session"
 }

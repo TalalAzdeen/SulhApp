@@ -549,6 +549,36 @@ class ServiceDeliveryTests(unittest.TestCase):
         snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"
         self.assertEqual(response.json(),json.loads(snapshot.read_text(encoding="utf-8")))
 
+    def test_order_scope_separates_customer_and_organization_workspaces(self):
+        first, owner, first_service, first_area = self.organization("workspace-first")
+        second, second_owner, second_service, second_area = self.organization("workspace-second")
+        technician, member = self.technician(first, owner, first_service, first_area, 24.7)
+        self.technician(second, second_owner, second_service, second_area, 24.7)
+        self.member(second, second_owner, owner, "operations")
+        finance = self.actor("Finance")
+        self.member(first, owner, finance, "finance")
+        first_order = self.make_order("workspace-first", self.make_quote(first, first_service)["id"])
+        second_order = self.make_order("workspace-second", self.make_quote(second, second_service)["id"])
+        offer = self.offer(first_order["id"], owner, member)
+        self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        owner_address = self.call("POST", "/v1/addresses", owner, 201, self.address_fields())["id"]
+        personal_order = self.call("POST", "/v1/orders", owner, 201, {
+            **self.order_payload(), "address_id": owner_address,
+        }, **{"Idempotency-Key": "workspace-personal"})
+
+        def ids(path):
+            return {item["id"] for item in self.call("GET", path, owner, 200)["items"]}
+
+        self.assertEqual(ids("/v1/orders"), {first_order["id"], second_order["id"], personal_order["id"]})
+        self.assertEqual(ids("/v1/orders?scope=customer"), {personal_order["id"]})
+        self.assertEqual(ids(f"/v1/orders?scope=organization&organization={first}"), {first_order["id"]})
+        self.assertEqual(ids(f"/v1/orders?scope=organization&organization={second}"), {second_order["id"]})
+        assigned = self.call("GET", "/v1/orders?scope=technician", technician, 200)["items"]
+        self.assertEqual([order["id"] for order in assigned], [first_order["id"]])
+        self.assertEqual(self.call("GET", "/v1/orders?scope=customer", technician, 200)["items"], [])
+        self.call("GET", f"/v1/orders?scope=organization&organization={first}", finance, 404)
+        self.call("GET", "/v1/orders?scope=organization", owner, 422)
+
     def test_moyasar_sandbox_notification_checks_provider_and_records_one_confirmation(self):
         path = "/v1/payments/moyasar/test-webhook"
         secret = "fixture-webhook-secret"

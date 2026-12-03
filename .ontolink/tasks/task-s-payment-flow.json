@@ -45,7 +45,7 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 1147,
+  "revision": 1202,
   "testResults": [
     {
       "name": "تحقق الإشعار ومبلغ وعملة ومرجع الطلب وتكرار الحدث",
@@ -54,6 +54,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:27:37.515930+00:00",
+  "updatedAt": "2026-12-03T08:48:27.195991+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-flow"
 }

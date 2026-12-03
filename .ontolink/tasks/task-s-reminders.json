@@ -44,7 +44,7 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 1138,
+  "revision": 1206,
   "testResults": [
     {
       "name": "إعادة الجدولة وإلغاء التذكير السابق ونشر تذكير واحد عبر تشغيلين مستقلين للعامل",
@@ -70,9 +70,14 @@
       "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
       "outcome": "PASS",
       "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
+    },
+    {
+      "name": "Verified existing backend and Flutter behavior after separating account workspaces",
+      "outcome": "PASS",
+      "path": "docs/ontolink/authenticated-workspaces-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:27:36.331088+00:00",
+  "updatedAt": "2026-12-03T08:48:27.553424+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-reminders"
 }

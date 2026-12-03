@@ -51,7 +51,7 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 1146,
+  "revision": 1193,
   "testResults": [
     {
       "name": "تحقق الحساب المجمد محليًا من دفع تجريبي مؤكد دون تكرار",
@@ -65,6 +65,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:27:37.378825+00:00",
+  "updatedAt": "2026-12-03T08:48:26.031923+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
 }

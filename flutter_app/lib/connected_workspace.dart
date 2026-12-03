@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'media_screen.dart';
@@ -111,7 +112,7 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
   @override
   Widget build(BuildContext context) {
     final api = _api;
-    if (api != null) return _AccountHome(api: api, onSignOut: _logout);
+    if (api != null) return AccountHome(api: api, onSignOut: _logout);
     return Scaffold(
       appBar: AppBar(title: const Text('الخدمات الميدانية')),
       body: Center(
@@ -138,211 +139,480 @@ class _ConnectedWorkspaceState extends State<ConnectedWorkspace> {
   }
 }
 
-typedef _Account = ({
-  String id,
-  String? status,
-  List<Map<String, dynamic>> orders,
-  List<Map<String, dynamic>> reviews,
-});
+typedef _Record = Map<String, dynamic>;
 
-class _AccountHome extends StatefulWidget {
-  const _AccountHome({required this.api, required this.onSignOut});
+class AccountHome extends StatelessWidget {
+  const AccountHome({required this.api, required this.onSignOut, super.key});
 
   final SulhApi api;
   final VoidCallback onSignOut;
 
-  @override
-  State<_AccountHome> createState() => _AccountHomeState();
-}
-
-class _AccountHomeState extends State<_AccountHome> {
-  late Future<_Account> _account;
-  bool _openingProfile = false;
-  String? _message;
-
-  @override
-  void initState() {
-    super.initState();
-    _account = _load();
-  }
-
-  Future<_Account> _load() async {
-    final id = await widget.api.accountId();
-    final status = await widget.api.technicianStatus();
-    final orders = await widget.api.orders();
-    List<Map<String, dynamic>> reviews = [];
-    try {
-      reviews = await widget.api.reviewQueue();
-    } on ApiFailure catch (error) {
-      if (error.status != 403) rethrow;
-    }
-    return (id: id, status: status, orders: orders, reviews: reviews);
-  }
-
-  void _refresh() => setState(() => _account = _load());
-
-  Future<void> _openProfile(String account, String? status) async {
-    if (_openingProfile) return;
-    setState(() {
-      _openingProfile = true;
-      _message = null;
-    });
-    try {
-      if (status == null) await widget.api.openTechnicianProfile();
-      if (!mounted) return;
-      await Navigator.push<void>(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              MediaScreen(api: widget.api, technician: account),
-        ),
-      );
-      if (mounted) _refresh();
-    } catch (error) {
-      if (mounted) {
-        setState(
-          () => _message = error is ApiFailure
-              ? error.message
-              : 'تعذر فتح الملف.',
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _openingProfile = false);
-    }
-  }
-
-  Future<void> _openReview(String technician) async {
-    final approved = await Navigator.push<bool>(
-      context,
+  void _open(BuildContext context, String title, Widget body) {
+    Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (context) => MediaScreen(
-          api: widget.api,
-          technician: technician,
-          canUpload: false,
-          approve: true,
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: body,
         ),
       ),
     );
-    if (mounted && approved == true) _refresh();
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('الخدمات الميدانية'),
+      title: const Text('اختيار واجهة الحساب'),
       actions: [
         IconButton(
           tooltip: 'تسجيل الخروج',
-          onPressed: widget.onSignOut,
+          onPressed: onSignOut,
           icon: const Icon(Icons.logout),
         ),
       ],
     ),
-    body: FutureBuilder<_Account>(
-      future: _account,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(
-            child: CircularProgressIndicator(semanticsLabel: 'تحميل الحساب'),
-          );
+    body: _LoadPanel(
+      load: api.memberships,
+      onExpired: onSignOut,
+      children: (context, memberships) {
+        final organizations = <String, List<_Record>>{};
+        for (final row in memberships) {
+          if (const {
+            'owner',
+            'operations',
+            'finance',
+          }.contains(row['role_key'])) {
+            (organizations[row['organization_id'] as String] ??= []).add(row);
+          }
         }
-        if (snapshot.hasError) {
-          final error = snapshot.error;
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  error is ApiFailure ? error.message : 'تعذر تحميل الحساب.',
-                ),
-                if (error is ApiFailure && error.status == 401)
-                  TextButton(
-                    onPressed: widget.onSignOut,
-                    child: const Text('العودة لتسجيل الدخول'),
-                  )
-                else
-                  TextButton(
-                    onPressed: _refresh,
-                    child: const Text('إعادة المحاولة'),
-                  ),
-              ],
-            ),
-          );
-        }
-        final account = snapshot.data!;
-        return RefreshIndicator(
-          onRefresh: () async {
-            _refresh();
-            try {
-              await _account;
-            } catch (_) {
-              // The future builder displays the request error.
-            }
-          },
-          child: ListView(
-            padding: const EdgeInsets.all(20),
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              if (_message != null)
-                Semantics(liveRegion: true, child: Text(_message!)),
-              OutlinedButton(
-                onPressed: _openingProfile
-                    ? null
-                    : () => _openProfile(account.id, account.status),
-                child: Text(
-                  account.status == null
-                      ? 'فتح ملف فني'
-                      : 'وثائق التحقق الخاصة بي',
-                ),
+
+        return [
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: const Text('العميل'),
+            onTap: () => _open(
+              context,
+              'طلبات العميل',
+              _LoadPanel(
+                load: api.orders,
+                children: (_, orders) => _orderTiles(api, orders),
               ),
-              if (account.status != null)
-                Text(
-                  account.status == 'approved'
-                      ? 'ملف الفني معتمد'
-                      : 'ملف الفني قيد المراجعة',
-                ),
-              const SizedBox(height: 20),
-              Text('الطلبات', style: Theme.of(context).textTheme.titleLarge),
-              if (account.orders.isEmpty)
-                const ListTile(title: Text('لا توجد طلبات.')),
-              for (final order in account.orders)
-                ListTile(
-                  title: Text(
-                    'الطلب ${(order['reference'] as String).split('-').first}',
-                  ),
-                  leading: const Icon(Icons.assignment_outlined),
-                  trailing: const Icon(Icons.image_outlined),
-                  subtitle: const Text('صور الطلب'),
-                  onTap: () => Navigator.push<void>(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => MediaScreen(
-                        api: widget.api,
-                        order: order['id'] as String,
-                        canUpload: !{
-                          'completed',
-                          'cancelled',
-                        }.contains(order['status']),
-                      ),
-                    ),
-                  ),
-                ),
-              if (account.reviews.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Text(
-                  'وثائق تنتظر المراجعة',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                for (final review in account.reviews)
-                  ListTile(
-                    title: Text(review['display_name'] as String),
-                    onTap: () => _openReview(review['user_id'] as String),
-                  ),
-              ],
-            ],
+            ),
           ),
-        );
+          ListTile(
+            leading: const Icon(Icons.handyman_outlined),
+            title: const Text('الفني'),
+            onTap: () => _open(
+              context,
+              'حساب الفني',
+              _LoadPanel(
+                load: () async => (
+                  id: await api.accountId(),
+                  status: await api.technicianStatus(),
+                  offers: await api.technicianOffers(),
+                  orders: await api.assignedOrders(),
+                ),
+                children: (context, profile) => [
+                  _TechnicianDocuments(
+                    api: api,
+                    id: profile.id,
+                    status: profile.status,
+                  ),
+                  if (profile.status != null)
+                    Text(
+                      profile.status == 'approved'
+                          ? 'ملف الفني معتمد'
+                          : 'ملف الفني قيد المراجعة',
+                    ),
+                  const ListTile(title: Text('العروض المسندة')),
+                  if (profile.offers.isEmpty)
+                    const ListTile(title: Text('لا توجد عروض متاحة.')),
+                  for (final offer in profile.offers)
+                    ListTile(
+                      title: Text(offer['district_code'] as String),
+                      subtitle: Text(offer['scheduled_at'] as String),
+                    ),
+                  const ListTile(title: Text('الطلبات المسندة')),
+                  ..._orderTiles(api, profile.orders),
+                ],
+              ),
+            ),
+          ),
+          if (organizations.isNotEmpty)
+            ListTile(
+              leading: const Icon(Icons.business_outlined),
+              title: const Text('المؤسسة'),
+              onTap: () => _open(
+                context,
+                'حساب المؤسسة',
+                _OrganizationWorkspace(api: api, organizations: organizations),
+              ),
+            ),
+          _ReviewEntry(api: api, open: _open),
+        ];
       },
     ),
   );
+}
+
+List<Widget> _orderTiles(SulhApi api, List<_Record> orders) => [
+  if (orders.isEmpty) const ListTile(title: Text('لا توجد طلبات.')),
+  for (final order in orders)
+    Builder(
+      builder: (context) => ListTile(
+        title: Text('الطلب ${(order['reference'] as String).split('-').first}'),
+        leading: const Icon(Icons.assignment_outlined),
+        trailing: const Icon(Icons.image_outlined),
+        subtitle: const Text('صور الطلب'),
+        onTap: () => Navigator.push<void>(
+          context,
+          MaterialPageRoute(
+            builder: (_) => MediaScreen(
+              api: api,
+              order: order['id'] as String,
+              canUpload: !{'completed', 'cancelled'}.contains(order['status']),
+            ),
+          ),
+        ),
+      ),
+    ),
+];
+
+class _OrganizationWorkspace extends StatefulWidget {
+  const _OrganizationWorkspace({
+    required this.api,
+    required this.organizations,
+  });
+
+  final SulhApi api;
+  final Map<String, List<_Record>> organizations;
+
+  @override
+  State<_OrganizationWorkspace> createState() => _OrganizationWorkspaceState();
+}
+
+class _OrganizationWorkspaceState extends State<_OrganizationWorkspace> {
+  late String _organization = widget.organizations.keys.first;
+
+  @override
+  Widget build(BuildContext context) {
+    final organization = _organization;
+    final memberships = widget.organizations[organization]!;
+    final roles = memberships.map((row) => row['role_key']).toSet();
+    final catalog = roles.contains('owner') || roles.contains('operations');
+    final finance = roles.contains('owner') || roles.contains('finance');
+    final initial = memberships.first;
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: DropdownButtonFormField<String>(
+            initialValue: organization,
+            decoration: const InputDecoration(labelText: 'المؤسسة'),
+            items: [
+              for (final entry in widget.organizations.entries)
+                DropdownMenuItem(
+                  value: entry.key,
+                  child: Text(entry.value.first['display_name'] as String),
+                ),
+            ],
+            onChanged: (selected) {
+              if (selected != null) setState(() => _organization = selected);
+            },
+          ),
+        ),
+        Expanded(
+          child: _LoadPanel(
+            key: ValueKey(organization),
+            load: () async => (
+              settings: catalog
+                  ? await widget.api.organizationSettings(organization)
+                  : null,
+              orders: catalog
+                  ? await widget.api.orders(organization: organization)
+                  : <_Record>[],
+              payments: finance
+                  ? await widget.api.organizationFinance(organization)
+                  : <_Record>[],
+            ),
+            children: (context, data) {
+              final identity =
+                  data.settings?['identity'] as _Record? ?? initial;
+              final services =
+                  data.settings?['services'] as List<dynamic>? ?? const [];
+              final logo = Uri.tryParse(identity['logo_url'] as String? ?? '');
+              final name = identity['display_name'] as String;
+              return [
+                ListTile(
+                  title: Text(name),
+                  leading:
+                      logo != null &&
+                          logo.scheme == 'https' &&
+                          logo.hasAuthority &&
+                          logo.userInfo.isEmpty
+                      ? Image.network(
+                          logo.toString(),
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.contain,
+                          semanticLabel: 'شعار $name',
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.business_outlined),
+                        )
+                      : const Icon(Icons.business_outlined),
+                ),
+                if (catalog) ...[
+                  const ListTile(title: Text('كتالوج الخدمات')),
+                  if (!services.any((row) => row['active'] == true))
+                    const ListTile(title: Text('لا توجد خدمات نشطة.')),
+                  for (final service in services.where(
+                    (row) => row['active'] == true,
+                  ))
+                    ListTile(title: Text(service['label_ar'] as String)),
+                  const ListTile(title: Text('طلبات المؤسسة')),
+                  ..._orderTiles(widget.api, data.orders),
+                ],
+                if (finance) ...[
+                  const ListTile(title: Text('الحركات المالية')),
+                  if (data.payments.isEmpty)
+                    const ListTile(title: Text('لا توجد حركات مالية.')),
+                  for (final entry in data.payments)
+                    ListTile(
+                      title: Text(
+                        NumberFormat.simpleCurrency(
+                          locale: 'ar_SA',
+                          name: entry['currency'] as String,
+                        ).format((entry['amount_minor'] as int) / 100),
+                      ),
+                      subtitle: Text(entry['environment'] as String),
+                    ),
+                ],
+              ];
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LoadPanel<T> extends StatefulWidget {
+  const _LoadPanel({
+    required this.load,
+    required this.children,
+    this.onExpired,
+    super.key,
+  });
+
+  final Future<T> Function() load;
+  final List<Widget> Function(BuildContext, T) children;
+  final VoidCallback? onExpired;
+
+  @override
+  State<_LoadPanel<T>> createState() => _LoadPanelState<T>();
+}
+
+class _LoadPanelState<T> extends State<_LoadPanel<T>> {
+  late Future<T> _data = widget.load();
+
+  Future<void> _refresh() async {
+    setState(() => _data = widget.load());
+    try {
+      await _data;
+    } catch (_) {
+      // The future builder displays the request error.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<T>(
+    future: _data,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Center(
+          child: CircularProgressIndicator(semanticsLabel: 'جارٍ التحميل'),
+        );
+      }
+      if (snapshot.hasError) {
+        final error = snapshot.error;
+        final expired =
+            error is ApiFailure &&
+            error.status == 401 &&
+            widget.onExpired != null;
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(error is ApiFailure ? error.message : 'تعذر تحميل الحساب.'),
+              TextButton(
+                onPressed: expired ? widget.onExpired : _refresh,
+                child: Text(
+                  expired ? 'العودة لتسجيل الدخول' : 'إعادة المحاولة',
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+      return RefreshIndicator(
+        onRefresh: _refresh,
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: widget.children(context, snapshot.requireData),
+        ),
+      );
+    },
+  );
+}
+
+class _TechnicianDocuments extends StatefulWidget {
+  const _TechnicianDocuments({
+    required this.api,
+    required this.id,
+    required this.status,
+  });
+
+  final SulhApi api;
+  final String id;
+  final String? status;
+
+  @override
+  State<_TechnicianDocuments> createState() => _TechnicianDocumentsState();
+}
+
+class _TechnicianDocumentsState extends State<_TechnicianDocuments> {
+  bool _opening = false;
+  bool _created = false;
+  String? _error;
+
+  Future<void> _open() async {
+    setState(() {
+      _opening = true;
+      _error = null;
+    });
+    try {
+      if (widget.status == null && !_created) {
+        await widget.api.openTechnicianProfile();
+        if (!mounted) return;
+        setState(() => _created = true);
+      }
+      if (!mounted) return;
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MediaScreen(api: widget.api, technician: widget.id),
+        ),
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              _error = error is ApiFailure ? error.message : 'تعذر فتح الملف.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      OutlinedButton(
+        onPressed: _opening ? null : _open,
+        child: Text(
+          widget.status == null && !_created
+              ? 'فتح ملف فني'
+              : 'وثائق التحقق الخاصة بي',
+        ),
+      ),
+      if (_error != null) Semantics(liveRegion: true, child: Text(_error!)),
+    ],
+  );
+}
+
+class _ReviewEntry extends StatefulWidget {
+  const _ReviewEntry({required this.api, required this.open});
+
+  final SulhApi api;
+  final void Function(BuildContext, String, Widget) open;
+
+  @override
+  State<_ReviewEntry> createState() => _ReviewEntryState();
+}
+
+class _ReviewEntryState extends State<_ReviewEntry> {
+  late final Future<bool> _allowed = _canReview();
+
+  Future<bool> _canReview() async {
+    try {
+      await widget.api.reviewQueue();
+      return true;
+    } on ApiFailure catch (error) {
+      if (error.status == 403) return false;
+      rethrow;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _allowed,
+    builder: (context, snapshot) => !snapshot.hasData || !snapshot.requireData
+        ? const SizedBox.shrink()
+        : ListTile(
+            title: const Text('مراجعة وثائق الفنيين'),
+            onTap: () => widget.open(
+              context,
+              'وثائق تنتظر المراجعة',
+              _LoadPanel(
+                load: widget.api.reviewQueue,
+                children: (_, reviews) => [
+                  if (reviews.isEmpty)
+                    const ListTile(
+                      title: Text('لا توجد وثائق تنتظر المراجعة.'),
+                    ),
+                  for (final review in reviews)
+                    _ReviewTile(api: widget.api, review: review),
+                ],
+              ),
+            ),
+          ),
+  );
+}
+
+class _ReviewTile extends StatefulWidget {
+  const _ReviewTile({required this.api, required this.review});
+
+  final SulhApi api;
+  final _Record review;
+
+  @override
+  State<_ReviewTile> createState() => _ReviewTileState();
+}
+
+class _ReviewTileState extends State<_ReviewTile> {
+  bool _approved = false;
+
+  @override
+  Widget build(BuildContext context) => _approved
+      ? const SizedBox.shrink()
+      : ListTile(
+          title: Text(widget.review['display_name'] as String),
+          onTap: () async {
+            final approved = await Navigator.push<bool>(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MediaScreen(
+                  api: widget.api,
+                  technician: widget.review['user_id'] as String,
+                  canUpload: false,
+                  approve: true,
+                ),
+              ),
+            );
+            if (mounted && approved == true) setState(() => _approved = true);
+          },
+        );
 }

@@ -1,0 +1,26 @@
+SulhApp authenticated workspace verification
+
+Flutter 3.50.1: flutter analyze --no-pub reported no findings.
+Flutter 3.50.1: flutter test --no-pub passed all 6 widget tests.
+Both checks used the verified SDK in a local network namespace. The test
+runner could reach its own loopback listener. The widget test used a
+synthetic HTTP client with the session header and production API routes.
+
+The connected account home opened customer, technician and organization
+workspaces after authentication. It requested a distinct order scope for
+each. Switching the active organization replaced its displayed name, logo
+URL, active services and scoped orders. Technician membership alone did
+not appear as an administrative organization. The application disclosed
+no subscription action or upgrade path in these workspaces.
+
+python -m unittest discover -s backend/tests -v passed all 41 tests using
+isolated PostgreSQL and Keycloak. The new backend test exercised an account
+with memberships in two organizations and a separate personal order.
+Both organizations exposed their own orders, the technician saw only the
+active assignment under technician scope, and an organization finance
+member could not access the operational order list. Existing order scope
+behavior and the OpenAPI snapshot also passed.
+
+The role switch was verified by Flutter widgets and the live FastAPI test
+client backed by isolated PostgreSQL. This round did not use production
+accounts or a connected Android device for this check.

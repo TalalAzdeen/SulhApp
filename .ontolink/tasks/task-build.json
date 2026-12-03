@@ -17,7 +17,7 @@
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "تأسيس Flutter والواجهة العربية"
   },
   "relationships": {
@@ -60,7 +60,7 @@
       "id": "req-build"
     }
   ],
-  "revision": 1150,
+  "revision": 1218,
   "risks": [
     {
       "id": "gap-flutter"
@@ -70,6 +70,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:40:24.265493+00:00",
+  "updatedAt": "2026-12-03T08:48:28.903036+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-build"
 }

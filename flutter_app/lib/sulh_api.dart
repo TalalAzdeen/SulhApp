@@ -100,9 +100,34 @@ class SulhApi {
   Future<String> accountId() async =>
       (await _object('GET', '/v1/me'))['id'] as String;
 
-  Future<List<Map<String, dynamic>>> orders() async =>
-      ((await _object('GET', '/v1/orders'))['items'] as List<dynamic>)
-          .cast<Map<String, dynamic>>();
+  Future<List<Map<String, dynamic>>> orders({String? organization}) =>
+      _orders(organization == null ? 'customer' : 'organization', organization);
+
+  Future<List<Map<String, dynamic>>> assignedOrders() =>
+      _orders('technician', null);
+
+  Future<List<Map<String, dynamic>>> _orders(
+    String scope,
+    String? organization,
+  ) async {
+    final path = Uri(
+      path: '/v1/orders',
+      queryParameters: {'scope': scope, 'organization': ?organization},
+    );
+    return ((await _object('GET', path.toString()))['items'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+  }
+
+  Future<List<Map<String, dynamic>>> memberships() => _list('/v1/memberships');
+
+  Future<List<Map<String, dynamic>>> technicianOffers() =>
+      _list('/v1/technician-offers');
+
+  Future<Map<String, dynamic>> organizationSettings(String organization) =>
+      _object('GET', '/v1/organizations/$organization/settings');
+
+  Future<List<Map<String, dynamic>>> organizationFinance(String organization) =>
+      _list('/v1/organizations/$organization/finance');
 
   Future<String?> technicianStatus() async {
     try {

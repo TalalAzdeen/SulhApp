@@ -55,7 +55,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1125,
+  "revision": 1192,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
@@ -131,9 +131,14 @@
       "name": "إعادة اجتياز اختبارات الخادم بعد إضافة تحقق إشعار Moyasar التجريبي",
       "outcome": "PASS",
       "path": "docs/ontolink/moyasar-sandbox-webhook-evidence.txt"
+    },
+    {
+      "name": "Verified existing backend and Flutter behavior after separating account workspaces",
+      "outcome": "PASS",
+      "path": "docs/ontolink/authenticated-workspaces-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:27:34.617794+00:00",
+  "updatedAt": "2026-12-03T08:48:25.929148+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
 }

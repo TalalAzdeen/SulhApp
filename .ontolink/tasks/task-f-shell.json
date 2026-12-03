@@ -8,13 +8,13 @@
   },
   "formatVersion": 4,
   "id": "task-f-shell",
-  "lastUpdate": "اجتازت معاينة الأدوار الثلاثة وتبديل المؤسستين بالبيانات الاصطناعية اختبارات الواجهة، وتبقى تبعيات Flutter والربط الفعلي قيد التحقق.",
+  "lastUpdate": "اكتمل فصل واجهات العميل والفني والمؤسسة بعد المصادقة، وتبديل اسم المؤسسة وشعارها والكتالوج والطلبات. نجحت اختبارات Flutter والخادم ببيانات اختبار منفصلة.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "إنشاء أغلفة التنقل للأدوار الثلاثة"
   },
   "relationships": {
@@ -37,7 +37,10 @@
       "urn:ontolink:project:sulhapp/req-role-tech"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/api-role-scoped-orders",
       "urn:ontolink:project:sulhapp/batch01-flutter-preview",
+      "urn:ontolink:project:sulhapp/flutter-authenticated-workspaces",
+      "urn:ontolink:project:sulhapp/flutter-workspace-api-client",
       "urn:ontolink:project:sulhapp/multi-org-design",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -59,7 +62,7 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 1150,
+  "revision": 1218,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -70,9 +73,14 @@
       "name": "Android device smoke and accessibility",
       "outcome": "BLOCKED",
       "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "Flutter authenticated role switch and PostgreSQL role and organization isolation",
+      "outcome": "PASS",
+      "path": "docs/ontolink/authenticated-workspaces-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:40:24.268048+00:00",
+  "updatedAt": "2026-12-03T08:48:28.906273+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }
