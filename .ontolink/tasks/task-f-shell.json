@@ -14,7 +14,7 @@
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "إنشاء أغلفة التنقل للأدوار الثلاثة"
   },
   "relationships": {
@@ -59,7 +59,7 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 1094,
+  "revision": 1150,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -73,6 +73,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:49:24.067261+00:00",
+  "updatedAt": "2026-12-03T08:40:24.268048+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-shell"
 }

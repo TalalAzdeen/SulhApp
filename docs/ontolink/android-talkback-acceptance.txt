@@ -1,16 +1,41 @@
-SulhApp Android RTL and TalkBack acceptance status
+SulhApp Android RTL and TalkBack verification
 
-GitHub Actions run 47059699964 successfully analyzed and tested Flutter and
-built the Android debug package from commit 138f0b82e04b0cafc713af825f1758f86a8a9ca8.
-The widget suite passed Arabic navigation labels, mixed address and amount
-input, validation feedback and Saudi riyal formatting.
+GitHub Actions run 47059699964 passed the Flutter analysis and tests and
+built the Android debug package. The installed APK was the debug artifact
+from commit 138f0b82e04b0cafc713af825f1758f86a8a9ca8, which contains the
+same preview.dart as the verified revision. Its debug signature was checked
+with apksigner, and its SHA-256 is
+67600b7a0f8482cd65135027316c63406f2caa9a3eb7233ab8d89c7e24bebfcb.
+The Flutter widget suite checked Arabic labels, mixed Arabic and Latin
+addresses, invalid amount and address feedback, and Saudi riyal formatting.
 
-The APK has SHA-256 67600b7a0f8482cd65135027316c63406f2caa9a3eb7233ab8d89c7e24bebfcb.
-Apksigner verified the debug signature. AAPT reported arm64-v8a and x86_64.
-The APK was installed successfully on an Android 9 API 28 x86_64 emulator.
-The software emulator timed out while waiting for the first app activity.
+The APK ran on an Android 9 API 28 x86_64 emulator. Using adb, launch
+com.sulhapp.field_service/.MainActivity, tap the customer entry, then
+submit the empty address and amount form. Android UIAutomator exposed the
+customer entry, the back button, and the two Arabic validation errors in the
+native hierarchy.
 
-The emulator image did not provide an available TalkBack service for the test.
-An attempt to build the official TalkBack source for x86_64 did not result in
-an installable reader during this run. Successful announcement of the Arabic
-navigation buttons and validation errors on Android remains unverified.
+TalkBack for Partners was built from Google's source revision
+229212fdf5842191d0a93fc95d9ca1423b346866 for x86_64, with JVM target 17
+and a Java 8-compatible immutable set in its Braille initialization.
+The lab reader logged target utterances and the matching completion
+callbacks without changing the app or the reader's speech behavior.
+The reader APK SHA-256 is
+0fe2589f253e9e1bb847e31d822820610386b57970c8363cacbd1d943400262b.
+Android reported TalkBack bound with spoken feedback and touch exploration.
+The F-Droid eSpeak 1.52.0 engine installed its bundled data using its
+INSTALL_TTS_DATA activity. System TTS used the Arabic locale "ar".
+Speech was tested through the engine callbacks on the emulator.
+
+TalkBack output and matching engine completion callbacks (adb logcat):
+
+12-03 11:39:09.157  3904  3904 I SulhTalkBackTrace: request id=talkback_20 locale=ar text=معاينة حساب العميل
+12-03 11:39:12.692  3904  3918 I SulhTalkBackTrace: done id=talkback_20
+12-03 11:39:13.237  3904  3918 I SulhTalkBackTrace: request id=talkback_21 locale=ar_SA text=رجوع
+12-03 11:39:14.606  3904  3918 I SulhTalkBackTrace: done id=talkback_21
+12-03 11:39:20.135  3904  3904 I SulhTalkBackTrace: request id=talkback_23 locale=ar_SA text=أدخل مبلغًا صحيحًا بالريال.
+12-03 11:39:23.470  3904  4045 I SulhTalkBackTrace: done id=talkback_23
+12-03 11:39:23.481  3904  4045 I SulhTalkBackTrace: request id=talkback_24 locale=ar_SA text=أدخل عنوان الخدمة.
+12-03 11:39:25.248  3904  4045 I SulhTalkBackTrace: done id=talkback_24
+
+Result: PASS for the Arabic RTL preview and spoken validation and navigation.

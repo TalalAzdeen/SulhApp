@@ -61,13 +61,13 @@
       "id": "req-order-transitions"
     }
   ],
-  "revision": 1135,
+  "revision": 1150,
   "risks": [
     {
       "id": "gap-lifecycle"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:27:35.937323+00:00",
+  "updatedAt": "2026-12-03T08:40:24.269294+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-orders"
 }
