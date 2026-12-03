@@ -47,8 +47,8 @@
       "id": "req-service-request"
     }
   ],
-  "revision": 623,
+  "revision": 689,
   "type": "Task",
-  "updatedAt": "2026-12-03T06:54:55.290479+00:00",
+  "updatedAt": "2026-12-03T06:59:41.382856+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-client"
 }

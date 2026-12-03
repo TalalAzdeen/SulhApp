@@ -1,0 +1,19 @@
+SulhApp organization identity, catalog and coverage verification
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 33 tests passed with isolated PostgreSQL and Keycloak.
+
+The integration test stored identity for the owner and rejected a change by
+operations. It rejected a credential-bearing logo URL and confirmed that a
+second organization's identity remained independent. An owner lacked read and
+write access to the other organization. Operations updated the shop, while
+the technician and an operator from another organization could not.
+
+Operations updated the price, duration and active state, added a service and
+district, and configured their coverage. The new amount appeared in a quote.
+The API rejected an area from a different organization. Disabling coverage
+prevented new quotes and use of outstanding quotes for that area, while the
+previously created order remained retrievable with its original data.
+Re-enabling coverage restored quoting before the service was disabled.
+
+The full suite also passed the migration and generated OpenAPI checks.

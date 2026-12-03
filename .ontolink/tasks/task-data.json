@@ -15,7 +15,7 @@
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "إدارة الخدمات والتوفر ونطاق عمل الفني"
   },
   "relationships": {
@@ -45,13 +45,13 @@
       "id": "req-services"
     }
   ],
-  "revision": 623,
+  "revision": 703,
   "risks": [
     {
       "id": "gap-service-input"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:54:55.290015+00:00",
+  "updatedAt": "2026-12-03T06:59:42.362327+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-data"
 }

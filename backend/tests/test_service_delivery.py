@@ -120,6 +120,71 @@ class ServiceDeliveryTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=len(requests)) as pool:
             return sorted(pool.map(submit,requests))
 
+    def test_organization_catalog_permissions_and_coverage(self):
+        org, owner, service, area = self.organization("first-catalog")
+        other, other_owner, _, other_area = self.organization("second-catalog")
+        operator = self.actor("Catalog operator")
+        self.member(org, owner, operator, "operations")
+        technician, _ = self.technician(org, owner, service, area, 24.7)
+        route = f"/v1/organizations/{org}"
+        foreign_route = f"/v1/organizations/{other}"
+        brand = {"display_name": "مؤسسة الاختبار", "logo_url": "https://example.test/identity.png"}
+        self.call("PUT", f"{route}/settings", operator, 404, brand)
+        self.call("PUT", f"{route}/settings", owner, 422,
+                  {**brand, "logo_url": "https://user:secret@example.test/identity.png"})
+        self.call("PUT", f"{route}/settings", owner, 200, brand)
+        self.call("GET", f"{foreign_route}/settings", owner, 404)
+        self.call("PUT", f"{foreign_route}/settings", owner, 404, brand)
+        self.call("GET", f"{route}/settings", technician, 404)
+        self.assertEqual(self.call("GET", f"{foreign_route}/settings", other_owner, 200)
+                         ["identity"]["display_name"], "second-catalog")
+
+        shop = self.call("POST", f"{route}/shops", operator, 201, {"display_name": "المحل الأول"})
+        foreign_shop = self.call("POST", f"{foreign_route}/shops", other_owner, 201,
+                                 {"display_name": "محل مستقل"})
+        shop_name = {"display_name": "محل الصيانة"}
+        self.call("PUT", f"{route}/shops/{shop['id']}", technician, 404, shop_name)
+        self.call("PUT", f"{route}/shops/{foreign_shop['id']}", operator, 404, shop_name)
+        self.call("PUT", f"{route}/shops/{shop['id']}", operator, 200, shop_name)
+
+        service_route = f"{route}/services/{self.type}"
+        service_fields = {"amount_minor": 13500, "duration_minutes": 60, "currency": "SAR", "active": True}
+        saved_service = self.call("PUT", service_route, operator, 200, service_fields)
+        self.assertEqual(saved_service["id"], str(service))
+        self.assertEqual(self.make_quote(org, service)["amount_minor"], 13500)
+        type_id = self.execute("""
+            INSERT INTO service_types (code,label_ar) VALUES ('inspection','فحص') RETURNING id
+        """)["id"]
+        new_service = self.call("PUT", f"{route}/services/{type_id}", operator, 200, service_fields)
+        self.assertNotEqual(new_service["id"], str(service))
+        district = self.call("PUT", f"{route}/areas/south", operator, 200, {"label_ar": "الجنوب"})
+        self.call("PUT", f"{route}/services/{service}/coverage/{other_area}", operator, 404, {"active": True})
+        self.call("PUT", f"{route}/services/{new_service['id']}/coverage/{district['id']}",
+                  operator, 200, {"active": True})
+
+        quote = self.make_quote(org, service)
+        existing = self.make_order("catalog-existing-order", self.make_quote(org, service)["id"])
+        quote_request = {"organization_id": org, "service_id": str(service), "district_code": "north",
+                         "scheduled_at": self.when.isoformat()}
+        coverage_route = f"{route}/services/{service}/coverage/{area}"
+        self.call("PUT", coverage_route, operator, 200, {"active": False})
+        self.call("POST", "/v1/quotes", self.customer, 409, quote_request)
+        self.call("POST", "/v1/orders", self.customer, 409, self.order_payload(quote["id"]),
+                  **{"Idempotency-Key": "catalog-disabled-coverage"})
+        self.assertEqual(self.call("GET", f"/v1/orders/{existing['id']}", self.customer, 200), existing)
+        self.call("PUT", coverage_route, operator, 200, {"active": True})
+        self.assertEqual(self.make_quote(org, service)["amount_minor"], 13500)
+        self.call("PUT", service_route, operator, 200, {**service_fields, "active": False})
+        self.call("POST", "/v1/quotes", self.customer, 409, quote_request)
+        saved = self.call("GET", f"{route}/settings", operator, 200)
+        self.assertEqual({key: saved["identity"][key] for key in brand}, brand)
+        self.assertEqual(saved["shops"], [{"id": shop["id"], "label": shop_name["display_name"]}])
+        repair = next(item for item in saved["services"] if item["id"] == str(service))
+        self.assertEqual(repair["duration_minutes"], 60)
+        self.assertFalse(repair["active"])
+        self.assertIn({"service_id": new_service["id"], "area_id": district["id"], "active": True},
+                      saved["coverage"])
+
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")
         snapshot = Path(__file__).resolve().parents[1] / "openapi/v1-delivery.json"

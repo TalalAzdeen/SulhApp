@@ -16,7 +16,7 @@ def _eligible_services(db, organization, district, when):
         SELECT s.id,s.service_type_id,s.amount_minor,s.currency,s.duration_minutes,a.id AS area_id
         FROM service_areas a JOIN service_coverage c ON c.area_id=a.id AND c.organization_id=a.organization_id
         JOIN organization_services s ON s.id=c.service_id AND s.organization_id=c.organization_id
-        WHERE a.organization_id=%s AND a.code=%s AND s.active AND EXISTS (
+        WHERE a.organization_id=%s AND a.code=%s AND c.active AND s.active AND EXISTS (
             SELECT 1 FROM availability_windows w JOIN memberships m ON m.id=w.membership_id
             JOIN technician_profiles t ON t.user_id=m.user_id
             JOIN technician_preferences p ON p.organization_id=m.organization_id AND p.membership_id=m.id

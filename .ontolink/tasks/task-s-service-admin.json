@@ -8,13 +8,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-service-admin",
-  "lastUpdate": "أضيف معيار قبول للمنصة متعددة المؤسسات ضمن المراجعة المعمارية.",
+  "lastUpdate": "تحقق حفظ الهوية والكتالوج والسعر والمدة والتفعيل والتغطية. ثبت تعديل موظف التشغيل لدليل المحلات ورفض الفني ورفض الوصول إلى إعدادات مؤسسة أخرى. أوقف تعطيل التغطية عروض الأسعار والحجوزات الجديدة وحافظ على الطلب القائم.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "إدارة كتالوج المؤسسة وخدمات الفني"
   },
   "relationships": {
@@ -37,6 +37,8 @@
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/multi-org-design",
+      "urn:ontolink:project:sulhapp/organization-catalog-coverage-migration",
+      "urn:ontolink:project:sulhapp/organization-catalog-settings-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -54,8 +56,15 @@
       "id": "req-brand-independence"
     }
   ],
-  "revision": 619,
+  "revision": 703,
+  "testResults": [
+    {
+      "name": "اختبار إدارة الكتالوج وعزل المؤسسات وتغطية الحجوزات",
+      "outcome": "PASS",
+      "path": "docs/ontolink/organization-catalog-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T06:54:54.909614+00:00",
+  "updatedAt": "2026-12-03T06:59:42.364856+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-service-admin"
 }

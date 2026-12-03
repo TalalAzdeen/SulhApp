@@ -47,8 +47,8 @@
       "id": "req-wallet-ledger"
     }
   ],
-  "revision": 578,
+  "revision": 675,
   "type": "Task",
-  "updatedAt": "2026-12-03T06:51:04.291413+00:00",
+  "updatedAt": "2026-12-03T06:59:40.176905+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-payment-choice"
 }
