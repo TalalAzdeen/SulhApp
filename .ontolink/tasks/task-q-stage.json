@@ -47,8 +47,8 @@
       "id": "req-storage-migrations"
     }
   ],
-  "revision": 1237,
+  "revision": 1240,
   "type": "Task",
-  "updatedAt": "2026-12-03T08:51:49.801358+00:00",
+  "updatedAt": "2026-12-03T08:54:27.592783+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-stage"
 }

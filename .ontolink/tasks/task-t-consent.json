@@ -13,7 +13,7 @@
     "owner": "tracking",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "تصميم إذن مشاركة الموقع وإشعار الفني"
   },
   "relationships": {
@@ -41,8 +41,8 @@
       "id": "req-geo"
     }
   ],
-  "revision": 1231,
+  "revision": 1240,
   "type": "Task",
-  "updatedAt": "2026-12-03T08:51:49.042077+00:00",
+  "updatedAt": "2026-12-03T08:54:27.593531+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-consent"
 }

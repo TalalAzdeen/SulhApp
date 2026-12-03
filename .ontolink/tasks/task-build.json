@@ -12,12 +12,12 @@
   },
   "formatVersion": 4,
   "id": "task-build",
-  "lastUpdate": "فُصّل التنفيذ إلى أعمال مرتبطة بقبول هذه المهمة ضمن خطة 100 مهمة.",
+  "lastUpdate": "نجح تحليل Flutter وبناء Android من استنساخ نظيف. اختُبرت واجهة RTL ومسارات الأدوار، ووُثقت إصدارات Flutter وAndroid الفعلية.",
   "properties": {
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "تأسيس Flutter والواجهة العربية"
   },
   "relationships": {
@@ -27,21 +27,23 @@
     "dependsOn": [
       "urn:ontolink:project:sulhapp/decision-flutter",
       "urn:ontolink:project:sulhapp/decision-no-plans",
-      "urn:ontolink:project:sulhapp/req-build",
       "urn:ontolink:project:sulhapp/req-flutter",
+      "urn:ontolink:project:sulhapp/req-flutter-android-build",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-rtl",
       "urn:ontolink:project:sulhapp/task-f-shell",
       "urn:ontolink:project:sulhapp/task-plan"
     ],
     "satisfies": [
-      "urn:ontolink:project:sulhapp/req-build",
       "urn:ontolink:project:sulhapp/req-flutter",
+      "urn:ontolink:project:sulhapp/req-flutter-android-build",
       "urn:ontolink:project:sulhapp/req-no-plans",
       "urn:ontolink:project:sulhapp/req-rtl"
     ],
     "usesArtifact": [
       "urn:ontolink:project:sulhapp/code-audit",
+      "urn:ontolink:project:sulhapp/flutter-android-preview-launch",
+      "urn:ontolink:project:sulhapp/flutter-authenticated-workspaces",
       "urn:ontolink:project:sulhapp/product-scope-plan",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
@@ -57,10 +59,10 @@
       "id": "req-rtl"
     },
     {
-      "id": "req-build"
+      "id": "req-flutter-android-build"
     }
   ],
-  "revision": 1231,
+  "revision": 1240,
   "risks": [
     {
       "id": "gap-flutter"
@@ -69,7 +71,14 @@
       "id": "gap-plans"
     }
   ],
+  "testResults": [
+    {
+      "name": "Clean GitHub Android APK build and verified Arabic Flutter startup",
+      "outcome": "PASS",
+      "path": "docs/ontolink/flutter-foundation-acceptance.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T08:51:49.034481+00:00",
+  "updatedAt": "2026-12-03T08:54:27.589491+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-build"
 }

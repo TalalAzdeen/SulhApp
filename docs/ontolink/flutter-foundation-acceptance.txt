@@ -1,0 +1,19 @@
+SulhApp Flutter foundation acceptance
+
+Clean GitHub Actions checkout: 304ea6e45a2a78812196cdd13592f876ef13491f
+https://github.com/TalalAzdeen/SulhApp/actions/runs/47069953370
+GitHub completed the backend, Flutter analysis, widget tests, Android debug
+APK build and required checks successfully. The workflow installed Flutter
+3.50.1, Android SDK 36 and its pinned NDK. The Flutter Android project used
+Android Gradle Plugin 9.3.1 and Gradle 9.5.0.
+
+The startup and Arabic navigation were exercised on an Android 9 emulator
+with a signed APK, as recorded in android-talkback-acceptance.txt. The
+Flutter widget tests confirmed RTL direction, the three role entries and
+the absence of subscription and upgrade screens. The connected role and
+organization tests used synthetic accounts. Analyze, widget tests and the
+Web build also passed after the subsequent session invalidation change.
+
+The build requirement for the Flutter app now records the versions used
+by its build. The archive Kotlin Android configuration is still documented
+by the existing Android build requirement.
