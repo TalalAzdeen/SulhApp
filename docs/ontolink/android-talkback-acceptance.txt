@@ -1,0 +1,16 @@
+SulhApp Android RTL and TalkBack acceptance status
+
+GitHub Actions run 47059699964 successfully analyzed and tested Flutter and
+built the Android debug package from commit 138f0b82e04b0cafc713af825f1758f86a8a9ca8.
+The widget suite passed Arabic navigation labels, mixed address and amount
+input, validation feedback and Saudi riyal formatting.
+
+The APK has SHA-256 67600b7a0f8482cd65135027316c63406f2caa9a3eb7233ab8d89c7e24bebfcb.
+Apksigner verified the debug signature. AAPT reported arm64-v8a and x86_64.
+The APK was installed successfully on an Android 9 API 28 x86_64 emulator.
+The software emulator timed out while waiting for the first app activity.
+
+The emulator image did not provide an available TalkBack service for the test.
+An attempt to build the official TalkBack source for x86_64 did not result in
+an installable reader during this run. Successful announcement of the Arabic
+navigation buttons and validation errors on Android remains unverified.

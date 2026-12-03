@@ -49,8 +49,8 @@
       "id": "req-multi-membership"
     }
   ],
-  "revision": 1091,
+  "revision": 1094,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:49.367914+00:00",
+  "updatedAt": "2026-12-03T07:49:24.068974+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-contracts"
 }

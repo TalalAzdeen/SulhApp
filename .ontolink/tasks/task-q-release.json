@@ -46,8 +46,8 @@
       "id": "req-apk-parity"
     }
   ],
-  "revision": 1092,
+  "revision": 1094,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:49.453585+00:00",
+  "updatedAt": "2026-12-03T07:49:24.069486+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-q-release"
 }

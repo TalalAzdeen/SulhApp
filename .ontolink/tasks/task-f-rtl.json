@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-f-rtl",
-  "lastUpdate": "اجتازت الواجهة اختبارات RTL وخطأ الحقل والعنوان المختلط وعرض الريال محليًا. قراءة TalkBack على Android بانتظار جهاز اختبار.",
+  "lastUpdate": "نجحت اختبارات العربية وتحقق توقيع APK وثُبّت على محاكي Android. تسجيل قراءة أزرار التنقل والأخطاء بواسطة TalkBack ما زال غير متاح في البيئة.",
   "properties": {
     "kind": "flutter",
     "owner": "flutter",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "BLOCKED",
     "title": "تأسيس العربية وRTL وإتاحة المكونات"
   },
   "relationships": {
@@ -37,7 +37,7 @@
       "id": "req-rtl"
     }
   ],
-  "revision": 1054,
+  "revision": 1094,
   "testResults": [
     {
       "name": "Flutter widget suite and Web build",
@@ -48,9 +48,14 @@
       "name": "Android device smoke and accessibility",
       "outcome": "BLOCKED",
       "path": "docs/ontolink/implementation-batch-01-evidence.txt"
+    },
+    {
+      "name": "تثبيت APK وتجربة القارئ TalkBack على Android 9",
+      "outcome": "BLOCKED",
+      "path": "docs/ontolink/android-talkback-acceptance.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:38:45.830266+00:00",
+  "updatedAt": "2026-12-03T07:49:24.066814+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-f-rtl"
 }
