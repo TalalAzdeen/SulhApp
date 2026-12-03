@@ -51,7 +51,7 @@
       "id": "req-provider-transfer"
     }
   ],
-  "revision": 816,
+  "revision": 851,
   "testResults": [
     {
       "name": "استئناف الأحداث وعزل الموقع عند النقل والإبطال",
@@ -77,9 +77,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
       "outcome": "PASS",
       "path": "docs/ontolink/booking-capacity-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:25.145951+00:00",
+  "updatedAt": "2026-12-03T07:19:08.345069+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-feed"
 }

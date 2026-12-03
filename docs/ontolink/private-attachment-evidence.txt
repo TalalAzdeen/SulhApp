@@ -1,0 +1,20 @@
+SulhApp private work images and technician verification documents
+
+Command: python -m unittest discover -s backend/tests -v
+Result: all 36 tests passed with isolated PostgreSQL and Keycloak.
+
+The test uploaded PNG before and after the work and a verification document
+as an image. It rejected unsupported media, malformed PNG bytes, and a
+request over the body limit. It downloaded a normalized image whose original
+metadata was absent. JPEG and PNG serve as the supported upload formats.
+
+The assigned technician saw only their own work image. An unauthorized
+technician and an owner of a different organization could not access the
+order's files. Verification documents were listed only to the owner or a
+platform reviewer. Organization owners could not access the documents.
+
+A download link was bound to the issuing session and expired within five
+minutes. A different session for the same account could not use the link.
+Setting expiry in the isolated database produced HTTP 404. Revoking the
+operations membership invalidated an outstanding link. Signing out invalidated
+the document owner's session even while its grant was within its lifetime.

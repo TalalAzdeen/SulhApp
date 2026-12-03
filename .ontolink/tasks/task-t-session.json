@@ -44,7 +44,7 @@
       "id": "req-location-privacy"
     }
   ],
-  "revision": 813,
+  "revision": 848,
   "testResults": [
     {
       "name": "اختبارات انتقال الطلب ودورة حياة جلسة التتبع",
@@ -80,9 +80,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
       "outcome": "PASS",
       "path": "docs/ontolink/booking-capacity-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:24.873070+00:00",
+  "updatedAt": "2026-12-03T07:19:08.074336+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-session"
 }

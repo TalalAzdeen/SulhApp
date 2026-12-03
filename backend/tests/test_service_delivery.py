@@ -4,12 +4,14 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from pathlib import Path
 from threading import Barrier, Thread
 from urllib.parse import urlencode
 
 import psycopg
 from fastapi.testclient import TestClient
+from PIL import Image, PngImagePlugin
 from psycopg.rows import dict_row
 
 from field_service.config import Settings
@@ -281,6 +283,72 @@ class ServiceDeliveryTests(unittest.TestCase):
                   {"status": "cancelled", "expected_version": order["version"]})
         self.assertEqual(catalog(self.when)["status"], "available")
         self.assertEqual(self.make_order("capacity-after-cancel", self.make_quote(org, service)["id"])["status"], "requested")
+
+    def test_private_images_and_expiring_session_bound_downloads(self):
+        org, owner, service, area = self.organization("attachment-owner")
+        _, foreign_owner, _, _ = self.organization("attachment-foreign")
+        technician, member = self.technician(org, owner, service, area, 24.71)
+        dispatcher = self.actor("Attachment operations")
+        dispatcher_member = self.member(org, owner, dispatcher, "operations")
+        order = self.make_order("attachments", self.make_quote(org, service)["id"])
+        scope = f"/v1/orders/{order['id']}/attachments"
+        file = BytesIO()
+        metadata = PngImagePlugin.PngInfo()
+        metadata.add_text("Author", "synthetic verification")
+        Image.new("RGB", (32, 24), "teal").save(file, format="PNG", pnginfo=metadata)
+        original = file.getvalue()
+
+        def upload(path, actor, expected, content=original, media_type="image/png"):
+            response = self.client.post(path, content=content, headers={
+                "Authorization": f"Bearer {actor[1]}", "Content-Type": media_type,
+            })
+            self.assertEqual(response.status_code, expected, response.text[:300])
+            return response.json()
+
+        upload(f"{scope}?phase=before", technician, 404)
+        offer = self.offer(order["id"], owner, member)
+        self.call("POST", f"/v1/technician-offers/{offer}/accept", technician, 200)
+        upload(f"{scope}?phase=before", owner, 415, b"text/plain data", "text/plain")
+        upload(f"{scope}?phase=before", owner, 422, b"not an image")
+        upload(f"{scope}?phase=before", owner, 413, b"x" * 1_048_577)
+        customer_image = upload(f"{scope}?phase=before", self.customer, 201)
+        technician_image = upload(f"{scope}?phase=after", technician, 201)
+        self.assertEqual(self.call("GET", scope, technician, 200), [technician_image])
+        self.assertEqual({item["id"] for item in self.call("GET", scope, self.customer, 200)},
+                         {customer_image["id"], technician_image["id"]})
+        self.call("GET", scope, foreign_owner, 404)
+
+        link_route = f"/v1/attachments/{customer_image['id']}/download-link"
+        self.call("POST", link_route, technician, 404)
+        self.call("POST", link_route, foreign_owner, 404)
+        link = self.call("POST", link_route, dispatcher, 201)
+        response = self.client.get(link["download_path"], headers={"Authorization": f"Bearer {dispatcher[1]}"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Cache-Control"], "no-store")
+        self.assertTrue(response.headers["Content-Disposition"].startswith("attachment;"))
+        with Image.open(BytesIO(response.content)) as downloaded:
+            self.assertEqual(downloaded.size, (32, 24))
+            self.assertNotIn("Author", downloaded.info)
+        self.call("GET", link["download_path"], self.actor("Second session", user=dispatcher[0]), 404)
+        self.execute("UPDATE attachment_download_grants SET expires_at=now()-interval '1 second' WHERE attachment_id=%s",
+                     (customer_image["id"],))
+        self.call("GET", link["download_path"], dispatcher, 404)
+        new_link = self.call("POST", link_route, dispatcher, 201)["download_path"]
+        self.call("DELETE", f"/v1/organizations/{org}/memberships/{dispatcher_member}", owner, 204)
+        self.call("GET", new_link, dispatcher, 404)
+
+        docs = f"/v1/technicians/{technician[0]}/verification-documents"
+        upload("/v1/technician-profile/documents", self.customer, 404)
+        document = upload("/v1/technician-profile/documents", technician, 201)
+        self.call("GET", docs, foreign_owner, 404)
+        self.call("GET", docs, owner, 404)
+        self.assertEqual(self.call("GET", docs, self.reviewer, 200)[0]["id"], document["id"])
+        self.assertEqual(self.call("GET", docs, technician, 200)[0]["id"], document["id"])
+        link_route = f"/v1/attachments/{document['id']}/download-link"
+        self.call("POST", link_route, owner, 404)
+        doc_link = self.call("POST", link_route, technician, 201)["download_path"]
+        self.call("DELETE", "/v1/auth/session", technician, 204)
+        self.call("GET", doc_link, technician, 401)
 
     def test_live_contract_snapshot(self):
         response = self.client.get("/openapi.json")

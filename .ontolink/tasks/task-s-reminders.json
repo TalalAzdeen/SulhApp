@@ -42,8 +42,8 @@
       "id": "req-order-notify"
     }
   ],
-  "revision": 822,
+  "revision": 847,
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:25.721975+00:00",
+  "updatedAt": "2026-12-03T07:19:07.972892+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-reminders"
 }

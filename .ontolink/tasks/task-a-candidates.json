@@ -55,7 +55,7 @@
       "id": "req-geo"
     }
   ],
-  "revision": 802,
+  "revision": 836,
   "testResults": [
     {
       "name": "test_candidates_decline_expiry_and_provider_transfer",
@@ -101,9 +101,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
       "outcome": "PASS",
       "path": "docs/ontolink/booking-capacity-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:23.734084+00:00",
+  "updatedAt": "2026-12-03T07:19:07.021259+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-a-candidates"
 }

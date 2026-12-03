@@ -48,7 +48,7 @@
       "id": "req-tenant-isolation"
     }
   ],
-  "revision": 794,
+  "revision": 828,
   "testResults": [
     {
       "name": "test_memberships_reviews_shops_and_account_disable",
@@ -89,9 +89,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
       "outcome": "PASS",
       "path": "docs/ontolink/booking-capacity-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:22.859855+00:00",
+  "updatedAt": "2026-12-03T07:19:06.325372+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-id-org"
 }

@@ -43,7 +43,7 @@
       "id": "req-offline-tracking"
     }
   ],
-  "revision": 814,
+  "revision": 849,
   "testResults": [
     {
       "name": "اختبارات الخادم وتفويض وتكرار نقطة التتبع",
@@ -79,9 +79,14 @@
       "name": "إعادة التحقق من توافق الخادم بعد تحديث سعة الحجز وساعات العمل",
       "outcome": "PASS",
       "path": "docs/ontolink/booking-capacity-evidence.txt"
+    },
+    {
+      "name": "إعادة التحقق من توافق الخادم بعد إضافة المرفقات الخاصة",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:24.960854+00:00",
+  "updatedAt": "2026-12-03T07:19:08.165867+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-t-ingest"
 }

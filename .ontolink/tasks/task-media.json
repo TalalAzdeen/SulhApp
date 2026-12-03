@@ -16,7 +16,7 @@
     "owner": "engineering",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "TODO",
+    "status": "READY",
     "title": "نقل توثيق الوسائط وملفات التحقق إلى Flutter"
   },
   "relationships": {
@@ -47,13 +47,13 @@
       "id": "req-photos"
     }
   ],
-  "revision": 796,
+  "revision": 857,
   "risks": [
     {
       "id": "gap-media"
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:23.034569+00:00",
+  "updatedAt": "2026-12-03T07:19:08.847919+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-media"
 }

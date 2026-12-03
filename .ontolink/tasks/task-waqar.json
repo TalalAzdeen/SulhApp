@@ -63,7 +63,7 @@
       "id": "req-provider-allocation"
     }
   ],
-  "revision": 807,
+  "revision": 841,
   "risks": [
     {
       "id": "gap-duplicate-order"
@@ -73,6 +73,6 @@
     }
   ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:24.223362+00:00",
+  "updatedAt": "2026-12-03T07:19:07.425716+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-waqar"
 }

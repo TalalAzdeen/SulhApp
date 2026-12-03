@@ -7,13 +7,13 @@
   },
   "formatVersion": 4,
   "id": "task-s-media",
-  "lastUpdate": "مخطط ضمن المراجعة الموسعة. نتيجة التنفيذ لم تُسجّل بعد.",
+  "lastUpdate": "نجح رفع واسترجاع صور العمل ووثائق التحقق بصيغ JPEG وPNG. اختُبر رفع PNG وحجب الوصول خارج نطاق الطلب أو المالك ورفض نوع وحجم غير مدعومين وانتهاء رابط التنزيل وإبطاله عند سحب الصلاحية.",
   "properties": {
     "kind": "ancillary",
     "owner": "product",
     "phase": "urn:ontolink:build",
     "requiredKind": "implementation",
-    "status": "READY",
+    "status": "DONE",
     "title": "رفع ملفات العمل ووثائق التحقق بشكل خاص"
   },
   "relationships": {
@@ -34,6 +34,8 @@
       "urn:ontolink:project:sulhapp/req-verification"
     ],
     "usesArtifact": [
+      "urn:ontolink:project:sulhapp/private-media-migration",
+      "urn:ontolink:project:sulhapp/private-media-router",
       "urn:ontolink:project:sulhapp/waqar-100-task-plan"
     ]
   },
@@ -48,8 +50,15 @@
       "id": "req-privacy"
     }
   ],
-  "revision": 796,
+  "revision": 857,
+  "testResults": [
+    {
+      "name": "رفع صور فعلية وعزل الأدوار وفحص النوع والحجم وانتهاء إذن التنزيل",
+      "outcome": "PASS",
+      "path": "docs/ontolink/private-attachment-evidence.txt"
+    }
+  ],
   "type": "Task",
-  "updatedAt": "2026-12-03T07:16:23.039169+00:00",
+  "updatedAt": "2026-12-03T07:19:08.851355+00:00",
   "uri": "urn:ontolink:project:sulhapp/task-s-media"
 }
